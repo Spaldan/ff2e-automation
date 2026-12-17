@@ -1,0 +1,78 @@
+name: Publish module release
+
+# Runs each time new module files are pushed to the "release" branch.
+# It reads the version in module/module.json. If that version has no published
+# release yet, it builds module.zip from the "module" folder and publishes
+# the release "v<version>" with module.json and module.zip.
+
+on:
+  push:
+    branches: [release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-module-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the pushed files
+        run: |
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" src
+          git -C src rev-parse HEAD
+
+      - name: Read the version
+        id: version
+        run: |
+          VERSION=$(jq -r .version src/module/module.json)
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Unexpected version in module/module.json: $VERSION"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION"
+
+      - name: Look for a release of this version
+        id: existing
+        run: |
+          LINE=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"${{ steps.version.outputs.tag }}\") | \"\(.id) \(.draft)\"" | head -n 1)
+          echo "Found: ${LINE:-nothing}"
+          echo "id=${LINE%% *}" >> "$GITHUB_OUTPUT"
+          echo "draft=${LINE##* }" >> "$GITHUB_OUTPUT"
+
+      - name: Nothing to do, this version is already published
+        if: steps.existing.outputs.draft == 'false'
+        run: echo "Release ${{ steps.version.outputs.tag }} is already published."
+
+      - name: Remove the unpublished draft of this version
+        if: steps.existing.outputs.draft == 'true'
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/${{ steps.existing.outputs.id }}"
+
+      - name: Build module.zip
+        if: steps.existing.outputs.draft != 'false'
+        run: |
+          cd src/module
+          zip -r -9 -X -D ../../module.zip .
+          cp module.json ../../module.json
+          cd ../..
+          ls -l module.zip module.json
+          unzip -tq module.zip
+
+      - name: Publish the release
+        if: steps.existing.outputs.draft != 'false'
+        run: |
+          NOTES=src/RELEASE_NOTES.md
+          if [ ! -f "$NOTES" ]; then echo "FF2e Automation ${{ steps.version.outputs.version }}" > notes.md; NOTES=notes.md; fi
+          gh release create "${{ steps.version.outputs.tag }}" module.json module.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$(git -C src rev-parse HEAD)" \
+            --title "FF2e Automation ${{ steps.version.outputs.version }}" \
+            --notes-file "$NOTES" \
+            --latest
