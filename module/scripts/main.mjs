@@ -99,11 +99,6 @@ Hooks.once("setup", async () => {
 
 Hooks.once("ready", async () => {
   try {
-    syncAllEquipGrants();                     // (1.2.22) fiches données par les objets équipés : remise d'accord au démarrage (MJ actif)
-  } catch (err) {
-    error("Fiches données par un objet", err);
-  }
-  try {
     // (1.2.23) anciens personnages : armes cochées de Lightning Stab -> vrai trait, puis ancienne fiche « Mystic Weapons » retirée
     await migrateOldPicks();
     await removeLegacyHelpers();
@@ -115,6 +110,11 @@ Hooks.once("ready", async () => {
     await setupMateria();
   } catch (err) {
     error("Matérias", err);
+  }
+  try {
+    syncAllEquipGrants();                     // (1.2.22) fiches données par les objets équipés : remise d'accord au démarrage (MJ actif) ; (1.2.39) après les matérias
+  } catch (err) {
+    error("Fiches données par un objet", err);
   }
   try {
     registerRestrictionHooks();

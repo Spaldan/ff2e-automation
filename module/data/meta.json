@@ -1,5 +1,5 @@
 {
- "version": "1.2.38",
+ "version": "1.2.39",
  "packs": {
   "ff2e-classes": {
    "label": "FF2e - Classes",
@@ -19,7 +19,7 @@
   "ff2e-actions": {
    "label": "FF2e - Actions & Limit Breaks",
    "type": "Item",
-   "count": 661
+   "count": 693
   },
   "ff2e-spells": {
    "label": "FF2e - Spells",
@@ -29,7 +29,7 @@
   "ff2e-equipment": {
    "label": "FF2e - Equipment & Materia",
    "type": "Item",
-   "count": 776
+   "count": 808
   },
   "ff2e-effects": {
    "label": "FF2e - Effects",

@@ -34,6 +34,13 @@ export function rulesForRunes(kind, propertySlugs, itemId, rulesMap = state.rule
   return out;
 }
 
+/** (1.2.39) Règles des matérias serties sur un objet (armure ou arme) : celles que prepareRuleElements lui ajoute. */
+export function runeRulesOf(item, rulesByKind = state.rules) {
+  const kind = item?.type;
+  if (kind !== "armor" && kind !== "weapon") return [];
+  return rulesForRunes(kind, item.system?.runes?.property, item.id, rulesByKind[kind]);
+}
+
 function patchRuleElements() {
   const classes = CONFIG.PF2E?.Item?.documentClasses ?? {};
   for (const kind of ["armor", "weapon"]) {
@@ -156,7 +163,20 @@ export function filterRuneSelects(app, html) {
   }
 }
 
+// (1.2.39) Les règles des matérias serties ne sont connues qu'après setupMateria : ce qui les lit (fiches données par un objet) attend ce signal,
+// sinon une action donnée par une matéria sertie serait retirée au démarrage.
+let settle;
+export const materiaSettled = new Promise((resolve) => (settle = resolve));
+
 export async function setupMateria() {
+  try {
+    return await setupMateriaInner();
+  } finally {
+    settle(true);
+  }
+}
+
+async function setupMateriaInner() {
   let runes;
   try {
     runes = await loadData("materia-runes");

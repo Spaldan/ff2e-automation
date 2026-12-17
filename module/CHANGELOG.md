@@ -1,5 +1,20 @@
 # Journal des versions
 
+## 1.2.39
+
+Remarques du 18/12 : inventaire difficile à lire, et matéria Element-Ablative sans action ni élément.
+
+- **Inventaire de la fiche de personnage** : la description dépliée d'un objet était posée sur un voile blanc de PF2e (prévu pour une fiche claire) : texte clair sur gris. Elle a maintenant le fond sombre du thème. Même correction pour l'objet en cours de déplacement (fond blanc, nom invisible) et pour le contenant survolé pendant un déplacement (vert clair).
+- **Element-Ablative** : une matéria par élément et par palier, comme « Element-Ablative Lightning (Greater) Materia » (8 éléments × 4 paliers = 32). Mêmes niveau, prix et traits que la matéria du document ; les dégâts portent l'élément (1 / 1d4, puis 1d4 / 2d4, 2d4 / 3d6, 2d6 / 4d6 selon le palier).
+- Chacune donne une **action gratuite** du même nom (déclencheur et effet du document, deux boutons de dégâts : pour soi et pour l'ennemi) dans l'onglet Actions :
+  - tant que la matéria est portée dans l'inventaire (pas rangée dans un contenant) ;
+  - ou tant qu'elle est sertie dans l'armure portée : le menu des matérias de l'armure propose « Element-Ablative (Greater) (materia, lightning) », etc.
+  Portée et sertie à la fois : une seule action.
+- Les quatre matérias sans élément du document restent, avec une note qui renvoie aux matérias d'élément ; elles ne sont plus proposées dans le menu de l'armure.
+- Technique : une matéria sertie peut maintenant donner une fiche (comme un objet porté) ; la remise d'accord au démarrage attend le chargement des matérias.
+
+**Personnages existants** : une matéria Element-Ablative déjà dans un inventaire (ou renommée à la main) est l'ancienne fiche sans action. Remplacez-la par la matéria de son élément depuis le compendium.
+
 ## 1.2.38
 
 Sorts à émanation : une aura à la place d'un effet à poser sur chacun (remarque du 18/12 : « Le sort Bless est assez bizarre. Il devrait poser une aura plutôt que de forcer à donner l'effet aux personnes alentour »).
