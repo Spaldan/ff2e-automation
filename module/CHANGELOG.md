@@ -1,5 +1,25 @@
 # Journal des versions
 
+## 1.2.36
+
+Dédicaces multiclasses relues une par une (remarque du 17/12 : « la Reaper n'est pas censée donner Act Together, pourtant elle le fait »). Un don de dédicace ne doit donner que ce que son texte dit, jamais la capacité entière de la classe. Les 38 dédicaces et leurs 336 dons ont été comparés à leurs documents ; sept défauts trouvés et corrigés :
+
+- **Reaper Dedication** donnait la capacité « Avatar » de la classe en entier : Call Avatar, mais aussi **Act Together**, le Hunter's Shroud et la capacité initiale de l'Avatar (Shadow Strike, Hallowed Strikes, Breath Weapon). Elle donne maintenant : le choix du type d'Avatar (« Voidsent / Sin Eater / Wyvern Avatar (Dedication) », compétences du type entraînées) et l'action Call Avatar, rien d'autre. La suite vient des dons du document :
+  - Initial Avatar Ability (don 4) → la capacité initiale du type choisi ;
+  - Tandem Synergy (don 8) → « Hunter's Shroud (Dedication) » (la case Hunter's Shroud, sans aucune action) ;
+  - Act Together (don 10) → l'action Act Together **du Reaper** (le don donnait celle du Beastmaster) ;
+  - Hunter's Path (don 10) → « niveau de reaper = niveau – 9 » appliqué : Brand of Death fait 1d6 (2d6 au niveau 20), et le bonus de niveau 17 de Patience n'est jamais atteint.
+- **Berserker — Instinct Ability (don 6)** donnait l'instinct entier de la classe : sa « Specialization Ability » (rage +6 / +12…) se déclenchait dès que le personnage avait Weapon Specialization par sa propre classe (Fighter, Monk…). Le don donne maintenant « <Instinct>: Instinct Ability (Dedication) » : la capacité de rage de l'instinct seule, sans capacité de spécialisation ni Raging Resistance.
+- **Engineer Dedication, chemin Magitek Pilot** : la variante de dédicace donnait l'action Collapse Mech (« you don't gain any other abilities that modify or use that opus »). Retirée. L'archétype à part Magitek Pilot Dedication, dont le texte la donne, l'accorde lui-même.
+- **Machinist — Mechanical Superiority (don 4)** : avec les Multi Tools, deux outils étaient proposés comme pour la classe ; un seul maintenant (« you gain only one tool instead of two »).
+- **Thief — Sneak Attacker (don 4)** : le don ne posait pas les valeurs lues par la capacité Sneak Attack ; l'attaque sournoise ne faisait aucun dégât avec la dédicace. Elle fait maintenant 1d4 (1d6 au niveau 6), sans dés supplémentaires.
+- **SeeD Dedication** : la capacité Spell Cards donnait le compteur de Seed Cards de la classe (niveau + Charisme), alors que la dédicace n'en donne pas (« You do not gain seed cards during your daily preparations »). Plus de compteur avec la dédicace seule ; il apparaît avec Mag-RF (2 + rang de SeeD + Charisme) et suit Mid-Mag-RF, High-Mag-RF (4 + rang) et SeeD Elite.
+- Faute de frappe des données d'origine corrigée au passage (classe Reaper) : la 3e marque de Brand of Death (niveau 19) ne s'appliquait pas pour le Voidsent et le Wyvern.
+
+Les 31 autres dédicaces donnent bien ce que leur document dit (variantes « (Dedication) » limitées, ou « You gain the X class feature » quand le texte donne la capacité entière). Un nouveau contrôle vérifie ces points à chaque version, ainsi qu'aucun don de dédicace n'accorde la fiche d'une autre classe.
+
+**Personnages déjà créés** : un personnage qui a déjà pris l'un de ces dons garde les fiches reçues à l'époque. Retirez le don puis remettez-le (Reaper Dedication, Instinct Ability, Engineer Dedication, Mechanical Superiority, SeeD Dedication) pour recevoir les bonnes fiches.
+
 ## 1.2.35
 
 - **Interface « style Final Fantasy » — liens illisibles dans les fiches.** Dans les fiches d'objet (dons, capacités, sorts, actions…), de personnage et de PNJ, le nom d'un lien (« Primordial Vessel », un effet, un sort) ou d'un jet dans le texte s'affichait en clair sur un fond gris clair : on ne lisait presque rien (contraste 1,1). Foundry force ce fond gris sur les fenêtres de l'ancien modèle ; le thème y remet ses couleurs (fond sombre teinté de bleu, liseré bleu, texte clair : contraste 8 à 11). Les cartes de discussion étaient déjà lisibles.
