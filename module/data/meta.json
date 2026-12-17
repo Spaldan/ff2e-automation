@@ -1,0 +1,65 @@
+{
+ "version": "1.2.34",
+ "packs": {
+  "ff2e-classes": {
+   "label": "FF2e - Classes",
+   "type": "Item",
+   "count": 79
+  },
+  "ff2e-class-features": {
+   "label": "FF2e - Class Features",
+   "type": "Item",
+   "count": 2481
+  },
+  "ff2e-feats": {
+   "label": "FF2e - Feats",
+   "type": "Item",
+   "count": 5126
+  },
+  "ff2e-actions": {
+   "label": "FF2e - Actions & Limit Breaks",
+   "type": "Item",
+   "count": 661
+  },
+  "ff2e-spells": {
+   "label": "FF2e - Spells",
+   "type": "Item",
+   "count": 1028
+  },
+  "ff2e-equipment": {
+   "label": "FF2e - Equipment & Materia",
+   "type": "Item",
+   "count": 776
+  },
+  "ff2e-effects": {
+   "label": "FF2e - Effects",
+   "type": "Item",
+   "count": 1439
+  },
+  "ff2e-ancestries": {
+   "label": "FF2e - Ancestries & Heritages",
+   "type": "Item",
+   "count": 176
+  },
+  "ff2e-bestiary": {
+   "label": "FF2e - Bestiary",
+   "type": "Actor",
+   "count": 145
+  },
+  "ff2e-companions": {
+   "label": "FF2e - Companions",
+   "type": "Actor",
+   "count": 56
+  },
+  "ff2e-journals": {
+   "label": "FF2e - Rules Journals",
+   "type": "JournalEntry",
+   "count": 8
+  },
+  "ff2e-macros": {
+   "label": "FF2e - Macros",
+   "type": "Macro",
+   "count": 3
+  }
+ }
+}

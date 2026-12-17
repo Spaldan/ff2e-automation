@@ -1,0 +1,20 @@
+FF2e Automation — licence et mentions
+
+1. Code du module (dossier scripts/, lang/, module.json)
+   Fourni pour un usage privé et non commercial dans vos propres parties Foundry VTT.
+   Vous pouvez le copier et le modifier pour votre table. Aucune garantie n'est donnée.
+
+2. Contenu de jeu (dossier data/)
+   Contenu homebrew « FF2e » (adaptation fan-made de Final Fantasy pour Pathfinder 2e) rédigé par ses auteurs
+   et repris ici tel que fourni par l'utilisateur de ce module (documents corrigés/équilibrés + pages du wiki FF2e).
+   Les droits sur ce contenu appartiennent à leurs auteurs. Les mécanismes de jeu issus de Pathfinder
+   Second Edition sont utilisés sous la licence ORC (Open RPG Creative License) lorsqu'elle s'applique.
+   Les champs « publication » des objets l'indiquent (licence ORC).
+
+3. Marques
+   Final Fantasy est une marque de Square Enix. Pathfinder est une marque de Paizo Inc.
+   Foundry Virtual Tabletop est une marque de Foundry Gaming LLC.
+   Ce module est un projet de fans : il n'est ni affilié, ni parrainé, ni approuvé par ces sociétés.
+   Il ne doit pas être vendu ni redistribué publiquement sans l'accord des auteurs du contenu FF2e.
+
+4. Ce module ne contient aucun fichier du système PF2e : il s'appuie sur le système PF2e installé sur votre serveur.

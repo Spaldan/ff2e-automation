@@ -1,0 +1,568 @@
+{
+  "id": "ff2e-automation",
+  "title": "FF2e Automation",
+  "description": "Module d'automatisation Foundry VTT (Pathfinder 2e) du homebrew FF2e : classes, dons, sorts, objets, matérias (à la place des runes), armes à feu avancées et armes doubles, effets prêts à l'emploi, ascendances, bestiaire, compagnons (éidolons), journaux de règles, écoles de magie Arcanima / Blue / Thaumaturgy / Conjury et éléments e-fire… e-unaspected.",
+  "url": "https://github.com/Spaldan/ff2e-automation",
+  "manifest": "https://github.com/Spaldan/ff2e-automation/releases/latest/download/module.json",
+  "download": "https://github.com/Spaldan/ff2e-automation/releases/latest/download/module.zip",
+  "bugs": "https://github.com/Spaldan/ff2e-automation/issues",
+  "version": "1.2.34",
+  "authors": [
+    {
+      "name": "FF2e Automation (fan homebrew, usage privé)"
+    }
+  ],
+  "license": "LICENSE.txt",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.370"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "manifest": "https://github.com/foundryvtt/pf2e/releases/latest/download/system.json",
+        "compatibility": {
+          "minimum": "8.7.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/ff2e-automation.css",
+    "styles/ff2e-theme.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "flags": {
+    "ff2e-automation": {
+      "pf2e-homebrew": {
+        "skills": {
+          "additional": {
+            "vehicles": {
+              "label": "Vehicles",
+              "attribute": "dex"
+            },
+            "computers": {
+              "label": "Computers",
+              "attribute": "int"
+            }
+          }
+        },
+        "damageTypes": {
+          "e-fire": {
+            "label": "Fire",
+            "category": "energy",
+            "icon": "fa-fire"
+          },
+          "e-water": {
+            "label": "Water",
+            "category": "energy",
+            "icon": "fa-droplet"
+          },
+          "e-wind": {
+            "label": "Wind",
+            "category": "energy",
+            "icon": "fa-wind"
+          },
+          "e-earth": {
+            "label": "Earth",
+            "category": "energy",
+            "icon": "fa-mountain"
+          },
+          "e-lightning": {
+            "label": "Lightning",
+            "category": "energy",
+            "icon": "fa-bolt"
+          },
+          "e-ice": {
+            "label": "Ice",
+            "category": "energy",
+            "icon": "fa-snowflake"
+          },
+          "e-holy": {
+            "label": "Holy",
+            "category": "energy",
+            "icon": "fa-sun"
+          },
+          "e-shadow": {
+            "label": "Shadow",
+            "category": "energy",
+            "icon": "fa-moon"
+          },
+          "e-unaspected": {
+            "label": "Unaspected",
+            "category": "energy",
+            "icon": "fa-circle"
+          }
+        },
+        "languages": {
+          "aetherkin": "Aetherkin",
+          "al-bhed": "Al Bhed",
+          "android": "Android",
+          "auri": "Auri",
+          "bangaa": "Bangaa",
+          "burmecian": "Burmecian",
+          "elezen": "Elezen",
+          "forgekin": "Forgekin",
+          "gria": "Gria",
+          "lalafell": "Lalafell",
+          "loporrit": "Loporrit",
+          "lupin": "Lupin",
+          "miqote": "Miqo’te",
+          "moogle": "Moogle",
+          "nimblekin": "Nimblekin",
+          "nu-mou": "Nu Mou",
+          "proudkin": "Proudkin",
+          "qu": "Qu",
+          "roegadyn": "Roegadyn",
+          "ronso": "Ronso",
+          "slood": "Slood",
+          "vieran": "Vieran",
+          "yeti": "Yeti"
+        },
+        "classTraits": {
+          "arcanist": "Arcanist",
+          "astrologian": "Astrologian",
+          "attacker": "Attacker",
+          "beastmaster": "Beastmaster",
+          "berserker": "Berserker",
+          "bird-mighty-raptor": "Bird Mighty Raptor",
+          "bird-swift-bird": "Bird Swift Bird",
+          "black-chocobo-rare": "Black Chocobo Rare",
+          "blaster": "Blaster",
+          "blue-mage": "Blue Mage",
+          "celebrant": "Celebrant",
+          "chemist": "Chemist",
+          "chocobo-mountain-black": "Chocobo Mountain Black",
+          "chocobo-prairie-yellow": "Chocobo Prairie Yellow",
+          "conjurer": "Conjurer",
+          "dancer": "Dancer",
+          "defender": "Defender",
+          "disciple": "Disciple",
+          "dragoon": "Dragoon",
+          "drake-ashdrake": "Drake Ashdrake",
+          "drake-slinking-drake": "Drake Slinking Drake",
+          "elementalist": "Elementalist",
+          "emerald-carbuncle": "Emerald Carbuncle",
+          "engineer": "Engineer",
+          "enhancer": "Enhancer",
+          "garuda-egi": "Garuda Egi",
+          "gunner": "Gunner",
+          "healer": "Healer",
+          "hound-brave-wolf": "Hound Brave Wolf",
+          "hound-friendly-dog": "Hound Friendly Dog",
+          "ifrit-egi": "Ifrit Egi",
+          "illusionist": "Illusionist",
+          "imp-marauding-imp": "Imp Marauding Imp",
+          "imp-scheming-imp": "Imp Scheming Imp",
+          "jammer": "Jammer",
+          "knight": "Knight",
+          "machinist": "Machinist",
+          "mandragora-onion-knight": "Mandragora Onion Knight",
+          "mandragora-tomato-prince": "Mandragora Tomato Prince",
+          "nouliths": "Nouliths",
+          "palamute-dual-bladed-chain": "Palamute Dual Bladed Chain",
+          "palamute-guarding-parasol": "Palamute Guarding Parasol",
+          "palamute-steel-fang": "Palamute Steel Fang",
+          "palamute-stoutcore-fang": "Palamute Stoutcore Fang",
+          "palico-coral-orchestra": "Palico Coral Orchestra",
+          "palico-flashfly-cage": "Palico Flashfly Cage",
+          "palico-meowlatov-cocktail": "Palico Meowlatov Cocktail",
+          "palico-plunderblade": "Palico Plunderblade",
+          "palico-shieldspire": "Palico Shieldspire",
+          "palico-vigorwasp-cage": "Palico Vigorwasp Cage",
+          "reaper": "Reaper",
+          "red-mage": "Red Mage",
+          "ruby-carbuncle": "Ruby Carbuncle",
+          "rune-fencer": "Rune Fencer",
+          "sage": "Sage",
+          "samurai": "Samurai",
+          "scalekin-deepsea-delver": "Scalekin Deepsea Delver",
+          "scalekin-swift-swimmer": "Scalekin Swift Swimmer",
+          "seed": "Seed",
+          "sin-eater-avatar-forgiven": "Sin Eater Avatar Forgiven",
+          "sin-eater-avatar-unforgiven": "Sin Eater Avatar Unforgiven",
+          "sword-saint": "Sword Saint",
+          "thief": "Thief",
+          "tiger-crouching-tiger": "Tiger Crouching Tiger",
+          "tiger-pouncing-tiger": "Tiger Pouncing Tiger",
+          "titan-egi": "Titan Egi",
+          "topaz-carbuncle": "Topaz Carbuncle",
+          "viper": "Viper",
+          "voidsent-avatar-marauding": "Voidsent Avatar Marauding",
+          "voidsent-avatar-scheming": "Voidsent Avatar Scheming",
+          "warmage": "Warmage",
+          "wyvern-avatar-defensive": "Wyvern Avatar Defensive",
+          "wyvern-avatar-offensive": "Wyvern Avatar Offensive",
+          "yellow-chocobo": "Yellow Chocobo"
+        },
+        "weaponGroups": {
+          "gun-arm": "Gun Arm",
+          "none": "None",
+          "power-weapon": "Power Weapon"
+        },
+        "creatureTraits": {
+          "aerial": "Aerial",
+          "aetherkin": "Aetherkin",
+          "animated": "Animated",
+          "au-ra": "Au Ra",
+          "avatar": "Avatar",
+          "bangaa": "Bangaa",
+          "burmecian": "Burmecian",
+          "chocobo": "Chocobo",
+          "cloudkin": "Cloudkin",
+          "elezen": "Elezen",
+          "ff": "FF2e",
+          "forgekin": "Forgekin",
+          "gria": "Gria",
+          "hrothgar": "Hrothgar",
+          "hyur": "Hyur",
+          "lalafell": "Lalafell",
+          "loporrit": "Loporrit",
+          "lupin": "Lupin",
+          "lynian": "Lynian",
+          "machina": "Machina",
+          "magitek": "Magitek",
+          "mandragora": "Mandragora",
+          "miqote": "Miqote",
+          "moogle": "Moogle",
+          "nimblekin": "Nimblekin",
+          "nu-mou": "Nu Mou",
+          "order": "Order",
+          "pet": "Pet",
+          "proudkin": "Proudkin",
+          "qu": "Qu",
+          "roegadyn": "Roegadyn",
+          "sin-eater": "Sin Eater",
+          "slood": "Slood",
+          "viera": "Viera",
+          "wavekin": "Wavekin",
+          "yeti": "Yeti"
+        },
+        "featTraits": {
+          "acclaim": "Acclaim",
+          "adaptation": "Adaptation",
+          "aetheric": "Aetheric",
+          "aetherkin": "Aetherkin",
+          "animated": "Animated",
+          "apex": "Apex",
+          "arcana": "Arcana",
+          "arcanima": "Arcanima",
+          "au-ra": "Au Ra",
+          "avatar": "Avatar",
+          "avian": "Avian",
+          "bangaa": "Bangaa",
+          "black": "Black",
+          "blue": "Blue",
+          "breathshape": "Breathshape",
+          "burmecian": "Burmecian",
+          "chained": "Chained",
+          "chant": "Chant",
+          "charge": "Charge",
+          "chocokin": "Chocokin",
+          "cloudkin": "Cloudkin",
+          "conduit": "Conduit",
+          "conjury": "Conjury",
+          "courage": "Courage",
+          "cure": "Cure",
+          "dance": "Dance",
+          "darkside": "Darkside",
+          "dimensional": "Dimensional",
+          "dragon": "Dragon",
+          "effusion": "Effusion",
+          "elezen": "Elezen",
+          "enochian": "Enochian",
+          "ff": "FF2e",
+          "fiend": "Fiend",
+          "finish": "Finish",
+          "fission": "Fission",
+          "flair": {
+            "label": "Flair",
+            "description": "Actions with the flair trait tweak your weapon arts. You must use a flair action directly before the weapon art you wish to alter. If you use any action (including free actions and reactions) without the weapon art trait directly after, you waste the benefits of the flair action. Any additional effects added by a flair action are part of the weapon art's effect, not of the flair action itself."
+          },
+          "forgekin": "Forgekin",
+          "furinkazan": "Furinkazan",
+          "fury": "Fury",
+          "fusion": {
+            "label": "Fusion",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-all": {
+            "label": "Fusion All",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-earth": {
+            "label": "Fusion Earth",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-fire": {
+            "label": "Fusion Fire",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-holy": {
+            "label": "Fusion Holy",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-ice": {
+            "label": "Fusion Ice",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-lightning": {
+            "label": "Fusion Lightning",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-poison": {
+            "label": "Fusion Poison",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-shadow": {
+            "label": "Fusion Shadow",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-wind": {
+            "label": "Fusion Wind",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "geomancy": "Geomancy",
+          "green": "Green",
+          "gria": "Gria",
+          "hand": "Hand",
+          "hrothgar": "Hrothgar",
+          "hyur": "Hyur",
+          "ice": "Ice",
+          "incapacitate": "Incapacitate",
+          "interact": "Interact",
+          "juggle": "Juggle",
+          "junction": "Junction",
+          "kingsglaive": "Kingsglaive",
+          "lalafell": "Lalafell",
+          "leader": "Leader",
+          "lightning": "Lightning",
+          "limit-break": "Limit Break",
+          "loporrit": "Loporrit",
+          "loyalty": "Loyalty",
+          "lupin": "Lupin",
+          "lynian": "Lynian",
+          "magic": "Magic",
+          "magitek": "Magitek",
+          "mandragora": "Mandragora",
+          "manifest": "Manifest",
+          "mantra": "Mantra",
+          "miqote": "Miqote",
+          "modifications": "Modifications",
+          "moogle": "Moogle",
+          "motif": "Motif",
+          "necromancy": "Necromancy",
+          "nimblekin": "Nimblekin",
+          "nu-mou": "Nu Mou",
+          "open": "Open",
+          "other-classes": "Other Classes",
+          "phantasmal": "Phantasmal",
+          "proudkin": "Proudkin",
+          "purge": "Purge",
+          "qu": "Qu",
+          "roegadyn": "Roegadyn",
+          "runic": "Runic",
+          "sin-eater": "Sin Eater",
+          "slood": "Slood",
+          "song": "Song",
+          "spark": "Spark",
+          "spellblade": "Spellblade",
+          "splash": "Splash",
+          "ss-apex": {
+            "label": "Apex",
+            "description": "Powerful weapon arts temporarily break your concentration on your style. When you use a weapon art that has the apex trait, you end any style you had active until you reactivate it. The energy required to perform an apex art is severely taxing; you can only use one apex art per round, even if you re-enter your style."
+          },
+          "summoning": "Summoning",
+          "surpassing": "Surpassing",
+          "technology": "Technology",
+          "teleport": "Teleport",
+          "thaumaturgy": "Thaumaturgy",
+          "time-skip": "Time Skip",
+          "transformation": "Transformation",
+          "trick": "Trick",
+          "tripartite": "Tripartite",
+          "twelvesward": "Twelvesward",
+          "unaspected": "Unaspected",
+          "unchained": "Unchained",
+          "unmend": "Unmend",
+          "variation": "Variation",
+          "viera": "Viera",
+          "wavekin": "Wavekin",
+          "weapon-art": {
+            "label": "Weapon Art",
+            "description": "Sword Saints channel their skills through their weapon arts. You can use an art only if your basic style is active and its requisite weapons are in your hands, unless otherwise specified. If an action has the weapon art trait, that action also has the Concentrate trait unless another ability changes this. If a weapon art allows you to choose an element, that art gains that element's trait. If you use an action with the weapon art trait, savage aim materia attached to your weapons is suppressed until the start of your next turn."
+          },
+          "white": "White",
+          "wind": "Wind",
+          "yeti": "Yeti",
+          "commando": "Commando",
+          "concentration": "Concentration",
+          "conjuration": "Conjuration",
+          "divination": "Divination",
+          "evocation": "Evocation",
+          "fusion-unaspected": {
+            "label": "Fusion Unaspected",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "limit-level-1": "Limit Level 1",
+          "limit-level-2": "Limit Level 2",
+          "limit-level-3": "Limit Level 3",
+          "limit-level-4": "Limit Level 4",
+          "manadrive": "Manadrive",
+          "medic": "Medic",
+          "non-elemental": "Non Elemental",
+          "ravager": "Ravager",
+          "saboteur": "Saboteur",
+          "sentinel": "Sentinel",
+          "style": {
+            "label": "Style",
+            "description": "Special stances dedicated to specific types of weapons. Styles can be used in conjunction with each other, as long as you meet the requirements for each. Styles can also be used freely in conjunction with stances. Styles last until an apex art is used, until you Dismiss it, or if you are no longer wielding your requisite weapon(s) at the end of your turn, unless another effect dictates otherwise. While you have a style active, you gain an item bonus to the DC of any checks made to Disarm your weapons. This bonus is equal to 1 plus the value of your weapon's heaven's eye materia."
+          },
+          "synergist": "Synergist",
+          "timer": "Timer",
+          "triple-triad": "Triple Triad"
+        },
+        "spellTraits": {
+          "abjuration": "Abjuration",
+          "audible": "Audible",
+          "avatar": "Avatar",
+          "bahamut": "Bahamut",
+          "black": "Black",
+          "blue": "Blue",
+          "chocokin": "Chocokin",
+          "cure": "Cure",
+          "darkside": "Darkside",
+          "effusion": "Effusion",
+          "ff": "FF2e",
+          "fusion": {
+            "label": "Fusion",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "fusion-shadow": {
+            "label": "Fusion Shadow",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "geomancy": "Geomancy",
+          "green": "Green",
+          "iaijutsu": "Iaijutsu",
+          "ice": "Ice",
+          "kingsglaive": "Kingsglaive",
+          "lightning": "Lightning",
+          "necromancy": "Necromancy",
+          "non-elemental": "Non Elemental",
+          "phantasmal": "Phantasmal",
+          "runic": "Runic",
+          "song": "Song",
+          "spellblade": "Spellblade",
+          "summoning": "Summoning",
+          "tandem": "Tandem",
+          "time": "Time",
+          "transformation": "Transformation",
+          "unaspected": "Unaspected",
+          "unmend": "Unmend",
+          "variation": "Variation",
+          "white": "White",
+          "wind": "Wind"
+        },
+        "weaponTraits": {
+          "area": "Area",
+          "bardic": "Bardic",
+          "bifurcated": "Bifurcated",
+          "black": "Black",
+          "critical-wind": "Critical Wind",
+          "culinarian": "Culinarian",
+          "double-d10": {
+            "label": "Double d10",
+            "description": "The double trait signifies that the weapon is double-ended, allowing a skilled wielder to use the rebound from a successful hit to empower the next. See the effect « Double Weapon Rebound » for the automated version."
+          },
+          "double-d12": {
+            "label": "Double d12",
+            "description": "The double trait signifies that the weapon is double-ended, allowing a skilled wielder to use the rebound from a successful hit to empower the next. See the effect « Double Weapon Rebound » for the automated version."
+          },
+          "double-d6": {
+            "label": "Double d6",
+            "description": "The double trait signifies that the weapon is double-ended, allowing a skilled wielder to use the rebound from a successful hit to empower the next. See the effect « Double Weapon Rebound » for the automated version."
+          },
+          "double-d8": {
+            "label": "Double d8",
+            "description": "The double trait signifies that the weapon is double-ended, allowing a skilled wielder to use the rebound from a successful hit to empower the next. See the effect « Double Weapon Rebound » for the automated version."
+          },
+          "ff": "FF2e",
+          "ff2e-mystic": {
+            "label": "Mystic",
+            "description": "This weapon uses magical power to attack, rather than brute strength. You must use your Intelligence modifier instead of your Strength modifier on attack rolls using this weapon. If you have access to spellcasting from a magical tradition, you may instead use the attribute modifier that you use to determine your spell DC or spell attack rolls. Additionally, you may add half the modifier you use to determine your attack roll to the weapon’s damage. Finally, the weapon counts as having the Magical tag for overcoming resistance. — Automated by FF2e Automation for every weapon that carries this trait; the weapon's sheet (Details tab) lets you choose the attribute."
+          },
+          "fusion-wind": {
+            "label": "Fusion Wind",
+            "description": "Actions with the fusion trait bend and combine elemental forces together. The fusion trait is followed by one element type. All damage dealt by the action uses the weaker of the target’s resistances, weaknesses, and immunities between the action’s normal damage and the damage type listed in the fusion trait. For instance, if an effect dealt fire damage normally, but had the fusion lightning trait, a creature normally immune to fire but susceptible to lightning damage would take full damage from the effect."
+          },
+          "geomancy": "Geomancy",
+          "ice": "Ice",
+          "knockback": "Knockback",
+          "lightning": "Lightning",
+          "lynian": "Lynian",
+          "mana-amp": {
+            "label": "ManaAmp",
+            "description": "While you hold this weapon in two hands, you add the item bonus of its Heaven’s Eye materia to your spell attack rolls and your spell DCs. — Automated by FF2e Automation for every weapon that carries this trait."
+          },
+          "moogle": "Moogle",
+          "non-elemental": "Non Elemental",
+          "opus": "Opus",
+          "paired": "Paired",
+          "palette": "Palette",
+          "professional-arcana": "Professional Arcana",
+          "professional-astromancy-lore": "Professional Astromancy Lore",
+          "professional-nature": "Professional Nature",
+          "scatter-10-ft": "Scatter 10 Ft",
+          "tonkin": "Tonkin",
+          "triple-barrel": {
+            "label": "Triple Barrel",
+            "description": "This weapon has three barrels loaded with a special magazine. Firing all three in one Strike increases the weapon damage die and the fatal die by two steps and gives the weapon the kickback trait. See the effect « Triple-Barrel (all barrels) »."
+          },
+          "unaspected": "Unaspected",
+          "white": "White",
+          "wind": "Wind"
+        },
+        "equipmentTraits": {
+          "arcanima": "Arcanima",
+          "black": "Black",
+          "blue": "Blue",
+          "conjury": "Conjury",
+          "ff": "FF2e",
+          "field": "Field",
+          "geomancy": "Geomancy",
+          "green": "Green",
+          "ice": "Ice",
+          "lightning": "Lightning",
+          "materia": "Materia",
+          "necromancy": "Necromancy",
+          "palette": "Palette",
+          "seasoning": "Seasoning",
+          "stellazio": "Stellazio",
+          "summoning": "Summoning",
+          "thaumaturgy": "Thaumaturgy",
+          "time": "Time",
+          "unaspected": "Unaspected",
+          "white": "White",
+          "wind": "Wind"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+ "ammoTypes": {
+  "ff2e-vega-magazine": {
+   "label": "Vega Magazine",
+   "magazine": 10
+  },
+  "ff2e-high-caliber-cartridge": {
+   "label": "High-Caliber Cartridges",
+   "magazine": false
+  },
+  "ff2e-high-caliber-magazine": {
+   "label": "High-Caliber Magazine",
+   "magazine": 8
+  },
+  "ff2e-low-caliber-cartridge": {
+   "label": "Low-Caliber Cartridges",
+   "magazine": false
+  },
+  "ff2e-low-caliber-magazine": {
+   "label": "Low-Caliber Magazine",
+   "magazine": 8
+  },
+  "ff2e-mako-round": {
+   "label": "Mako Rounds",
+   "magazine": false
+  },
+  "ff2e-mid-caliber-cartridge": {
+   "label": "Mid-Caliber Cartridges",
+   "magazine": false
+  },
+  "ff2e-mid-caliber-magazine": {
+   "label": "Mid-Caliber Magazine",
+   "magazine": 8
+  },
+  "ff2e-shotgun-shell": {
+   "label": "Shotgun Shells",
+   "magazine": false
+  },
+  "ff2e-trigger-round": {
+   "label": "Trigger Rounds",
+   "magazine": false
+  },
+  "ff2e-triple-barrel-magazine": {
+   "label": "Triple-Barrel Magazine",
+   "magazine": 9
+  },
+  "ff2e-anchor-shell": {
+   "label": "Anchor Shell",
+   "magazine": false
+  },
+  "ff2e-crossbow-bolt": {
+   "label": "Crossbow Bolt",
+   "magazine": false
+  },
+  "ff2e-vial-of-solution": {
+   "label": "Vial Of Solution",
+   "magazine": false
+  },
+  "ff2e-battery": {
+   "label": "Battery",
+   "magazine": false
+  },
+  "ff2e-arrow": {
+   "label": "Arrow",
+   "magazine": false
+  },
+  "ff2e-bolt": {
+   "label": "Bolt",
+   "magazine": false
+  }
+ },
+ "languages": {
+  "aetherkin": "Aetherkin",
+  "al-bhed": "Al Bhed",
+  "android": "Android",
+  "auri": "Auri",
+  "bangaa": "Bangaa",
+  "burmecian": "Burmecian",
+  "elezen": "Elezen",
+  "forgekin": "Forgekin",
+  "gria": "Gria",
+  "lalafell": "Lalafell",
+  "loporrit": "Loporrit",
+  "lupin": "Lupin",
+  "miqote": "Miqo’te",
+  "moogle": "Moogle",
+  "nimblekin": "Nimblekin",
+  "nu-mou": "Nu Mou",
+  "proudkin": "Proudkin",
+  "qu": "Qu",
+  "roegadyn": "Roegadyn",
+  "ronso": "Ronso",
+  "slood": "Slood",
+  "vieran": "Vieran",
+  "yeti": "Yeti"
+ },
+ "weaponGroups": {
+  "gun-arm": "Gun Arm",
+  "none": "None",
+  "power-weapon": "Power Weapon"
+ }
+}

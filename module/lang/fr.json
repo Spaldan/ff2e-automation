@@ -1,0 +1,125 @@
+{
+  "PF2E": {
+    "TraitArcane": "Arcanima",
+    "TraitDivine": "Blue",
+    "TraitOccult": "Thaumaturgy",
+    "TraitPrimal": "Conjury",
+    "WeaponPotencyRune1": "Heaven’s Eye I (+1)",
+    "WeaponPotencyRune2": "Heaven’s Eye II (+2)",
+    "WeaponPotencyRune3": "Heaven’s Eye III (+3)",
+    "WeaponPotencyRune4": "Heaven’s Eye IV (+4)",
+    "Item": {
+      "Weapon": {
+        "Rune": {
+          "Potency": "Heaven’s Eye (potency)",
+          "Striking": {
+            "Striking": "Savage Aim I",
+            "Greater": "Savage Aim II",
+            "Major": "Savage Aim III",
+            "Mythic": "Savage Aim IV"
+          }
+        },
+        "MaterialAndRunes": {
+          "Title": "Material Composition and Materia"
+        }
+      },
+      "Armor": {
+        "Rune": {
+          "Resilient": {
+            "Label": "Savage Might materia"
+          }
+        },
+        "Resilient": "Savage Might"
+      },
+      "Shield": {
+        "Rune": {
+          "Reinforcing": {
+            "Minor": "Reinforcing I",
+            "Lesser": "Reinforcing II",
+            "Moderate": "Reinforcing III",
+            "Greater": "Reinforcing IV",
+            "Major": "Reinforcing V",
+            "Supreme": "Reinforcing VI",
+            "Label": "Reinforcing materia"
+          }
+        }
+      },
+      "Physical": {
+        "MaterialRunes": {
+          "Label": "Precious Material and Materia"
+        }
+      }
+    },
+    "PotencyRuneLabel": "Heaven’s Eye materia",
+    "StrikingRuneLabel": "Savage Aim materia",
+    "ArmorPotencyRune1": "Battledance I (+1)",
+    "ArmorPotencyRune2": "Battledance II (+2)",
+    "ArmorPotencyRune3": "Battledance III (+3)",
+    "ArmorPotencyRune4": "Battledance IV (+4)",
+    "ArmorResilientRune": "Savage Might I",
+    "ArmorGreaterResilientRune": "Savage Might II",
+    "ArmorMajorResilientRune": "Savage Might III",
+    "ArmorMythicResilientRune": "Savage Might IV",
+    "PropertyRuneLabel1": "Materia (1st)",
+    "PropertyRuneLabel2": "Materia (2nd)",
+    "PropertyRuneLabel3": "Materia (3rd)",
+    "PropertyRuneLabel4": "Materia (4th)",
+    "PropertyRuneLabel5": "Materia (5th)"
+  },
+  "FF2e": {
+    "Settings": {
+      "MateriaDropdown": {
+        "Name": "Matérias à la place des runes dans les menus de runes",
+        "Hint": "Dans une arme, une armure ou un bouclier, le menu des runes n'affiche que les matérias FF2e (les valeurs déjà choisies sont conservées)."
+      },
+      "MateriaImageBase": {
+        "Name": "Dossier des images de matéria (adresse)",
+        "Hint": "Utilisé à l'installation du contenu. Les cinq images s'appellent « Matéria bleue / verte / jaune / violette / rouge .png ». Réinstallez le contenu après modification."
+      },
+      "QuickEffects": {
+        "Name": "Moins de clics (effets posés à l'utilisation, cases décochées seules)",
+        "Hint": "Utiliser une action pose son effet sans le bouton « Apply Effect » ; une nouvelle posture remplace l'ancienne ; les cases qui valent pour un seul jet se décochent seules après ce jet. Décochez ce réglage pour retrouver le fonctionnement normal de Pathfinder."
+      },
+      "GroupToggles": {
+        "Name": "Onglet Actions : cases regroupées par capacité",
+        "Hint": "Les cases de l'onglet Actions sont triées par nom de capacité ; une capacité qui a plusieurs cases reçoit une ligne de titre repliable, et ses cases perdent le nom répété. Décochez pour retrouver la liste plate de Pathfinder (sur ce poste seulement)."
+      },
+      "UiTheme": {
+        "Name": "Interface style Final Fantasy",
+        "Hint": "Change l'apparence des fenêtres, des fiches et du chat sur ce poste seulement : chaque joueur choisit son ère. « Aucune » rend l'apparence normale de Foundry.",
+        "Off": "Aucune (Foundry normal)",
+        "Era14": "FF14 à FF16 — ardoise et or",
+        "Era10": "FF10 à FF13 — verre indigo et turquoise",
+        "Era7": "FF7 à FF9 — bleu nuit, biseau argenté",
+        "Era1": "FF1 à FF6 — bleu roi, bord blanc, pixels"
+      },
+      "UiCursor": {
+        "Name": "Curseur du thème",
+        "Hint": "Remplace la flèche de la souris par celle du thème (sur ce poste). Décochez pour garder votre curseur habituel."
+      },
+      "UiLogo": {
+        "Name": "Image d'en-tête de la fiche de personnage",
+        "Hint": "Choisissez une image de votre Foundry : elle s'affiche à la place du titre « FF2e » en haut à gauche de la fiche de personnage (sur ce poste). Vide = le titre « FF2e »."
+      },
+      "UiLogoHeight": {
+        "Name": "Hauteur de l'image d'en-tête (pixels)",
+        "Hint": "Hauteur de l'image en haut de la fiche de personnage. Les marges vides autour de l'image sont coupées toutes seules : l'image remplit donc cette hauteur (ou la largeur de la colonne)."
+      },
+      "PromptOnStart": {
+        "Name": "Proposer l'installation au démarrage",
+        "Hint": "Le MJ voit une fenêtre si le contenu FF2e est absent ou n'est pas à jour."
+      },
+      "RestrictSpells": {
+        "Name": "Sorts de classe réservés à leur classe",
+        "Hint": "Empêche d'ajouter un sort de classe à un personnage d'une autre classe (sorts AMP de l'Engineer : Engineer uniquement ; autres sorts de classe : la classe ou son archétype « Dedication »). Un sort donné par une règle n'est jamais bloqué.",
+        "All": "Toutes les classes (par défaut)",
+        "Engineer": "Sorts de l'Engineer seulement",
+        "Off": "Désactivé"
+      }
+    },
+    "Restrict": {
+      "BlockedStrict": "« {spell} » est réservé à la classe {cls} : {actor} ne peut pas le prendre. (Réglage du module : « Sorts de classe réservés à leur classe »)",
+      "Blocked": "« {spell} » est réservé à la classe {cls} (ou à son archétype Dedication) : {actor} ne peut pas le prendre. (Réglage du module : « Sorts de classe réservés à leur classe »)"
+    }
+  }
+}
