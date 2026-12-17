@@ -218,6 +218,29 @@ body.ff2e-ui :is(#interface, .themed:not(.army, .kingdom), .application, .app:no
     --button-hover-text-color: #ffffff;
 }
 
+/* (1.2.37) Boutons à deux états : la règle générale des boutons ci-dessus donnait la même couleur de texte à un bouton allumé et à un
+   bouton éteint (Foundry ne change que --button-text-color, que cette règle recouvre). Listes de lecture : la boucle activée est un bouton
+   plein et clair, un bouton éteint (boucle désactivée, précédent / suivant sans lecture) est estompé. */
+body.ff2e-ui :is(#interface, .application) .playlists-sidebar :is(.global-control, .directory-list) button:is(.inactive, :disabled) {
+    --button-text-color: var(--xiv-text-3);
+    --button-hover-text-color: var(--xiv-text);
+    opacity: 0.45;
+}
+
+body.ff2e-ui :is(#interface, .application) .playlists-sidebar :is(.global-control, .directory-list) button[data-action="soundRepeat"]:not(.inactive) {
+    --button-text-color: var(--xiv-0);
+    --button-hover-text-color: var(--xiv-0);
+    --button-background-color: var(--xiv-gold-hi);
+    --button-hover-background-color: var(--xiv-text);
+}
+
+/* Filtres de la barre latérale des objets de scène : filtre enfoncé = bouton allumé */
+body.ff2e-ui :is(#interface, .application) .placeables-sidebar search button[aria-pressed="true"] {
+    --button-border-color: var(--xiv-gold);
+    --button-background-color: var(--button-hover-background-color);
+    --button-text-color: var(--xiv-gold-hi);
+}
+
 body.ff2e-ui #context-menu {
     --background-color: var(--xiv-1);
     --border-color: var(--xiv-gold-lo);

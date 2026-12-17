@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.2.37
+
+Thème : boutons à deux états (remarque du 17/12 : « Bouton de boucle musique est toujours en blanc que ce soit activé ou non »).
+
+- **Listes de lecture** : le bouton de boucle d'un son avait la même couleur allumé et éteint. La couleur du thème pour tous les boutons recouvrait celle que Foundry donne à un bouton éteint. Maintenant : boucle **activée** = bouton plein et clair (icône sombre sur fond clair) ; boucle **désactivée** = icône estompée, à demi transparente. Même chose pour les autres boutons éteints des listes de lecture (précédent / suivant quand rien ne joue).
+- **Barre latérale des objets de scène** : même défaut sur les filtres ; un filtre enfoncé est maintenant allumé.
+- Vérifié sur les quatre thèmes d'ère. Aucune fiche ne change dans cette version.
+
 ## 1.2.36
 
 Dédicaces multiclasses relues une par une (remarque du 17/12 : « la Reaper n'est pas censée donner Act Together, pourtant elle le fait »). Un don de dédicace ne doit donner que ce que son texte dit, jamais la capacité entière de la classe. Les 38 dédicaces et leurs 336 dons ont été comparés à leurs documents ; sept défauts trouvés et corrigés :

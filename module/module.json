@@ -6,7 +6,7 @@
   "manifest": "https://github.com/Spaldan/ff2e-automation/releases/latest/download/module.json",
   "download": "https://github.com/Spaldan/ff2e-automation/releases/latest/download/module.zip",
   "bugs": "https://github.com/Spaldan/ff2e-automation/issues",
-  "version": "1.2.36",
+  "version": "1.2.37",
   "authors": [
     {
       "name": "FF2e Automation (fan homebrew, usage privé)"
