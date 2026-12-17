@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 1.2.38
+
+Sorts à émanation : une aura à la place d'un effet à poser sur chacun (remarque du 18/12 : « Le sort Bless est assez bizarre. Il devrait poser une aura plutôt que de forcer à donner l'effet aux personnes alentour »).
+
+- **Bless** : le lanceur glisse « Effect: Bless » sur lui-même (depuis la carte du sort). Cet effet porte l'aura : le lanceur et ses alliés qui s'y trouvent reçoivent « Effect: Bless (Aura) » (+1 de statut aux jets d'attaque) tout seuls, et le perdent en sortant. Un compteur sur l'effet donne le rayon (5, 10, 15… pieds) : le monter d'un cran à chaque action qui agrandit l'émanation.
+- Même changement pour les sorts de la même famille : **Benediction** (+1 à la CA, 5 puis +10 pieds par maintien), **Dark Force** (+1 à la CA, 5 à 30 pieds), **Nightfall** (alliés seulement : +1 à la CA et aux sauvegardes, vision dans le noir supérieure, 10 à 30 pieds), **Protector's Sphere** (le lanceur garde sa résistance partout, ses alliés l'ont dans les 15 pieds).
+- Nightfall : la vision dans le noir supérieure n'était pas donnée par l'effet ; elle l'est.
+- Sans scène à grille carrée, les auras de PF2e ne font rien : les effets « (Aura) » restent glissables à la main.
+- **Bane** et **Malediction** ne changent pas : ils touchent les ennemis qui ratent un jet de Volonté, et PF2e ne fait pas lancer de sauvegarde par une aura. L'effet se pose toujours sur chaque ennemi qui rate son jet.
+
 ## 1.2.37
 
 Thème : boutons à deux états (remarque du 17/12 : « Bouton de boucle musique est toujours en blanc que ce soit activé ou non »).

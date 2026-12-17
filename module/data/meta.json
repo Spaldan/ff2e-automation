@@ -1,5 +1,5 @@
 {
- "version": "1.2.37",
+ "version": "1.2.38",
  "packs": {
   "ff2e-classes": {
    "label": "FF2e - Classes",
@@ -34,7 +34,7 @@
   "ff2e-effects": {
    "label": "FF2e - Effects",
    "type": "Item",
-   "count": 1439
+   "count": 1444
   },
   "ff2e-ancestries": {
    "label": "FF2e - Ancestries & Heritages",
