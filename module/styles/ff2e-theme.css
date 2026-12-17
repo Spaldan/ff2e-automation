@@ -561,6 +561,20 @@ body.ff2e-ui .app.window-app:not(.army, .kingdom) :is(a.button, button) {
     --button-hover-text-color: #ffffff;
 }
 
+/* ---- Liens et jets dans le texte (fiches d'objet, de personnage, de PNJ) ----
+   Foundry force un fond gris clair (#ddd) sur les liens des fenêtres « ancien modèle » (body.game .app a.content-link) :
+   avec le texte clair du thème, le nom du lien était illisible (contraste 1,1). On reprend les couleurs du thème. */
+
+body.ff2e-ui.game .app:not(.army, .kingdom) a:is(.content-link, .inline-roll) {
+    background: var(--content-link-background);
+    border-color: var(--content-link-border-color);
+    color: var(--content-link-text-color);
+}
+
+body.ff2e-ui.game .app:not(.army, .kingdom) a:is(.content-link, .inline-roll) > i {
+    color: var(--content-link-icon-color);
+}
+
 /* ---- Fond de la fiche : panneau sombre, bandeau d'en-tête ---- */
 
 body.ff2e-ui .app.window-app:not(.army, .kingdom) > section.window-content {

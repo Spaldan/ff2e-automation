@@ -1,13 +1,5 @@
-Core bestiary (the 105 creatures of chapter 9), checked again against the document:
+Final Fantasy style interface: links were unreadable in item, character and NPC sheets. The name of a link (a feat, an effect, a spell) or of an inline roll was written in light text on a light grey background. Foundry forces that grey background on its older windows; the theme now applies its own colours there (dark blue-tinted background, blue edge, light text). Chat cards were already readable.
 
-Skills (Athletics, Stealth, Arcana...) are now stored directly as real NPC skills. They were stored in the old Pathfinder form (lore items), which Pathfinder only converts when it loads the compendium: right after "Installer le contenu", without reloading the page, an imported monster could show "Athletics Lore" instead of the real skill.
+Save buttons: the DC is no longer shown twice to the GM. A button whose text already gives the DC ("DC 43 basic Reflex save", "DC 15 flat check") was displayed "DC 43 DC 43 basic Reflex save" for the GM. 364 buttons fixed (bestiary, feats, items, spells, actions, materia notes). Nothing changes for players or for the roll.
 
-Senses: "Tremorsense (imprecise) 30 feet" (13 creatures) and "scent (imprecise) 30 feet" now have their acuity and range.
-
-HP notes: "regeneration N, deactivated by fire" (Donkochu, Ochu, Neochu, Donchu) and "if mindless, add mental" (Flak Python). Saves: "+1 to saves against magic" (Ahriman, Gazer).
-
-The "elemental slam" of the eight flans had lost its "+ N elemental" damage: it is back, with the sentence of the document.
-
-Spells: "at-will", "constant", "once per day" and "N/day" are written in the spell entry and belong to the spell they follow (Chocobo Black / Gold: only hydraulic push is at will; King Behemoth: Meteor twice, Thundaga once). At-will and constant innate spells carry it in their name, as in Pathfinder ("Fluid Aura (At Will)").
-
-After updating the module, run "Installer le contenu", then re-import the monsters you had already placed in your world.
+After updating the module, run "Installer le contenu".

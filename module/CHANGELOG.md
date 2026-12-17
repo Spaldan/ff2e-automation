@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.2.35
+
+- **Interface « style Final Fantasy » — liens illisibles dans les fiches.** Dans les fiches d'objet (dons, capacités, sorts, actions…), de personnage et de PNJ, le nom d'un lien (« Primordial Vessel », un effet, un sort) ou d'un jet dans le texte s'affichait en clair sur un fond gris clair : on ne lisait presque rien (contraste 1,1). Foundry force ce fond gris sur les fenêtres de l'ancien modèle ; le thème y remet ses couleurs (fond sombre teinté de bleu, liseré bleu, texte clair : contraste 8 à 11). Les cartes de discussion étaient déjà lisibles.
+- **Boutons de sauvegarde : le DD n'est plus affiché deux fois au MJ.** Un bouton dont le texte donne déjà le DD (« DC 43 basic Reflex save », « DC 15 flat check ») s'affichait « DC 43 DC 43 basic Reflex save » pour le MJ, parce que Pathfinder ajoute le DD devant le libellé. 354 boutons corrigés (bestiaire, dons, objets, sorts, actions). Rien ne change pour les joueurs ni pour le jet.
+
 ## 1.2.34
 
 - **Bestiaire de base — compétences des 105 créatures stockées sous la bonne forme.** Leurs compétences (Athletics, Stealth, Arcana… : 263 en tout) étaient enregistrées sous l'ancienne forme de Pathfinder (des fiches « lore ») ; Pathfinder les convertit de lui-même quand il charge le compendium, mais pas pour les fiches créées dans la même session : juste après « Installer le contenu », sans recharger la page, un monstre importé pouvait porter « Athletics Lore +11 » au lieu de la vraie compétence Athletics (constaté sur Flan Plan le 17/12). Elles sont maintenant enregistrées directement comme de vraies compétences de PNJ, avec la valeur du document ; seule « Void Lore » reste une Connaissance. Les 40 créatures de la 1.2.33 étaient déjà sous cette forme.
