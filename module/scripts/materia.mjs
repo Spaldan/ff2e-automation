@@ -50,7 +50,8 @@ function patchRuleElements() {
     cls.prototype.prepareRuleElements = function (options) {
       let extra = [];
       try {
-        extra = rulesForRunes(kind, this.system?.runes?.property, this.id);
+        // GrantItem : PF2e le refuse sur un objet physique (avertissement à chaque préparation) ; c'est equip-grants.mjs qui le lit (runeRulesOf)
+        extra = rulesForRunes(kind, this.system?.runes?.property, this.id).filter((r) => r?.key !== "GrantItem");
       } catch (err) {
         warn("Matérias : règles illisibles", err);
       }

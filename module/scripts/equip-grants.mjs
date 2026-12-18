@@ -5,6 +5,8 @@
 // lâché, désinvesti, supprimé), elle est retirée. Exemple : un cristal porté qui donne une Limit Break.
 // (1.2.39) Une matéria sertie (rune de propriété) peut aussi donner une fiche : ses règles viennent de materia-runes.json, pas de la source
 // de l'armure. Une même fiche demandée par deux objets (matéria portée ET matéria sertie) n'est posée qu'une fois.
+// (1.2.40) Les actions données ont maintenant une fréquence (« once per day »…). Retirer puis remettre l'objet ne rend pas l'utilisation :
+// ce qui reste est noté sur le personnage au retrait et repris à la repose ; le repos de la nuit (PF2e) efface cette mémoire.
 import { MODULE_ID, error } from "./const.mjs";
 import { runeRulesOf, materiaSettled } from "./materia.mjs";
 
@@ -50,6 +52,38 @@ export function plan(wanted, owned) {
   return { create: [...want.values()].filter((w) => !have.has(key(w))), remove };
 }
 
+/** Clé de mémoire d'une fiche donnée : dernier segment de son adresse. */
+export const spentKey = (uuid) => String(uuid ?? "").split(".").pop();
+
+/** Utilisations restantes des fiches qu'on retire, si elles sont entamées : [[clé, valeur restante]]. */
+export function spentOf(items) {
+  const out = [];
+  for (const i of items ?? []) {
+    const f = i?.system?.frequency;
+    const uuid = i?.flags?.[MODULE_ID]?.equipGrant?.uuid;
+    if (!uuid || !f || !(Number(f.max) > 0)) continue;
+    const value = Number(f.value ?? f.max);
+    if (value < Number(f.max)) out.push([spentKey(uuid), Math.max(0, value)]);
+  }
+  return out;
+}
+
+/** Reprend sur la fiche qu'on repose la valeur mémorisée. Rend true si une valeur a été reprise. */
+export function applySpent(obj, uuid, spent) {
+  const f = obj?.system?.frequency;
+  const hit = (spent ?? []).find(([k]) => k === spentKey(uuid));
+  if (!f || !hit) return false;
+  f.value = Math.min(Number(f.max) || 0, Math.max(0, Number(hit[1]) || 0));
+  return true;
+}
+
+/** Mémoire après une passe : l'ancienne, plus ce qu'on retire, moins ce qu'on a repris (la dernière valeur d'une clé gagne). */
+export function nextSpent(before, leaving, taken) {
+  const map = new Map([...(before ?? []), ...(leaving ?? [])]);
+  for (const k of taken ?? []) map.delete(k);
+  return [...map.entries()];
+}
+
 const queues = new Map();
 
 /** Met les fiches données par les objets équipés de ce personnage en accord avec son équipement (une passe à la fois par personnage). */
@@ -82,6 +116,10 @@ async function sync(actor) {
   wanted.push(...unique);
   const owned = actor.items.filter((i) => i.flags?.[MODULE_ID]?.equipGrant).map((i) => ({ id: i.id, ...i.flags[MODULE_ID].equipGrant }));
   const { create, remove } = plan(wanted, owned);
+  const before = Array.isArray(actor.flags?.[MODULE_ID]?.equipGrantSpent) ? actor.flags[MODULE_ID].equipGrantSpent : [];
+  const leaving = spentOf(remove.map((id) => actor.items.get(id)).filter(Boolean));
+  const memory = nextSpent(before, leaving, []);
+  const taken = [];
   if (remove.length) await actor.deleteEmbeddedDocuments("Item", remove.filter((id) => actor.items.has(id)));
   const data = [];
   for (const w of create) {
@@ -94,9 +132,12 @@ async function sync(actor) {
     delete obj._id;
     obj._stats = { ...(obj._stats ?? {}), compendiumSource: w.uuid };
     foundry.utils.setProperty(obj, `flags.${MODULE_ID}.equipGrant`, { by: w.by, uuid: w.uuid });
+    if (applySpent(obj, w.uuid, memory)) taken.push(spentKey(w.uuid));
     data.push(obj);
   }
   if (data.length) await actor.createEmbeddedDocuments("Item", data);
+  const after = nextSpent(before, leaving, taken);
+  if (JSON.stringify(after) !== JSON.stringify(before)) await actor.setFlag(MODULE_ID, "equipGrantSpent", after);
   return data.length + remove.length;
 }
 
@@ -139,6 +180,11 @@ export function registerEquipGrants() {
   Hooks.on("deleteItem", (item, options, userId) => {
     if (!mine(userId) || !item.actor || !PHYSICAL.includes(item.type)) return;
     syncEquipGrants(item.actor).catch((err) => error("Fiches données par un objet", err));
+  });
+  // repos de la nuit : PF2e recharge les fréquences des fiches présentes ; la mémoire des fiches retirées n'a plus lieu d'être
+  Hooks.on("pf2e.restForTheNight", (actor) => {
+    if (!actor?.isOwner || !actor.flags?.[MODULE_ID]?.equipGrantSpent?.length) return;
+    actor.setFlag(MODULE_ID, "equipGrantSpent", []).catch((err) => error("Fiches données par un objet", err));
   });
   for (const name of ["ItemSheetPF2e", "PhysicalItemSheetPF2e", "EquipmentSheetPF2e", "WeaponSheetPF2e", "ArmorSheetPF2e", "ShieldSheetPF2e", "ConsumableSheetPF2e", "TreasureSheetPF2e", "ContainerSheetPF2e"]) {
     Hooks.on(`render${name}`, (app, html) => {

@@ -1,5 +1,22 @@
 # Journal des versions
 
+## 1.2.40
+
+Suite du 18/12 (« Oui » à : traiter de la même façon les autres matérias à activation).
+
+- **Toutes les matérias à activation donnent maintenant une action** dans l'onglet Actions, une par « Activate » du document : coût (1, 2, 3 actions, réaction, action gratuite), traits, **fréquence avec compteur** (once per day, once per hour, 3 times per day…) et texte du document. Ce qu'un palier supérieur change est repris à la suite.
+  - Matérias de propriété : Cover, Cover II, Element-Adaptive, Geomancy (3 actions par palier), Deflecting, Elemental Spikes, Polished, Draining (Drain Strike), Energizing, Entropic, Healing (Healing Strike), Holybane, Shadowbane, Lightgraven (Shine Bright), Shadowgraven (Snuff Light), Warpstrike.
+  - Matérias d'invocation (80) : une action par sort (132 en tout), nommée « Ifrit: Volcanic Eruption II », avec le lien vers le sort, le temps d'incantation du sort, la ligne « spell attack roll +N, spell DC N » de la matéria et les boutons correspondants (jet d'attaque, sauvegarde au bon DD).
+- L'action est là tant que la matéria est **portée dans l'inventaire**, ou **sertie** dans l'armure portée et investie, ou dans une arme tenue en main. Les matérias de bouclier (Amplifier, Deflecting, Elemental Spikes, Polished) n'ont pas de menu de sertissage : il faut porter la matéria.
+- **Élément choisi à la création** : une matéria par élément, comme pour Element-Ablative.
+  - Element-Absorbing et Element-Absorbing (Greater) : 16 matérias (« Element-Absorbing Fire Materia »…), résistance et dégâts de l'élément.
+  - Amplifier I à IX : 72 matérias (« Amplifier Fire III Materia »…), qui portent le trait de leur élément.
+- **Élément connu seulement à l'activation** (Geomancy, Energizing, Elemental Spikes) : une seule action, avec un bouton de dégâts par élément.
+- Lightgraven / Shadowgraven : bouton du jet de contre (+19, +31 au palier Greater).
+- Une utilisation dépensée ne revient pas en retirant puis remettant la matéria (ou l'arme, l'armure) : elle revient au repos de la nuit, comme pour les autres actions.
+- Corrigé au passage : la matéria Element-Absorbing (Greater) sertie donnait une résistance de 5 au lieu de 10.
+- Restent à la main : Dampening (deux éléments choisis à la création, effet passif sur un jet de dé à plat) ; 42 activations d'invocation dont le sort n'a pas de fiche dans les documents (call white/black eidolon, summon white/black eikon, biora, bioga, chain thundaga, protectra, restora, restoraga, slowga, hastega, ruinra, whirlwind) : l'action existe et compte l'utilisation, avec une note.
+
 ## 1.2.39
 
 Remarques du 18/12 : inventaire difficile à lire, et matéria Element-Ablative sans action ni élément.
