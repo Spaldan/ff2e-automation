@@ -1,12 +1,11 @@
-## 1.2.43 — Summon materia spells, Magitek Pilot DC, Magitek Barrier on an ally
+## 1.2.44 — Sin-Eater versatile heritage
 
-- **Summon materia: every action now leads to a spell.** Names such as *biora*, *bioga*, *protectra*, *restora*, *restoraga*, *slowga*, *hastega*, *ruinra* and *chain thundaga* are "Heightened" lines: the action links the base spell (Bio, Protect, Restore, Slow, Haste, Ruin, Chain Thunder) and gives its rank, its action cost and its save button. *Whirlwind* (Garuda) links the Pathfinder spell Whirlwind.
-- **Eidolon and eikon are the same thing.** "Call / summon white / black eidolon / eikon, choosing X" links Summon Eidolon or Summon Eikon, whichever lists X: Ifrit, Shiva, Ramuh, Leviathan, Titan, Garuda, Odin, Anima (Summon Eidolon); Diabolos, Alexander, Bahamut, Ark (Summon Eikon). Save buttons at the materia's DC for each effect (Arrive, Depart).
-- **Removed: the 20 summons of a creature that is on neither list** (Kirin, Asura, Brothers, Brynhildr, Atomos, Madeen, Fenrir, Quetzalcoatl, Catoblepas, Doomtrain, Byblos, Yojimbo, Unicorn, Lakshmi, Hecatoncheir, Quetzalli, Ragnarok, Phantom, Bismarck, Typhon). The materia keeps its other effects and its other spell.
-- **Magitek Pilot: class DC or spell DC, whichever is higher.** Conjury Beam, Thaumaturgy Beam, Bio Beam, Magitek Cannon and Megavolt (Magitek Missile already did).
-- **Magitek Barrier: you or an ally.** Target the ally's token before using the action: the effect goes on that token (with the Hardness of your level); with no target it goes on you. The effect lasts until the start of your next turn (it lasted 10 minutes). Like the Shield spell, the barrier breaks after one Shield Block.
+- **New versatile heritage: Sin-Eater.** Any ancestry can take it (FF2e Ancestries compendium, folder Heritages › Versatile): sin-eater trait, holy resistance equal to half your level, +1 circumstance against dazzled and blinded (tick box). Its 15 feats show up in the ancestry feat slots: Halo, Haunting Visage, Memory of the Flood, Nascent Wings, Sin-Eater Talons, Unyielding Light (1st); Aether Feast, Infused Light, Sinner's Wings (5th); Light Absorption, Searing Talons, Wings of Dawn (9th); Overflowing Light, Refuse the Darkness (13th); Lightwarden Form (17th).
+- **Searing Talons**: +1 holy damage per weapon damage die (+4 with four dice) and 1d10 persistent holy damage on a critical hit, always applied; runes and materia on the talons add their own damage as usual.
+- **Overflowing Light**: 6d6, then 8d6 at 17th level and 10d6 at 20th.
+- **Lightwarden Form**: prerequisite "Overflowing Light or Refuse the Darkness". Its 1-minute effect gives reach and +1d6 to the talons, holy resistance equal to your level, +10 feet of fly Speed with Wings of Dawn and a gold ring at 10 feet.
 
-**Existing characters**: accept the update of the sheets offered to the GM. A character who already carries one of those 20 materia keeps the removed action until the materia is replaced by a fresh copy from the compendium.
+**To use it**: reinstall the FF2e content (the GM is offered it at start-up), then drag the heritage "Sin-Eater" onto the character sheet in place of the ancestry's heritage.
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:

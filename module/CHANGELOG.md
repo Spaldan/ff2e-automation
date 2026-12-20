@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 1.2.44
+
+- **Nouvel héritage polyvalent : Sin-Eater.** Utilisable avec n'importe quelle ascendance (compendium FF2e Ancestries, dossier Heritages › Versatile) : trait sin-eater, résistance à la lumière sacrée égale à la moitié du niveau, +1 de circonstance contre dazzled et blinded (case à cocher). Ses 15 dons apparaissent dans les emplacements de dons d'ascendance : Halo, Haunting Visage, Memory of the Flood, Nascent Wings, Sin-Eater Talons, Unyielding Light (niveau 1) ; Aether Feast, Infused Light, Sinner's Wings (5) ; Light Absorption, Searing Talons, Wings of Dawn (9) ; Overflowing Light, Refuse the Darkness (13) ; Lightwarden Form (17).
+- **Searing Talons** : +1 dégât de lumière sacrée par dé de dégâts de l'arme (+4 avec quatre dés) et 1d10 persistant sur un coup critique, toujours appliqué ; les runes et les matérias des serres s'ajoutent normalement.
+- **Overflowing Light** : 6d6, puis 8d6 au niveau 17 et 10d6 au niveau 20.
+- **Lightwarden Form** : prérequis « Overflowing Light or Refuse the Darkness ». L'effet d'une minute donne l'allonge et +1d6 aux serres, la résistance égale au niveau, +10 pieds de vol avec Wings of Dawn et un anneau doré à 10 pieds.
+
 ## 1.2.43
 
 - **Matérias d'invocation : chaque action mène maintenant à un sort.** Les noms comme *biora*, *bioga*, *protectra*, *restora*, *restoraga*, *slowga*, *hastega*, *ruinra* et *chain thundaga* sont des lignes « Heightened » : l'action renvoie au sort de base (Bio, Protect, Restore, Slow, Haste, Ruin, Chain Thunder) et donne le rang, le coût en actions et le bouton de sauvegarde. *Whirlwind* (Garuda) renvoie au sort Whirlwind de Pathfinder.

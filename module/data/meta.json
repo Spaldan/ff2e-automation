@@ -1,5 +1,5 @@
 {
- "version": "1.2.43",
+ "version": "1.2.44",
  "packs": {
   "ff2e-classes": {
    "label": "FF2e - Classes",
@@ -14,7 +14,7 @@
   "ff2e-feats": {
    "label": "FF2e - Feats",
    "type": "Item",
-   "count": 5155
+   "count": 5170
   },
   "ff2e-actions": {
    "label": "FF2e - Actions & Limit Breaks",
@@ -34,12 +34,12 @@
   "ff2e-effects": {
    "label": "FF2e - Effects",
    "type": "Item",
-   "count": 1446
+   "count": 1448
   },
   "ff2e-ancestries": {
    "label": "FF2e - Ancestries & Heritages",
    "type": "Item",
-   "count": 176
+   "count": 177
   },
   "ff2e-bestiary": {
    "label": "FF2e - Bestiary",
