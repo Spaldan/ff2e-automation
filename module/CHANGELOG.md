@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.45
+
+- **Draconic Limbs (Gria, don 9) : mêmes changements que Searing Talons.** +1 dégât de l'élément de la lignée par dé de dégâts de l'arme sur les attaques à mains nues (+4 avec quatre dés), au lieu de +1d6. Le 1d10 persistant sur un coup critique (2d10 au niveau 17) s'applique toujours et il est maintenant ajouté automatiquement. La phrase qui interdisait le cumul avec les runes et les matérias est retirée : elles s'ajoutent normalement. Ignorer la résistance au niveau 17 reste à la main.
+
 ## 1.2.44
 
 - **Nouvel héritage polyvalent : Sin-Eater.** Utilisable avec n'importe quelle ascendance (compendium FF2e Ancestries, dossier Heritages › Versatile) : trait sin-eater, résistance à la lumière sacrée égale à la moitié du niveau, +1 de circonstance contre dazzled et blinded (case à cocher). Ses 15 dons apparaissent dans les emplacements de dons d'ascendance : Halo, Haunting Visage, Memory of the Flood, Nascent Wings, Sin-Eater Talons, Unyielding Light (niveau 1) ; Aether Feast, Infused Light, Sinner's Wings (5) ; Light Absorption, Searing Talons, Wings of Dawn (9) ; Overflowing Light, Refuse the Darkness (13) ; Lightwarden Form (17).

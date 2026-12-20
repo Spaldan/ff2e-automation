@@ -1,11 +1,8 @@
-## 1.2.44 — Sin-Eater versatile heritage
+## 1.2.45 — Draconic Limbs (Gria) follows Searing Talons
 
-- **New versatile heritage: Sin-Eater.** Any ancestry can take it (FF2e Ancestries compendium, folder Heritages › Versatile): sin-eater trait, holy resistance equal to half your level, +1 circumstance against dazzled and blinded (tick box). Its 15 feats show up in the ancestry feat slots: Halo, Haunting Visage, Memory of the Flood, Nascent Wings, Sin-Eater Talons, Unyielding Light (1st); Aether Feast, Infused Light, Sinner's Wings (5th); Light Absorption, Searing Talons, Wings of Dawn (9th); Overflowing Light, Refuse the Darkness (13th); Lightwarden Form (17th).
-- **Searing Talons**: +1 holy damage per weapon damage die (+4 with four dice) and 1d10 persistent holy damage on a critical hit, always applied; runes and materia on the talons add their own damage as usual.
-- **Overflowing Light**: 6d6, then 8d6 at 17th level and 10d6 at 20th.
-- **Lightwarden Form**: prerequisite "Overflowing Light or Refuse the Darkness". Its 1-minute effect gives reach and +1d6 to the talons, holy resistance equal to your level, +10 feet of fly Speed with Wings of Dawn and a gold ring at 10 feet.
+- **Draconic Limbs (Gria, 9th-level feat)**: your unarmed attacks deal +1 damage of your bloodline's element per weapon damage die (+4 with four dice) instead of +1d6. The 1d10 persistent damage on a critical hit (2d10 at 17th level) always applies and is now added automatically. The sentence that prevented stacking with runes and materia is gone: they add their own damage as usual. Ignoring resistance at 17th level is still done by hand.
 
-**To use it**: reinstall the FF2e content (the GM is offered it at start-up), then drag the heritage "Sin-Eater" onto the character sheet in place of the ancestry's heritage.
+**To use it**: reinstall the FF2e content (the GM is offered it at start-up); characters that already have the feat are offered the update.
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:
