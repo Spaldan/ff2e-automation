@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.42
+
+- **Fighter : relecture des dons remis en 1.2.41.** Quatre d'entre eux existaient déjà chez le Fighter de FF2e sous un autre nom et sont retirés : Parting Shot (= Repelling Shot), Debilitating Shot (= Delay Attack), Opening Stance (= Stance Savant), Whirlwind Strike (= Total Eclipse). Restent **29 dons remis**. Master of Many Styles demande « Stance Savant ».
+
 ## 1.2.41
 
 Remarques du 20/12/2026.
