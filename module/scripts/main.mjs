@@ -26,6 +26,7 @@ import { registerWeaponPickEnricher, registerWeaponPick, migrateOldPicks } from 
 import { registerMystic, removeLegacyHelpers } from "./mystic.mjs";
 import { registerMechWeaponsEnricher, registerMechWeapons, openMechWeapons } from "./mech-weapons.mjs";
 import { registerManaAmp } from "./mana-amp.mjs";
+import { registerAuraSaves } from "./aura-saves.mjs";
 
 const INSTALLER_MACRO = "FF2e - Installer / mettre à jour le contenu";
 
@@ -150,6 +151,11 @@ Hooks.once("ready", async () => {
     registerBloodPrice();                     // (1.2.8) Warmage : paiement du prix du sang, saignement de Blood Weapon en fin de tour
   } catch (err) {
     error("Prix du sang", err);
+  }
+  try {
+    registerAuraSaves();                      // (1.2.41) Bane, Malediction : jet de Volonté des ennemis posé par l'aura
+  } catch (err) {
+    error("Auras à jet de sauvegarde", err);
   }
   try {
     registerCounters();                       // (1.2.15) clic sur un bouton de compteur, carte « Undo », « − / + » sur la fiche

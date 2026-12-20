@@ -4,6 +4,7 @@
 //    liens @UUID[Compendium.world.ff2e-….Item.…] écrits dans les descriptions restent valables.
 //  - Mode test : installe 3 documents par compendium dans des compendiums « TEST », affiche le rapport, puis les supprime.
 // =====================================================================================
+import { fromSystem } from "./pf2e-source.mjs";
 import { MODULE_ID, DEFAULT_MATERIA_IMG_BASE, loadData, moduleVersion, log, warn, error } from "./const.mjs";
 
 const TEST_SUFFIX = "-test";
@@ -192,12 +193,12 @@ async function installPack(name, meta, { test, fix }) {
   const options = { pack: pack.collection, keepId: true };
   for (let i = 0; i < docs.length; i += BATCH) {
     const chunk = docs.slice(i, i + BATCH);
-    const datas = chunk.map((d) => {
-      const data = fix(foundry.utils.deepClone(d.doc));
+    const datas = await Promise.all(chunk.map(async (d) => {
+      const data = await fromSystem(fix(foundry.utils.deepClone(d.doc)));       // (1.2.41) dons repris du système PF2e installé : texte et règles
       const f = folderId(d.folder);
       if (f) data.folder = f;
       return data;
-    });
+    }));
     try {
       const made = await Doc.createDocuments(datas, options);
       report.created += made.length;

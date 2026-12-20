@@ -33,6 +33,100 @@ export function isRoyalArm(weapon) {
   return ((Array.isArray(tags) && tags.includes(ROYAL_TAG)) || ROYAL_SLUGS.includes(slug)) && !weapon?.flags?.[MODULE_ID]?.[SIGIL_FLAG];
 }
 
+/* ------------------------------------------------------------------------------------------------------------------ */
+/* (1.2.41) « You are trained in your Royal Arm, and if you have higher proficiency with any martial weapon, you use that  */
+/* proficiency instead. » La maîtrise d'un groupe d'armes (Fighter Weapon Mastery : épées…) vaut donc pour le Royal Arm     */
+/* quelle que soit sa forme du jour (lance, masse…) : son rang devient le meilleur rang que le personnage a avec une arme   */
+/* martiale, toutes maîtrises confondues.                                                                                  */
+/* ------------------------------------------------------------------------------------------------------------------ */
+export const ROYAL_PROFICIENCY = "royal-arm";
+
+/** Conditions simples d'une définition de maîtrise, hors négations. Pure. */
+export function atomsOf(node, out = new Set()) {
+  if (typeof node === "string") out.add(node);
+  else if (Array.isArray(node)) for (const n of node) atomsOf(n, out);
+  else if (node && typeof node === "object") {
+    for (const k of ["or", "and"]) if (Array.isArray(node[k])) atomsOf(node[k], out);
+  }
+  return out;
+}
+
+/** Évalue une condition PF2e faite de textes et de { or, and, not, nor, nand }. Toute autre forme est tenue pour vraie. Pure. */
+export function holds(node, options) {
+  if (typeof node === "string") return options.has(node);
+  if (Array.isArray(node)) return node.every((n) => holds(n, options));
+  if (node && typeof node === "object") {
+    if (Array.isArray(node.or)) return node.or.some((n) => holds(n, options));
+    if (Array.isArray(node.and)) return node.and.every((n) => holds(n, options));
+    if ("not" in node) return !holds(node.not, options);
+    if (Array.isArray(node.nor)) return !node.nor.some((n) => holds(n, options));
+    if (Array.isArray(node.nand)) return !node.nand.every((n) => holds(n, options));
+  }
+  return true;
+}
+
+/**
+ * Cette maîtrise peut-elle s'appliquer à au moins une arme martiale ? On donne à la définition tout ce qu'elle demande (groupe, mains, trait…)
+ * sauf la catégorie, qui est « martial », et les armes nommées (item:base / item:slug), admises seulement si l'arme est martiale. Pure.
+ */
+export function fitsMartialWeapon(definition, martialBases = new Set()) {
+  const options = new Set(["item:type:weapon", "item:category:martial"]);
+  for (const a of atomsOf(Array.from(definition ?? []))) {
+    if (a.startsWith("item:category:")) continue;
+    const named = a.match(/^item:(?:base|slug):(.+)$/);
+    if (named && !martialBases.has(named[1])) continue;
+    options.add(a);
+  }
+  return holds(Array.from(definition ?? []), options);
+}
+
+/** Meilleur rang du personnage avec une arme martiale (0 à 4). Pure. */
+export function bestMartialRank(attacks, martialBases = new Set()) {
+  let best = Number(attacks?.martial?.rank ?? 0) || 0;
+  for (const [slug, p] of Object.entries(attacks ?? {})) {
+    if (!p || slug === ROYAL_PROFICIENCY) continue;
+    const rank = Number(p.rank ?? 0) || 0;
+    if (rank <= best) continue;
+    if (slug.startsWith("weapon-group-")) best = rank;                                   // maîtrise d'un groupe : ses armes martiales en profitent
+    else if (slug.startsWith("weapon-base-")) { if (martialBases.has(slug.slice(12))) best = rank; }
+    else if (p.sameAs) { if (p.sameAs === "martial") best = rank; }
+    else if (p.definition && fitsMartialWeapon(p.definition, martialBases)) best = rank;  // Fighter Weapon Mastery, Singular Focus, styles…
+  }
+  return Math.min(4, best);
+}
+
+const martialBases = new Set();
+
+/** Armes martiales connues (objets PF2e et FF2e) : sert aux maîtrises d'une arme nommée. */
+async function loadMartialBases() {
+  for (const id of ["pf2e.equipment-srd", "world.ff2e-equipment"]) {
+    const pack = game.packs.get(id);
+    if (!pack) continue;
+    const index = await pack.getIndex({ fields: ["system.category", "system.baseItem", "system.slug"] });
+    for (const e of index) {
+      if (e.type !== "weapon" || e.system?.category !== "martial") continue;
+      for (const v of [e.system?.baseItem, e.system?.slug]) if (v) martialBases.add(v);
+    }
+  }
+}
+
+function patchRoyalProficiency() {
+  const proto = CONFIG.PF2E?.Actor?.documentClasses?.character?.prototype;
+  if (!proto || proto.__ff2eRoyalProficiency || typeof proto.prepareMartialProficiencies !== "function") return;
+  const original = proto.prepareMartialProficiencies;
+  proto.prepareMartialProficiencies = function () {
+    try {
+      const attacks = this.system?.proficiencies?.attacks;
+      const royal = attacks?.[ROYAL_PROFICIENCY];
+      if (royal) royal.rank = Math.max(Number(royal.rank ?? 0) || 0, bestMartialRank(attacks, martialBases));
+    } catch (err) {
+      warn("Royal Arm : maîtrise non reprise", err);
+    }
+    return original.call(this);
+  };
+  proto.__ff2eRoyalProficiency = true;
+}
+
 /** Le point de focalisation a-t-il été dépensé ? Pure. */
 export function focusSpent(before, after) {
   return Number.isFinite(before) && Number.isFinite(after) && after < before;
@@ -58,6 +152,12 @@ function patchRoyalArms() {
 
 export function registerRoyalArm() {
   patchRoyalArms();
+  patchRoyalProficiency();
+  // les armes martiales nommées sont lues une fois le monde prêt ; les kingsglaives sont alors recalculés
+  const afterReady = () => loadMartialBases().then(() => {
+    for (const actor of game.actors ?? []) if (actor.type === "character" && actor.system?.proficiencies?.attacks?.[ROYAL_PROFICIENCY]) actor.reset();
+  }).catch((err) => warn("Royal Arm : armes martiales non lues", err));
+  if (game.ready) afterReady(); else Hooks.once("ready", afterReady);
   Hooks.on("preUpdateActor", (actor, changed, options) => {
     if (changed?.system?.resources?.focus?.value === undefined) return;
     options.ff2eFocusBefore = Number(actor.system?.resources?.focus?.value);

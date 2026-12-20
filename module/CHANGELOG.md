@@ -1,5 +1,18 @@
 # Journal des versions
 
+## 1.2.41
+
+Remarques du 20/12/2026.
+
+- **Kingsglaive — maîtrise du Royal Arm.** « If you have higher proficiency with any martial weapon, you use that proficiency instead » : le Royal Arm prend maintenant le meilleur rang que le personnage a avec une arme martiale, toutes maîtrises confondues (Fighter Weapon Mastery d'un groupe d'armes, Singular Focus, styles…). Changer de type de dégâts (épée, lance, masse) ne fait plus baisser l'attaque.
+- **Kingsglaive — fiche du 20/12/2026.** Profil à une main 1d4 : trait *thrown 20 ft.* ; nouveau profil à deux mains 1d12 (cinq profils au choix, cinq dans l'inventaire avec Arsenal Cycling). Expanded Royal Arm : *deadly d8* seulement pour l'arme à 1d10. Warp Strike : 1 ou 2 actions (moitié de la Vitesse, 15 pieds au moins ; ou deux fois la Vitesse), Frappe contre un ennemi à portée d'allonge, plus d'intensification, paragraphe « Special ». Flickering Glaive : phrase raccourcie.
+- **Magitek Pilot Dedication.** Le mech n'est donné que si le personnage n'en a pas. S'il a déjà un opus de mech (classe Engineer voie Magitek Pilot, ou Engineer Dedication avec cette voie, pris avant ou après), ses Frappes de mech passent à 1d10 et 1d8 (agile) pendant qu'il pilote. Points de vie doublés à l'arrêt : à la main.
+- **Drive Charges hors de la classe Engineer.** « When you gain a feat with the Manadrive or AMP traits, you gain one drive charge » : les 22 dons AMP / Manadrive donnent la réserve « Aetherotransformer (Drive Charges) » à qui n'est pas Engineer (Magitek Barrier pris par Advanced Engineering, par exemple). L'Engineer garde son compteur d'Overclock.
+- **Bane et Malediction posent une aura sur le lanceur.** L'effet du sort, glissé sur soi, porte l'aura (compteur de rayon). Chaque ennemi qui y entre fait aussitôt son jet de Volonté contre le DD du sort : échec, il a la pénalité tant qu'il reste dans l'aura ; réussite, l'effet reste sans pénalité (« saved »). Quand le compteur monte, ceux qui avaient réussi relancent.
+- **Auras visibles.** Bane, Benediction, Bless et Malediction dessinent un anneau de couleur sur la carte, à la limite exacte de l'émanation.
+- **Fighter : 33 dons du Fighter de Pathfinder 2e remis** (Player Core, plus Dragging Strike que Scarlet Press du Red Mage nomme) : Combat Assessment, Exacting Strike, Blade Brake, Brutish Shove, Dragging Strike, Dueling Parry, Lightning Swap, Sleek Reposition, Barreling Charge, Parting Shot, Powerful Shove, Shielded Stride, Slam Down, Dazing Blow, Guardian's Deflection, Reflexive Shield, Shield Warden, Blind-Fight, Dueling Riposte, Quick Shield Block, Crashing Slam, Debilitating Shot, Disarming Twist, Flinging Charge, Mirror Shield, Overpowering Charge, Dueling Dance, Improved Dueling Riposte, Paragon's Guard, Guiding Riposte, Opening Stance, Whirlwind Strike, Master of Many Styles. Leur texte et leurs règles sont copiés depuis le système PF2e du serveur à l'installation du contenu (le module n'en contient pas).
+- Personnages existants : accepter la mise à jour des fiches proposée au MJ (le don AMP déjà pris donne alors la réserve de Drive Charges). Le nouveau profil 1d12 du Royal Arm se prend en glissant l'arme depuis le compendium, ou en reprenant Kingsglaive Dedication.
+
 ## 1.2.40
 
 Suite du 18/12 (« Oui » à : traiter de la même façon les autres matérias à activation).
