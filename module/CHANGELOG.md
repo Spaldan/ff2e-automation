@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.2.43
+
+- **Matérias d'invocation : chaque action mène maintenant à un sort.** Les noms comme *biora*, *bioga*, *protectra*, *restora*, *restoraga*, *slowga*, *hastega*, *ruinra* et *chain thundaga* sont des lignes « Heightened » : l'action renvoie au sort de base (Bio, Protect, Restore, Slow, Haste, Ruin, Chain Thunder) et donne le rang, le coût en actions et le bouton de sauvegarde. *Whirlwind* (Garuda) renvoie au sort Whirlwind de Pathfinder.
+- **Eidolon et eikon sont la même chose.** « Call / summon white / black eidolon / eikon, choosing X » renvoie à Summon Eidolon ou Summon Eikon, celui dont la liste contient X : Ifrit, Shiva, Ramuh, Leviathan, Titan, Garuda, Odin, Anima (Summon Eidolon) ; Diabolos, Alexander, Bahamut, Ark (Summon Eikon). Boutons de sauvegarde au DD de la matéria pour chaque effet (Arrive, Depart).
+- **Retirées : les 20 invocations d'une créature qui n'existe dans aucune des deux listes** (Kirin, Asura, Brothers, Brynhildr, Atomos, Madeen, Fenrir, Quetzalcoatl, Catoblepas, Doomtrain, Byblos, Yojimbo, Unicorn, Lakshmi, Hecatoncheir, Quetzalli, Ragnarok, Phantom, Bismarck, Typhon). La matéria garde ses autres effets et son autre sort.
+- **Magitek Pilot : DD de classe ou DD de sort, le plus haut.** Conjury Beam, Thaumaturgy Beam, Bio Beam, Magitek Cannon et Megavolt (Magitek Missile le faisait déjà).
+- **Magitek Barrier : vous ou un allié.** Ciblez le jeton de l'allié avant d'utiliser l'action : l'effet va sur lui (avec la Hardness de votre niveau) ; sans cible, il va sur vous. L'effet dure jusqu'au début de votre prochain tour (il durait 10 minutes). Comme le sort Shield, la barrière se brise après un Shield Block.
+
 ## 1.2.42
 
 - **Fighter : relecture des dons remis en 1.2.41.** Quatre d'entre eux existaient déjà chez le Fighter de FF2e sous un autre nom et sont retirés : Parting Shot (= Repelling Shot), Debilitating Shot (= Delay Attack), Opening Stance (= Stance Savant), Whirlwind Strike (= Total Eclipse). Restent **29 dons remis**. Master of Many Styles demande « Stance Savant ».

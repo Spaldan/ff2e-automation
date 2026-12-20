@@ -11,6 +11,11 @@ import { MODULE_ID, error } from "./const.mjs";
  *    flags.ff2e-automation.autoUntick = [{ option, slugs, on: "damage" | "check", miss? }] (tools/less_clicks.py) :
  *    quand un jet du personnage a utilisé un des modificateurs (slugs) de la case, elle est décochée ; « miss » : aussi après
  *    une attaque ratée de cette Frappe (la case valait « pour cette Frappe »).
+ * 4. (1.2.43) « You or an ally » (Magitek Barrier, remarque du 20/12/2026 : « s'applique automatiquement à celui qui l'utilise.
+ *    Pourtant c'est bien précisé que c'est "vous ou un allié" »). Une fiche qui porte flags.ff2e-automation.effectTarget = "ally"
+ *    pose son effet sur le ou les jetons ciblés par celui qui l'utilise ; sans cible, sur lui-même comme avant. L'effet garde
+ *    l'origine (durée comptée sur le tour de l'utilisateur) et le niveau de l'utilisateur (« @actor.level » des règles figé).
+ *    Un joueur ne peut pas modifier le personnage d'un autre : la demande passe alors par le MJ connecté (socket du module).
  * Réglage du monde « quickEffects » (activé par défaut) pour revenir au fonctionnement de PF2e.
  */
 
@@ -37,6 +42,84 @@ function clickApply(id, tries = 0) {
   }
   if (tries < 12) setTimeout(() => clickApply(id, tries + 1), 250);
   else pending.delete(id);
+}
+
+/* ---------------------------------- 4. Effet sur le jeton ciblé (« you or an ally ») ---------------------------------- */
+
+const SOCKET = `module.${MODULE_ID}`;
+const EFFECT_PACK = "Compendium.world.ff2e-effects.Item.";
+
+/** Acteurs visés par l'utilisateur de l'action : les jetons ciblés (sans doublon) ; aucun = lui-même (fonction pure). */
+export function effectRecipients(self, targeted) {
+  const seen = new Set();
+  const out = [];
+  for (const actor of targeted ?? []) {
+    if (!actor?.uuid || seen.has(actor.uuid)) continue;
+    seen.add(actor.uuid);
+    out.push(actor);
+  }
+  return out.length ? out : self ? [self] : [];
+}
+
+/** Source de l'effet à poser sur un autre : origine = l'utilisateur, « @actor.level » remplacé par son niveau (fonction pure). */
+export function effectSourceFor(source, origin) {
+  const out = JSON.parse(JSON.stringify(source));
+  delete out._id;
+  const level = Number(origin?.level) || 0;
+  out.system ??= {};
+  out.system.rules = JSON.parse(JSON.stringify(out.system.rules ?? []).replaceAll("@actor.level", String(level)));
+  out.system.context = {
+    origin: { actor: origin?.actor ?? null, token: origin?.token ?? null, item: origin?.item ?? null, spellcasting: null, rollOptions: [] },
+    target: null,
+    roll: null,
+  };
+  out.flags ??= {};
+  out.flags[MODULE_ID] = { ...(out.flags[MODULE_ID] ?? {}), appliedBy: origin?.actor ?? null };
+  return out;
+}
+
+async function createEffect(actorUuid, effectUuid, origin) {
+  if (typeof effectUuid !== "string" || !effectUuid.startsWith(EFFECT_PACK)) return false;     // seulement les effets du module
+  const [actor, effect] = await Promise.all([fromUuid(actorUuid), fromUuid(effectUuid)]);
+  if (!actor?.createEmbeddedDocuments || effect?.type !== "effect") return false;
+  const source = effectSourceFor(effect.toObject(), origin);
+  source._stats = { ...(source._stats ?? {}), compendiumSource: effectUuid };
+  await actor.createEmbeddedDocuments("Item", [source]);
+  return true;
+}
+
+async function applyToTargets(message) {
+  const item = message.item;
+  const self = message.actor ?? item?.actor;
+  const effectUuid = item?.system?.selfEffect?.uuid;
+  // seulement des alliés (ou soi) : une cible ennemie restée d'une attaque précédente ne reçoit pas l'effet
+  const targeted = [...(game.user.targets ?? [])].map((t) => t.actor).filter((a) => a && (a.uuid === self?.uuid || self?.isAllyOf?.(a)));
+  const recipients = effectRecipients(self, targeted);
+  if (!effectUuid || !recipients.length || (recipients.length === 1 && recipients[0].uuid === self?.uuid)) {
+    pending.add(message.id);                                         // personne d'autre de ciblé : sur soi, par le bouton de PF2e
+    setTimeout(() => clickApply(message.id), 150);
+    return;
+  }
+  const origin = { actor: self?.uuid ?? null, token: message.token?.uuid ?? null, item: item?.uuid ?? null, level: self?.level ?? 0 };
+  const done = [];
+  const waiting = [];
+  for (const actor of recipients) {
+    if (actor.isOwner) {
+      if (await createEffect(actor.uuid, effectUuid, origin)) done.push(actor.name);
+    } else if (game.users.activeGM) {
+      game.socket.emit(SOCKET, { type: "applyEffect", actor: actor.uuid, effect: effectUuid, origin });
+      waiting.push(actor.name);
+    } else {
+      ui.notifications?.warn(`${item.name}: no Gamemaster is connected to put the effect on ${actor.name}. Drag it from the card onto that token.`);
+    }
+  }
+  if (done.length) ui.notifications?.info(`${item.name}: effect placed on ${done.join(", ")}.`);
+  if (waiting.length) ui.notifications?.info(`${item.name}: effect sent to the Gamemaster for ${waiting.join(", ")}.`);
+}
+
+function onSocket(data) {
+  if (data?.type !== "applyEffect" || game.users.activeGM?.id !== game.user.id) return;      // un seul MJ répond
+  createEffect(data.actor, data.effect, data.origin).catch((err) => error("Effet posé pour un joueur", err));
 }
 
 /* ---------------------------------- 2. Une posture à la fois ---------------------------------- */
@@ -110,10 +193,15 @@ export function registerQuickEffectsSettings() {
 }
 
 export function registerQuickEffects() {
+  game.socket?.on(SOCKET, onSocket);        // sans le réglage : un joueur dont le client le fait encore doit être servi
   Hooks.on("createChatMessage", (message, options, userId) => {
     if (userId !== game.user.id || !on()) return;
     if (message.flags?.pf2e?.context?.type === "self-effect") {
       if (message.item?.flags?.[MODULE_ID]?.manualEffect) return;          // effet posé seulement dans un cas précis : le bouton reste
+      if (message.item?.flags?.[MODULE_ID]?.effectTarget === "ally") {     // (1.2.43) « you or an ally » : le jeton ciblé, sinon soi
+        applyToTargets(message).catch((err) => error("Effet sur le jeton ciblé", err));
+        return;
+      }
       pending.add(message.id);
       setTimeout(() => clickApply(message.id), 150);
       return;
