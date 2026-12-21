@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.2.47
+
+- **Magitek Pilot : les versions « unstable » sont ouvertes à l'Engineer Dedication.** Advanced Beam (Conjury Beam et Thaumaturgy Beam unstable), Bio Beam, Heal Beam et Magitek Missile disent maintenant « If you’re an engineer or have the Engineer Dedication ». Avec la seule Magitek Pilot Dedication, on n'y a pas droit.
+- **Une case « … : unstable » par don**, visible seulement sur la fiche d'un Engineer ou d'un personnage qui a l'Engineer Dedication. Cochée, les boutons de dégâts du don lancent la version unstable : rayons à dés doublés (d8), Bio Beam en d8, Heal Beam en d10, Magitek Missile en d12 avec son bouton de dégâts persistants (1 par dé). Décochez-la ensuite et faites le jet « unstable » (bouton DD 15 dans la note du don). Les zones changées (cône) restent à la main.
+
 ## 1.2.46
 
 - **Magitek Barrier posée sur un allié : la Hardness est de nouveau un nombre.** Trouvé pendant les essais en jeu : quand l'effet allait sur un allié ciblé (1.2.43), sa Hardness restait une formule non calculée et le Shield Block ne retirait rien. Elle vaut maintenant la bonne valeur, calculée sur le niveau du pilote (11 pour un pilote de niveau 10 ; doublée avec « Unstable function »). Sur soi, rien ne changeait.
