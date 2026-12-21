@@ -1,10 +1,9 @@
-## 1.2.45 — Draconic Limbs (Gria) follows Searing Talons
+## 1.2.46 — Magitek Barrier on an ally: Hardness fixed
 
-- **Draconic Limbs (Gria, 9th-level feat)**: your unarmed attacks deal +1 damage of your bloodline's element per weapon damage die (+4 with four dice) instead of +1d6. The 1d10 persistent damage on a critical hit (2d10 at 17th level) always applies and is now added automatically. The sentence that prevented stacking with runes and materia is gone: they add their own damage as usual. Ignoring resistance at 17th level is still done by hand.
+- **Magitek Barrier placed on a targeted ally** (added in 1.2.43): the barrier's Hardness stayed an unevaluated formula, so a Shield Block reduced nothing. It is now a number again, computed from the pilot's level (11 for a 10th-level pilot; doubled with "Unstable function"). Nothing changed when the barrier goes on yourself.
 
-**To use it**: reinstall the FF2e content (the GM is offered it at start-up); characters that already have the feat are offered the update.
+No sheet changed in this version, only the module's script. The GM is still offered the usual content update at start-up.
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:
 `https://github.com/Spaldan/ff2e-automation/releases/latest/download/module.json`
-Then, in your world: Game Settings → FF2e Automation → install the content again ("Installer le contenu").

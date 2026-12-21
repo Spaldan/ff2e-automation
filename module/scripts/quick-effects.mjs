@@ -14,7 +14,7 @@ import { MODULE_ID, error } from "./const.mjs";
  * 4. (1.2.43) « You or an ally » (Magitek Barrier, remarque du 20/12/2026 : « s'applique automatiquement à celui qui l'utilise.
  *    Pourtant c'est bien précisé que c'est "vous ou un allié" »). Une fiche qui porte flags.ff2e-automation.effectTarget = "ally"
  *    pose son effet sur le ou les jetons ciblés par celui qui l'utilise ; sans cible, sur lui-même comme avant. L'effet garde
- *    l'origine (durée comptée sur le tour de l'utilisateur) et le niveau de l'utilisateur (« @actor.level » des règles figé).
+ *    l'origine (durée comptée sur le tour de l'utilisateur) et le niveau de l'utilisateur (« @actor.level » des règles lu sur l'effet).
  *    Un joueur ne peut pas modifier le personnage d'un autre : la demande passe alors par le MJ connecté (socket du module).
  * Réglage du monde « quickEffects » (activé par défaut) pour revenir au fonctionnement de PF2e.
  */
@@ -61,20 +61,27 @@ export function effectRecipients(self, targeted) {
   return out.length ? out : self ? [self] : [];
 }
 
-/** Source de l'effet à poser sur un autre : origine = l'utilisateur, « @actor.level » remplacé par son niveau (fonction pure). */
+/** Dans les règles d'un effet posé sur un autre, « @actor.level » devient cette référence au niveau de l'utilisateur, gardé sur l'effet. */
+export const ORIGIN_LEVEL = `@item.flags.${MODULE_ID}.originLevel`;
+
+/**
+ * Source de l'effet à poser sur un autre : origine = l'utilisateur, et son niveau à la place de celui du porteur (fonction pure).
+ * Le niveau n'est pas écrit en chiffres dans la formule : PF2e ne calcule une valeur de règle que si elle contient un « @ »
+ * (vu en jeu le 21/12/2026 : « 5+3*floor(max(10 - 2,0)/4) » restait un texte, la Hardness n'était plus un nombre).
+ */
 export function effectSourceFor(source, origin) {
   const out = JSON.parse(JSON.stringify(source));
   delete out._id;
   const level = Number(origin?.level) || 0;
   out.system ??= {};
-  out.system.rules = JSON.parse(JSON.stringify(out.system.rules ?? []).replaceAll("@actor.level", String(level)));
+  out.system.rules = JSON.parse(JSON.stringify(out.system.rules ?? []).replaceAll("@actor.level", ORIGIN_LEVEL));
   out.system.context = {
     origin: { actor: origin?.actor ?? null, token: origin?.token ?? null, item: origin?.item ?? null, spellcasting: null, rollOptions: [] },
     target: null,
     roll: null,
   };
   out.flags ??= {};
-  out.flags[MODULE_ID] = { ...(out.flags[MODULE_ID] ?? {}), appliedBy: origin?.actor ?? null };
+  out.flags[MODULE_ID] = { ...(out.flags[MODULE_ID] ?? {}), appliedBy: origin?.actor ?? null, originLevel: level };
   return out;
 }
 

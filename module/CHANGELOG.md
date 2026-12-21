@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.46
+
+- **Magitek Barrier posée sur un allié : la Hardness est de nouveau un nombre.** Trouvé pendant les essais en jeu : quand l'effet allait sur un allié ciblé (1.2.43), sa Hardness restait une formule non calculée et le Shield Block ne retirait rien. Elle vaut maintenant la bonne valeur, calculée sur le niveau du pilote (11 pour un pilote de niveau 10 ; doublée avec « Unstable function »). Sur soi, rien ne changeait.
+
 ## 1.2.45
 
 - **Draconic Limbs (Gria, don 9) : mêmes changements que Searing Talons.** +1 dégât de l'élément de la lignée par dé de dégâts de l'arme sur les attaques à mains nues (+4 avec quatre dés), au lieu de +1d6. Le 1d10 persistant sur un coup critique (2d10 au niveau 17) s'applique toujours et il est maintenant ajouté automatiquement. La phrase qui interdisait le cumul avec les runes et les matérias est retirée : elles s'ajoutent normalement. Ignorer la résistance au niveau 17 reste à la main.
