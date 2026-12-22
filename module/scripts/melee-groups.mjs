@@ -72,3 +72,62 @@ export async function repairMeleeGroups() {
   if (repaired) log(`Groupe « gun-arm » rendu à l'usage au corps à corps de ${repaired} arme(s)`);
   return repaired;
 }
+
+/* ---------------------------------- (1.2.51) Spécialisation critique écrite sur l'arme ---------------------------------- */
+// Les power weapons portent leur effet critique en règles « CriticalSpecialization » (alternate) : celui du bâton de leur élément, ou le
+// leur. Une réinstallation remplace le compendium, pas les armes que les personnages possèdent déjà (les objets ne font pas partie des
+// fiches proposées à la mise à jour) : au démarrage, le MJ donne donc ces règles aux copies qui ne les ont pas, ou qui en ont d'anciennes.
+// Rien d'autre n'est touché sur l'arme (runes, matérias, quantité, nom…).
+
+/** Règles de spécialisation critique propres à une arme. */
+export const critSpecRules = (rules) => (Array.isArray(rules) ? rules : []).filter((r) => r?.key === "CriticalSpecialization" && r.alternate === true);
+
+/** Règles à écrire sur une copie pour qu'elle porte celles du compendium, ou null si elle les a déjà (fonction pure). */
+export function critSpecUpdate(current, wanted) {
+  const want = critSpecRules(wanted);
+  if (!want.length) return null;
+  const have = critSpecRules(current);
+  if (JSON.stringify(have) === JSON.stringify(want)) return null;
+  const others = (Array.isArray(current) ? current : []).filter((r) => !(r?.key === "CriticalSpecialization" && r.alternate === true));
+  return [...others, ...JSON.parse(JSON.stringify(want))];
+}
+
+export async function repairCritSpecs() {
+  if (!game.user?.isGM) return 0;
+  const pack = game.packs.get("world.ff2e-equipment");
+  if (!pack) return 0;
+  const index = await pack.getIndex({ fields: ["system.rules", "type"] });
+  const byUuid = new Map(), byName = new Map();
+  for (const e of index) {
+    const rules = critSpecRules(e.system?.rules);
+    if (e.type !== "weapon" || !rules.length) continue;
+    byUuid.set(e.uuid ?? `Compendium.world.ff2e-equipment.Item.${e._id}`, rules);
+    byName.set(e.name, rules);
+  }
+  if (!byName.size) return 0;
+  const owners = [...game.actors, ...game.scenes.contents.flatMap((s) => s.tokens.contents.filter((t) => !t.actorLink && t.actor).map((t) => t.actor))];
+  const target = (item) => {
+    if (item?.type !== "weapon") return null;
+    const wanted = expectedMeleeGroup(item, byUuid, byName);          // même recherche : compendium d'origine, sinon même nom
+    return wanted ? critSpecUpdate(item._source.system.rules, wanted) : null;
+  };
+  let repaired = 0;
+  try {
+    for (const item of game.items) {
+      const rules = target(item);
+      if (!rules) continue;
+      await item.update({ "system.rules": rules });
+      repaired++;
+    }
+    for (const actor of owners) {
+      const ups = actor.items.map((i) => [i, target(i)]).filter(([, r]) => r).map(([i, r]) => ({ _id: i.id, "system.rules": r }));
+      if (!ups.length) continue;
+      await actor.updateEmbeddedDocuments("Item", ups);
+      repaired += ups.length;
+    }
+  } catch (err) {
+    warn("Spécialisation critique des armes : mise à jour incomplète", err);
+  }
+  if (repaired) log(`Spécialisation critique écrite sur ${repaired} arme(s) déjà possédée(s)`);
+  return repaired;
+}

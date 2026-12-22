@@ -1,10 +1,13 @@
-## 1.2.50 — "Until end of turn" effects no longer expire at once; gun arm critical specialization text
+## 1.2.51 — Power weapons: the critical specialization of their element's staff
 
-- **"Until the end of the turn" effects given outside your own turn** (reactions and triggered free actions such as Danger Alert, Nimble Dodge, Flashy Dodge, Orc Superstition… about fifty effects of the module) were marked expired the moment they were applied whenever the creature whose turn it was acts after you in the round; in the other case they lasted too long. They now last exactly until the end of the current turn. Nothing changes for effects used on your own turn, or outside encounters.
-- **Critical specialization of gun arms and power weapons.** The damage card showed a technical name ("PF2E.Item.Weapon.CriticalSpecialization.gun-arm") instead of the rule. It now gives the gun arm rule, split into "Ranged component" (Fortitude save against your class DC or stunned 1, with its button) and "Melee component" (discharging the ranged component). For a power weapon it points to the weapon's own description, where its effect is written.
+- **On a critical hit with a power weapon, the damage card now shows the right effect**, with its links and buttons: the one of the staff of the weapon's element (Quake Staff for earth, Fire Staff for fire, Blizzard Staff for ice, Bolt Staff for lightning, Wave Staff for water, Gust Staff for wind). The effect follows the weapon's current damage type (useful for the Crystal Focus). Coral Cheerbongo, Coral Sonicgong, Gambler's Megaphone and Star Globe keep the effect written on their own sheet. As always, you need access to critical specializations with the weapon.
+- **Weapons characters already own** receive the rule by themselves, at start-up or right after the content is installed. Nothing else is changed on the weapon.
+- **Rune Fencer** (Runic Splinter, Runic Ammunition): the critical effect becomes the one of the primary rune's element, as their text says. This used to be done by hand.
+- Bell and Bardic Instruments (wind): a note recalls their critical effect, the one of the Gust Staff.
 
-No sheet changed in this version, only the module's script and language files. The GM is still offered the usual content update at start-up.
+**To use it**: reinstall the FF2e content (the GM is offered it at start-up).
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:
 `https://github.com/Spaldan/ff2e-automation/releases/latest/download/module.json`
+Then, in your world: Game Settings → FF2e Automation → install the content again ("Installer le contenu").

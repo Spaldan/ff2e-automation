@@ -24,7 +24,7 @@
         },
         "CriticalSpecialization": {
           "gun-arm": "A gun arm’s critical specialization effect depends on whether the critical hit comes from the ranged component of the weapon or from its melee component.<br><strong>Ranged component:</strong> the target must succeed at a @Check[fortitude|against:class|name:Gun Arm Critical Specialization] save against your class DC or be @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1}.<br><strong>Melee component:</strong> you may discharge the ranged component to deal the weapon dice damage of the ranged component. Roll this after doubling the weapon’s damage. This extra damage’s type is the same as the damage type of the ranged component.",
-          "power-weapon": "A power weapon’s critical specialization effect depends on the weapon: see “Critical Specialization” in the description of the weapon you are wielding."
+          "power-weapon": "A power weapon’s critical specialization effect is the one of the staff of its element: Quake Staff (earth), Fire Staff (fire), Blizzard Staff (ice), Bolt Staff (lightning), Wave Staff (water), Gust Staff (wind). This weapon is not dealing damage of one of these elements: see its description for any critical specialization effect of its own."
         }
       },
       "Armor": {

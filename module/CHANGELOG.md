@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 1.2.51
+
+- **Spécialisation critique des power weapons : celle du bâton de l'élément.** Sur un coup critique, la carte de dégâts affiche maintenant directement le bon effet, avec ses liens et boutons : Quake Staff pour la terre, Fire Staff pour le feu, Blizzard Staff pour la glace, Bolt Staff pour la foudre, Wave Staff pour l'eau, Gust Staff pour le vent. L'effet suit le type de dégâts actuel de l'arme (utile pour le Crystal Focus). Coral Cheerbongo, Coral Sonicgong, Gambler's Megaphone et Star Globe gardent l'effet écrit sur leur fiche. Comme toujours, il faut avoir droit aux spécialisations critiques avec l'arme.
+- **Armes déjà possédées** : elles reçoivent cette règle toutes seules, au démarrage ou juste après l'installation du contenu. Rien d'autre n'est modifié sur l'arme.
+- **Rune Fencer** (Runic Splinter, Runic Ammunition) : l'effet critique devient celui de l'élément de la rune principale, comme le dit leur texte. C'était à faire à la main.
+- Bell et Bardic Instruments (vent) : une note rappelle leur effet critique, celui du Gust Staff.
+
 ## 1.2.50
 
 - **Effets « jusqu'à la fin du tour » : ils n'expirent plus dès qu'on les reçoit.** Un effet de ce type donné hors du tour de celui qui l'accorde (réaction, action gratuite à déclencheur : Danger Alert, Nimble Dodge, Flashy Dodge, Orc Superstition… une cinquantaine d'effets du module) était déclaré expiré à l'instant quand c'était le tour de quelqu'un qui joue après lui dans le round ; dans l'autre cas il durait trop longtemps. Il dure maintenant exactement jusqu'à la fin du tour en cours. Rien ne change pour les effets utilisés pendant son propre tour, ni hors rencontre.

@@ -278,6 +278,13 @@ export async function install({ test = false } = {}) {
     }
     return reports;
   }
+  // (1.2.51) armes déjà possédées : règles de spécialisation critique que le compendium vient de recevoir (sans attendre le rechargement)
+  try {
+    const { repairCritSpecs } = await import("./melee-groups.mjs");
+    await repairCritSpecs();
+  } catch (err) {
+    error("Spécialisation critique des armes déjà possédées", err);
+  }
   // (1.2.8) fiches réécrites par cette version et déjà posées sur des personnages : proposer de mettre leurs copies à jour
   try {
     const { refreshOwned } = await import("./refresh-owned.mjs");

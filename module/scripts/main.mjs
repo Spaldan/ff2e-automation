@@ -10,7 +10,7 @@ import { registerArchetypeCasting } from "./archetype-casting.mjs";
 import { registerFamiliarGrants } from "./familiars.mjs";
 import { registerSharedFeats } from "./shared-feats.mjs";
 import { registerManifestation } from "./manifestation.mjs";
-import { registerMeleeGroups, repairMeleeGroups } from "./melee-groups.mjs";
+import { registerMeleeGroups, repairMeleeGroups, repairCritSpecs } from "./melee-groups.mjs";
 import { registerRoyalArm } from "./royal-arm.mjs";
 import { registerBloodPriceEnricher, registerBloodPrice, payBloodPrice } from "./blood-price.mjs";
 import { registerRefreshSettings, refreshOwned } from "./refresh-owned.mjs";
@@ -175,6 +175,7 @@ Hooks.once("ready", async () => {
   try {
     registerMeleeGroups();                    // redit au cas où les groupes Homebrew de PF2e arrivent après « setup »
     await repairMeleeGroups();                // armes dont le groupe est devenu « axe » à l'enregistrement de leur fiche
+    await repairCritSpecs();                  // (1.2.51) power weapons déjà possédés : effet critique de leur élément
   } catch (err) {
     error("Groupe gun-arm", err);
   }
