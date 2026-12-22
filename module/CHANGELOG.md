@@ -1,5 +1,20 @@
 # Journal des versions
 
+## 1.2.53
+
+Vérification des 38 dédicaces multiclasses. Leurs textes, niveaux, prérequis et traits sont identiques aux fiches au propre ; les erreurs étaient dans les fenêtres de choix des dons « You gain a … feat » (Basic… / Advanced…).
+
+- **Plus de dons de Pathfinder dans les listes.** Pour Bard, Fighter, Monk, Ranger et Thaumaturge, la fenêtre mêlait les dons de classe de Pathfinder (Bardic Lore, Crane Stance, Hunted Shot…) à ceux de FF2e. Les listes ne lisent plus que le compendium du module. Elles s'ouvrent aussi en deux secondes au lieu d'une minute.
+- **Plus de dons réservés à la classe de base ou à une autre sous-classe.** Une liste ne propose plus les dons qui demandent un autre choix que le vôtre (« Puppeteer Opus Path » pour un Engineer Dedication en Magitek Pilot, « School of Geodancy » pour un Dancer en Fencing, les arts d'un autre style pour un Sword Saint…), ni ceux qui demandent une capacité que la dédicace ne donne jamais : rackets du Thief, hunter's paths du Viper, Exploit Vulnerability du Ranger, contrats lost et sibling du Dragoon, Bravery du Fighter. Les dons qui demandent un don d'archétype (Spellstrike, mantra casting, Sneak Attack…) apparaissent quand vous l'avez.
+- **Copies techniques écartées** : les doublons « (PET) » et « (Avatar) » des dons de compagnon, les dons de l'archétype de classe Primal Fist dans les listes du Monk, et les dons de l'Elementalist Dedication dans ses propres listes n'apparaissent plus.
+- **Elementalist** : Advanced Elemental Control ouvre enfin sa fenêtre de choix ; Add Element donne son don d'impulsion (fenêtre des impulsions de l'élément ajouté) ; Harmonics propose la triade que votre stock complète, ajoute Holy ou Shadow et donne le don de la triade. Les listes ne montrent que les impulsions des éléments de votre stock, comme le dit le texte.
+- **Sword Saint** : Advanced Artistry ouvre enfin sa fenêtre de choix ; les listes ne montrent que les arts de votre style de base (et ceux d'un style avancé une fois son rang acquis).
+- **Red Mage** : Advanced Red Magery ne propose plus les dons à trait wandering, comme le dit son texte.
+- **Beastmaster et Reaper** : les dons qui donnent des actions tandem ne sont plus proposés (pour le Reaper, ils reviennent avec Tandem Synergy). Avec Advanced Adaptation, les dons à trait adaptation sont proposés jusqu'à votre niveau – 4.
+- **Magitek Pilot** (Basic / Advanced Upgrade) : les dons du Puppeteer ne sont plus proposés, comme le dit le texte ; mêmes nettoyages.
+- **Celebrant Dedication** : le maximum de cursebound reste à 2. Il montait à 3 au niveau 11 et à 4 au niveau 17, ce qui vient de deux capacités de classe du Celebrant (Major Curse, Extreme Curse) que la dédicace ne donne pas.
+- Natural Ambition (Chocokin) : dons du module seulement.
+
 ## 1.2.52
 
 - **Rayons unstable du Magitek Pilot : où est la case, et ce qu'il faut pour l'avoir.** Conjury Beam et Thaumaturgy Beam disent maintenant sur leur fiche que la version unstable demande le don Advanced Beam (niveau 12) en plus d'être Engineer ou d'avoir l'Engineer Dedication, et que la case « Conjury / Thaumaturgy Beam: unstable » se trouve en haut de l'onglet Actions. Les notes d'Advanced Beam, Bio Beam, Heal Beam et Magitek Missile indiquent aussi cet endroit. Aucune règle ne change.
