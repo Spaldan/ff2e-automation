@@ -1163,27 +1163,28 @@ body.ff2e-ui .chat-message button:hover:not(:disabled) {
     color: #ffffff;
 }
 
-/* ---- Tableaux dans les messages ---- */
-/* Des macros et des modules pensés pour un chat à fond clair (le Recall Knowledge de PF2e Workbench, les tableaux
-   « pf2-table » de Pathfinder…) donnent un fond clair à leurs lignes, souvent une sur deux. Avec le texte clair du thème,
-   ces lignes étaient illisibles (signalé le 22/12/2026). Dans un message, les lignes prennent donc toujours les fonds du
-   thème, même quand le fond clair est écrit sur la ligne ou sur la case elle-même (d'où les « !important »). */
+/* ---- Tableaux dans les textes : messages, descriptions, journaux, infobulles ---- */
+/* Des macros et des modules pensés pour un fond clair (le Recall Knowledge de PF2e Workbench, les tableaux « pf2-table »
+   et « pf2e » de Pathfinder…) donnent un fond clair à leurs lignes, souvent une sur deux. Avec le texte clair du thème,
+   ces lignes étaient illisibles (signalé le 22/12/2026 sur une carte du chat ; même défaut constaté dans les descriptions
+   des fiches et dans les journaux). Dans ces textes, les lignes prennent donc toujours les fonds du thème, même quand le
+   fond clair est écrit sur la ligne ou sur la case elle-même (d'où les « !important »). */
 
-body.ff2e-ui .chat-message .message-content table {
+body.ff2e-ui :is(.chat-message .message-content, .editor-content, .item-summary, .journal-page-content, #tooltip, .locked-tooltip) table {
     background: var(--table-background-color) !important;
     border-color: var(--xiv-line);
     color: var(--xiv-text);
 }
 
-body.ff2e-ui .chat-message .message-content table :is(thead, tbody, tfoot, tr, td) {
+body.ff2e-ui :is(.chat-message .message-content, .editor-content, .item-summary, .journal-page-content, #tooltip, .locked-tooltip) table :is(thead, tbody, tfoot, tr, td) {
     background: transparent !important;
 }
 
-body.ff2e-ui .chat-message .message-content table tbody tr:nth-child(even) {
+body.ff2e-ui :is(.chat-message .message-content, .editor-content, .item-summary, .journal-page-content, #tooltip, .locked-tooltip) table tbody tr:nth-child(even) {
     background: var(--table-row-color-even) !important;
 }
 
-body.ff2e-ui .chat-message .message-content table th {
+body.ff2e-ui :is(.chat-message .message-content, .editor-content, .item-summary, .journal-page-content, #tooltip, .locked-tooltip) table th {
     background: var(--table-header-bg-color) !important;
     color: var(--table-header-text-color);
     text-shadow: none;

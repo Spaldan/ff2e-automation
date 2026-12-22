@@ -1,6 +1,6 @@
-## 1.2.48 — FF2e theme: tables in chat messages are readable again
+## 1.2.49 — FF2e theme: readable tables in sheets and journals too
 
-- Some macros and modules built for a light chat (for instance PF2e Workbench's Recall Knowledge card, or Pathfinder's own "pf2-table" tables) give their rows a light background, often every other row. With the theme's light text those rows could not be read. Inside a chat message, table rows now always use the theme's dark backgrounds. Nothing changes when the FF2e theme is turned off.
+- The problem fixed in 1.2.48 for chat messages also existed in item sheet descriptions, in the summaries unfolded on the character sheet, in journals and in tooltips: tables with light rows (including Pathfinder's own "pf2-table" and "pf2e" tables) could not be read with the theme's light text. They now use the theme's dark backgrounds everywhere. Nothing changes when the FF2e theme is turned off.
 
 No sheet changed in this version, only the theme's stylesheet. The GM is still offered the usual content update at start-up.
 

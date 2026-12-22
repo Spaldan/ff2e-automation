@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.49
+
+- **Thème FF2e : tableaux lisibles aussi dans les fiches et les journaux.** Le défaut corrigé en 1.2.48 pour le chat existait aussi dans les descriptions des fiches d'objet, dans les résumés dépliés sur la fiche de personnage, dans les journaux et dans les infobulles : les tableaux aux lignes claires (dont les tableaux « pf2-table » et « pf2e » de Pathfinder) y étaient illisibles. Ils prennent maintenant partout les fonds sombres du thème.
+
 ## 1.2.48
 
 - **Thème FF2e : les tableaux des messages du chat sont de nouveau lisibles.** Certaines macros et certains modules (par exemple le Recall Knowledge de PF2e Workbench, ou les tableaux « pf2-table » de Pathfinder) donnent un fond clair à leurs lignes, souvent une sur deux : avec le texte clair du thème, on ne voyait plus rien sur ces lignes. Dans un message, toutes les lignes prennent maintenant les fonds sombres du thème. Rien ne change quand le thème FF2e est désactivé.
