@@ -1,8 +1,9 @@
-## 1.2.49 — FF2e theme: readable tables in sheets and journals too
+## 1.2.50 — "Until end of turn" effects no longer expire at once; gun arm critical specialization text
 
-- The problem fixed in 1.2.48 for chat messages also existed in item sheet descriptions, in the summaries unfolded on the character sheet, in journals and in tooltips: tables with light rows (including Pathfinder's own "pf2-table" and "pf2e" tables) could not be read with the theme's light text. They now use the theme's dark backgrounds everywhere. Nothing changes when the FF2e theme is turned off.
+- **"Until the end of the turn" effects given outside your own turn** (reactions and triggered free actions such as Danger Alert, Nimble Dodge, Flashy Dodge, Orc Superstition… about fifty effects of the module) were marked expired the moment they were applied whenever the creature whose turn it was acts after you in the round; in the other case they lasted too long. They now last exactly until the end of the current turn. Nothing changes for effects used on your own turn, or outside encounters.
+- **Critical specialization of gun arms and power weapons.** The damage card showed a technical name ("PF2E.Item.Weapon.CriticalSpecialization.gun-arm") instead of the rule. It now gives the gun arm rule, split into "Ranged component" (Fortitude save against your class DC or stunned 1, with its button) and "Melee component" (discharging the ranged component). For a power weapon it points to the weapon's own description, where its effect is written.
 
-No sheet changed in this version, only the theme's stylesheet. The GM is still offered the usual content update at start-up.
+No sheet changed in this version, only the module's script and language files. The GM is still offered the usual content update at start-up.
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:

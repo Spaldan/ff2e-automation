@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.2.50
+
+- **Effets « jusqu'à la fin du tour » : ils n'expirent plus dès qu'on les reçoit.** Un effet de ce type donné hors du tour de celui qui l'accorde (réaction, action gratuite à déclencheur : Danger Alert, Nimble Dodge, Flashy Dodge, Orc Superstition… une cinquantaine d'effets du module) était déclaré expiré à l'instant quand c'était le tour de quelqu'un qui joue après lui dans le round ; dans l'autre cas il durait trop longtemps. Il dure maintenant exactement jusqu'à la fin du tour en cours. Rien ne change pour les effets utilisés pendant son propre tour, ni hors rencontre.
+- **Spécialisation critique des gun arms et des power weapons.** La carte de dégâts affichait un nom technique (« PF2E.Item.Weapon.CriticalSpecialization.gun-arm ») à la place du texte. Elle donne maintenant la règle du gun arm, séparée en « Ranged component » (sauvegarde de Vigueur contre le DD de classe ou stunned 1, avec son bouton) et « Melee component » (décharge de la composante à distance). Pour un power weapon, elle renvoie à la description de l'arme, où se trouve son effet.
+
 ## 1.2.49
 
 - **Thème FF2e : tableaux lisibles aussi dans les fiches et les journaux.** Le défaut corrigé en 1.2.48 pour le chat existait aussi dans les descriptions des fiches d'objet, dans les résumés dépliés sur la fiche de personnage, dans les journaux et dans les infobulles : les tableaux aux lignes claires (dont les tableaux « pf2-table » et « pf2e » de Pathfinder) y étaient illisibles. Ils prennent maintenant partout les fonds sombres du thème.

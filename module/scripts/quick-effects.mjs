@@ -186,6 +186,34 @@ async function retick(combatant) {
   }
 }
 
+/* ---------------------------------- 5. Effets « jusqu'à la fin du tour en cours » ---------------------------------- */
+// (1.2.50) Signalé le 22/12/2026 sur Danger Alert : « l'effet se met en expired dès que la personne le reçoit ».
+// Vu en jeu (PF2e 8.7.1) : un effet « 0 round, fin du tour » retient l'initiative de son ORIGINE (ou de son porteur), pas celle du
+// tour en cours, et PF2e le déclare expiré dès que le tour en cours a une initiative plus basse. Un effet donné pendant le tour de
+// quelqu'un qui joue APRÈS l'origine dans le round (réaction, action gratuite à déclencheur) expirait donc à l'instant ; pendant le
+// tour de quelqu'un qui joue avant, il durait au contraire jusqu'au tour de l'origine. Une cinquantaine d'effets du module sont de
+// ce type (Nimble Dodge, Flashy Dodge, Danger Alert, Orc Superstition…).
+// Correctif : à la création, l'effet retient l'initiative du tour EN COURS. Avec le calcul de PF2e, il dure alors exactement
+// jusqu'à la fin de ce tour (essayé en jeu : premier, milieu et dernier de l'ordre). Rien ne change pendant son propre tour.
+
+const FF2E_EFFECTS = "Compendium.world.ff2e-effects.";
+
+/** L'effet vient-il du module (compendium d'effets du module, ou effet que le module a posé lui-même) ? */
+export const isModuleEffect = (source) =>
+  String(source?._stats?.compendiumSource ?? source?.flags?.core?.sourceId ?? "").startsWith(FF2E_EFFECTS) || !!source?.flags?.[MODULE_ID];
+
+/**
+ * Initiative à retenir pour un effet du module « 0 round, fin du tour » créé pendant une rencontre commencée, sinon null
+ * (fonction pure : `source` = données de l'effet, `combat` = { started, combatant: { initiative } }).
+ */
+export function currentTurnInitiative(source, combat) {
+  if (source?.type !== "effect" || !isModuleEffect(source)) return null;
+  const d = source.system?.duration;
+  if (d?.unit !== "rounds" || Number(d.value) !== 0 || d.expiry !== "turn-end") return null;
+  const initiative = combat?.started ? combat.combatant?.initiative : null;
+  return Number.isFinite(initiative) ? initiative : null;
+}
+
 /* ---------------------------------- Branchements ---------------------------------- */
 
 export function registerQuickEffectsSettings() {
@@ -201,6 +229,12 @@ export function registerQuickEffectsSettings() {
 
 export function registerQuickEffects() {
   game.socket?.on(SOCKET, onSocket);        // sans le réglage : un joueur dont le client le fait encore doit être servi
+  // (1.2.50) sans le réglage non plus : c'est une correction, pas un confort. Passe après le « _preCreate » de PF2e, qui pose le début.
+  Hooks.on("preCreateItem", (item) => {
+    if (!item.parent) return;
+    const initiative = currentTurnInitiative(item._source, game.combat);
+    if (initiative !== null) item.updateSource({ "system.start.initiative": initiative });
+  });
   Hooks.on("createChatMessage", (message, options, userId) => {
     if (userId !== game.user.id || !on()) return;
     if (message.flags?.pf2e?.context?.type === "self-effect") {
