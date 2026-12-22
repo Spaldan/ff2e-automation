@@ -1,11 +1,8 @@
-## 1.2.51 — Power weapons: the critical specialization of their element's staff
+## 1.2.52 — Magitek Pilot unstable beams: where the tick box is, and what it needs
 
-- **On a critical hit with a power weapon, the damage card now shows the right effect**, with its links and buttons: the one of the staff of the weapon's element (Quake Staff for earth, Fire Staff for fire, Blizzard Staff for ice, Bolt Staff for lightning, Wave Staff for water, Gust Staff for wind). The effect follows the weapon's current damage type (useful for the Crystal Focus). Coral Cheerbongo, Coral Sonicgong, Gambler's Megaphone and Star Globe keep the effect written on their own sheet. As always, you need access to critical specializations with the weapon.
-- **Weapons characters already own** receive the rule by themselves, at start-up or right after the content is installed. Nothing else is changed on the weapon.
-- **Rune Fencer** (Runic Splinter, Runic Ammunition): the critical effect becomes the one of the primary rune's element, as their text says. This used to be done by hand.
-- Bell and Bardic Instruments (wind): a note recalls their critical effect, the one of the Gust Staff.
+- Conjury Beam and Thaumaturgy Beam now say on their own sheet that the unstable version needs the Advanced Beam feat (12th level) on top of being an engineer or having the Engineer Dedication, and that the "Conjury / Thaumaturgy Beam: unstable" box sits at the top of the Actions tab. The notes of Advanced Beam, Bio Beam, Heal Beam and Magitek Missile point to that place too. No rule changes.
 
-**To use it**: reinstall the FF2e content (the GM is offered it at start-up).
+**To use it**: reinstall the FF2e content (the GM is offered it at start-up), then accept the update of the characters' sheets.
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:

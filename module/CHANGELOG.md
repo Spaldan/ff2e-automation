@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.52
+
+- **Rayons unstable du Magitek Pilot : où est la case, et ce qu'il faut pour l'avoir.** Conjury Beam et Thaumaturgy Beam disent maintenant sur leur fiche que la version unstable demande le don Advanced Beam (niveau 12) en plus d'être Engineer ou d'avoir l'Engineer Dedication, et que la case « Conjury / Thaumaturgy Beam: unstable » se trouve en haut de l'onglet Actions. Les notes d'Advanced Beam, Bio Beam, Heal Beam et Magitek Missile indiquent aussi cet endroit. Aucune règle ne change.
+
 ## 1.2.51
 
 - **Spécialisation critique des power weapons : celle du bâton de l'élément.** Sur un coup critique, la carte de dégâts affiche maintenant directement le bon effet, avec ses liens et boutons : Quake Staff pour la terre, Fire Staff pour le feu, Blizzard Staff pour la glace, Bolt Staff pour la foudre, Wave Staff pour l'eau, Gust Staff pour le vent. L'effet suit le type de dégâts actuel de l'arme (utile pour le Crystal Focus). Coral Cheerbongo, Coral Sonicgong, Gambler's Megaphone et Star Globe gardent l'effet écrit sur leur fiche. Comme toujours, il faut avoir droit aux spécialisations critiques avec l'arme.
