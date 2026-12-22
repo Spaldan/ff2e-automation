@@ -1,11 +1,9 @@
-## 1.2.47 — Magitek Pilot: unstable versions open to the Engineer Dedication
+## 1.2.48 — FF2e theme: tables in chat messages are readable again
 
-- **Advanced Beam (unstable Conjury Beam / Thaumaturgy Beam), Bio Beam, Heal Beam and Magitek Missile** now read "If you’re an engineer or have the Engineer Dedication". With the Magitek Pilot Dedication alone you do not get the unstable versions.
-- **One "…: unstable" tick box per feat**, shown only on the sheet of an Engineer or of a character with the Engineer Dedication. While it is ticked, the feat's damage buttons roll the unstable version: beams with twice as many dice (d8s), Bio Beam with d8s, Heal Beam with d10s, Magitek Missile with d12s and its persistent damage button (1 per damage die). Untick it afterwards and roll the unstable flat check (DC 15 button in the feat's note). Changed areas (cone) are still handled by hand.
+- Some macros and modules built for a light chat (for instance PF2e Workbench's Recall Knowledge card, or Pathfinder's own "pf2-table" tables) give their rows a light background, often every other row. With the theme's light text those rows could not be read. Inside a chat message, table rows now always use the theme's dark backgrounds. Nothing changes when the FF2e theme is turned off.
 
-**To use it**: reinstall the FF2e content (the GM is offered it at start-up); characters that already have these feats are offered the update.
+No sheet changed in this version, only the theme's stylesheet. The GM is still offered the usual content update at start-up.
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:
 `https://github.com/Spaldan/ff2e-automation/releases/latest/download/module.json`
-Then, in your world: Game Settings → FF2e Automation → install the content again ("Installer le contenu").

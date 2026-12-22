@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.48
+
+- **Thème FF2e : les tableaux des messages du chat sont de nouveau lisibles.** Certaines macros et certains modules (par exemple le Recall Knowledge de PF2e Workbench, ou les tableaux « pf2-table » de Pathfinder) donnent un fond clair à leurs lignes, souvent une sur deux : avec le texte clair du thème, on ne voyait plus rien sur ces lignes. Dans un message, toutes les lignes prennent maintenant les fonds sombres du thème. Rien ne change quand le thème FF2e est désactivé.
+
 ## 1.2.47
 
 - **Magitek Pilot : les versions « unstable » sont ouvertes à l'Engineer Dedication.** Advanced Beam (Conjury Beam et Thaumaturgy Beam unstable), Bio Beam, Heal Beam et Magitek Missile disent maintenant « If you’re an engineer or have the Engineer Dedication ». Avec la seule Magitek Pilot Dedication, on n'y a pas droit.

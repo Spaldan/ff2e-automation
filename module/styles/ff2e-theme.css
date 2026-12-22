@@ -1163,6 +1163,32 @@ body.ff2e-ui .chat-message button:hover:not(:disabled) {
     color: #ffffff;
 }
 
+/* ---- Tableaux dans les messages ---- */
+/* Des macros et des modules pensés pour un chat à fond clair (le Recall Knowledge de PF2e Workbench, les tableaux
+   « pf2-table » de Pathfinder…) donnent un fond clair à leurs lignes, souvent une sur deux. Avec le texte clair du thème,
+   ces lignes étaient illisibles (signalé le 22/12/2026). Dans un message, les lignes prennent donc toujours les fonds du
+   thème, même quand le fond clair est écrit sur la ligne ou sur la case elle-même (d'où les « !important »). */
+
+body.ff2e-ui .chat-message .message-content table {
+    background: var(--table-background-color) !important;
+    border-color: var(--xiv-line);
+    color: var(--xiv-text);
+}
+
+body.ff2e-ui .chat-message .message-content table :is(thead, tbody, tfoot, tr, td) {
+    background: transparent !important;
+}
+
+body.ff2e-ui .chat-message .message-content table tbody tr:nth-child(even) {
+    background: var(--table-row-color-even) !important;
+}
+
+body.ff2e-ui .chat-message .message-content table th {
+    background: var(--table-header-bg-color) !important;
+    color: var(--table-header-text-color);
+    text-shadow: none;
+}
+
 /* ---- Zone de saisie ---- */
 
 body.ff2e-ui #chat-message {
