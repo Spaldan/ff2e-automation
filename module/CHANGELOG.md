@@ -1,5 +1,21 @@
 # Journal des versions
 
+## 1.2.54
+
+Bêtes (Beastmaster) et Avatars (Reaper) : le lien avec le maître (macro « FF2e - Lier un compagnon ») partage maintenant bien plus que le niveau et les points de vie.
+
+- **DD de classe du maître.** Les capacités du compagnon qui demandent un jet de sauvegarde (Breath Weapon du Drake, par exemple) utilisent le rang de maîtrise et l'attribut clé du maître, plus ceux du compagnon.
+- **Sorts sur la fiche du maître.** Magical Understudy (Beastmaster) et Primordial Magic (Reaper) ajoutent l'entrée de sorts innés sur la fiche du maître : « Beast Innate Spells » (DD de classe du maître, tradition de sa Bête) ou « Avatar Innate Spells » (Sagesse du maître, tradition de son Avatar). Les sorts se rangent et se lancent depuis là. Les sorts déjà rangés sur la fiche d'une Bête liée sont déplacés tout seuls vers celle de son maître.
+- **Plus d'attaque à mains nues de base** (le poing) sur les Bêtes et les Avatars : il ne reste que leurs propres attaques.
+- **Langues** : le compagnon connaît toutes les langues de son maître, en plus des siennes.
+- **Compétences** : le compagnon a les mêmes rangs de maîtrise que son maître (jamais en dessous des siens).
+- **Matérias investies par le maître** : la matéria battledance de son armure (CA), sa matéria savage might (jets de sauvegarde), ses autres objets investis (CA, sauvegardes, Perception, compétences), et pour les attaques les matérias de fondation (heaven's eye, savage aim) et de propriété de ses handwraps of mighty blows investis ou, sans handwraps investis, d'une arme investie qu'il tient en main.
+- **Arme à partager** : une arme ne peut normalement pas être investie. Le maître doit ajouter lui-même le trait « Invested » sur l'arme (fiche de l'arme › Détails › Traits), puis l'investir et la tenir. C'est écrit dans les capacités de classe Beast et Avatar.
+- **2 objets investis au plus** pour une Bête ou un Avatar (au lieu de 10).
+- Les compagnons liés sont remis à jour à l'ouverture du monde et après chaque installation du contenu ; ensuite à chaque changement de la fiche du maître, comme avant.
+
+**Pour en profiter** : réinstallez le contenu FF2e, puis acceptez la mise à jour des fiches. Un compagnon déjà lié se met à jour tout seul ; sinon, liez-le avec la macro.
+
 ## 1.2.53
 
 Vérification des 38 dédicaces multiclasses. Leurs textes, niveaux, prérequis et traits sont identiques aux fiches au propre ; les erreurs étaient dans les fenêtres de choix des dons « You gain a … feat » (Basic… / Advanced…).

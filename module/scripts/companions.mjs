@@ -18,7 +18,15 @@
 //   - Un seul MJ actif effectue les mises à jour de niveau / capacités qui demandent des droits sur les deux fiches.
 //   - (1.1.45) Dons de dressage : un don du maître qui porte « petCopies » voit sa copie « (PET) » posée sur le compagnon lié du bon genre (une Bête pour
 //     le Beastmaster), et retirée avec le don. Un don qui porte « focusPoints » ajoute ses points à la réserve de focalisation (tours de magie focalisés).
-//  Rien n'est modifié tant qu'aucun compagnon n'a été lié (macro « FF2e - Lier un compagnon »).
+//   - (1.2.54) Bêtes et Avatars liés (« bonded » : ceux qui partagent les PV de leur maître, à la manière d'un eidolon) — tenu à jour par le même objet
+//     « Shared proficiencies (master) » :
+//       * DD de classe : rang et attribut clé du maître (Breath Weapon, Call of the Void… : « against your class DC ») ;
+//       * langues du maître ; rangs de compétence du maître (jamais en dessous des siens) ;
+//       * matérias / runes investies par le maître : bonus d'objet à la CA (battledance de l'armure, ou autre objet investi), aux sauvegardes (savage
+//         might), à la Perception et aux compétences ; frappes : matérias des handwraps of mighty blows investis, sinon d'UNE arme tenue qui porte le
+//         trait « invested » et qui est investie (« you can Invest a magic weapon … only while you're holding the weapon ») ;
+//     et, liés ou non : 2 objets investis au plus (« A Beast can have up to two items invested »), pas d'attaque à mains nues de base (poing).
+//  Rien n'est modifié tant qu'aucun compagnon n'a été lié (macro « FF2e - Lier un compagnon »), sauf ces deux derniers points.
 // =====================================================================================
 import { MODULE_ID, log, warn, error } from "./const.mjs";
 
@@ -132,6 +140,116 @@ export function mirrorRules(ranks, ded = null) {
     .map(([k, path]) => ({ key: "ActiveEffectLike", mode: "upgrade", path, value: ranks[k], label: `Master's ${k} (${RANK_LABELS[ranks[k]]})` }));
 }
 
+// ---------------------------------------------------------------------------------------- (1.2.54) Bêtes et Avatars : ce que le maître partage
+export const BONDED_KINDS = ["beast", "avatar"];
+export const isBonded = (actor) => BONDED_KINDS.includes(flagsOf(actor).kind);
+const OWNER_CLASS = { beast: "beastmaster", avatar: "reaper" };
+export const MASTER_ARMOR_SLUG = "ff2e-master-armor";
+const SAVES = ["fortitude", "reflex", "will"];
+
+/** Plus grand bonus d'objet d'une statistique préparée par PF2e (0 s'il n'y en a pas). `skip` : modificateurs à ne pas compter. */
+export function itemBonus(statistic, skip = () => false) {
+  let best = 0;
+  for (const m of statistic?.modifiers ?? []) {
+    if (m?.type !== "item" || m.ignored || m.enabled === false || skip(m)) continue;
+    const v = Number(m.modifier ?? m.value ?? 0) || 0;
+    if (v > best) best = v;
+  }
+  return best;
+}
+
+/**
+ * Matérias de frappe que le maître partage : celles de ses handwraps of mighty blows portés et investis ; sinon celles d'UNE arme tenue qui porte le
+ * trait « invested » et qui est investie. `weapons` : objets simples { name, otherTags, traits, equipped, invested, held, runes }. Pure.
+ */
+export function weaponShare(weapons) {
+  const list = weapons ?? [];
+  const src = list.find((w) => w.otherTags?.includes("handwraps-of-mighty-blows") && w.equipped && w.invested)
+    ?? list.find((w) => w.traits?.includes("invested") && w.invested && w.held);
+  if (!src) return null;
+  const r = src.runes ?? {};
+  const out = { name: src.name, potency: Number(r.potency ?? 0) || 0, striking: Number(r.striking ?? 0) || 0, property: [...(r.property ?? [])].filter(Boolean) };
+  return out.potency || out.striking || out.property.length ? out : null;
+}
+
+/** Tout ce qu'un maître partage avec sa Bête ou son Avatar, lu sur sa fiche préparée (objet simple, comparable et testable). */
+export function masterShare(master, kind) {
+  const s = master?.system ?? {};
+  const dcs = s.proficiencies?.classDCs ?? {};
+  const all = Object.values(dcs);
+  const dc = dcs[OWNER_CLASS[kind]] ?? all.find((d) => d?.primary) ?? all[0] ?? null;
+  const armor = master?.wornArmor ?? null;
+  const potency = armor && armor.isInvested !== false ? Number(armor.system?.runes?.potency ?? 0) || 0 : 0;
+  const weapons = (master?.itemTypes?.weapon ?? []).map((w) => ({
+    name: w.name, otherTags: w.system?.traits?.otherTags ?? [], traits: w.system?.traits?.value ?? [],
+    equipped: !!w.isEquipped, invested: w.isInvested === true, held: !!w.isHeld, runes: w.system?.runes ?? {},
+  }));
+  return {
+    classDC: dc ? { rank: clampRank(dc.rank), mod: Number(s.abilities?.[dc.attribute]?.mod ?? 0) || 0, attribute: dc.attribute ?? null } : null,
+    languages: [...(s.details?.languages?.value ?? [])],
+    item: {
+      // l'armure du maître donne son bonus de base + sa matéria : seule la matéria (battledance) est partagée ; les autres objets investis (bracers of armor) comptent en entier
+      ac: Math.max(potency, itemBonus(master?.armorClass, (m) => !!armor && (m.label === armor.name || m.slug === armor.slug))),
+      perception: itemBonus(master?.perception),
+      saves: Object.fromEntries(SAVES.map((k) => [k, itemBonus(master?.saves?.[k])])),
+      skills: Object.fromEntries(SKILLS.map((k) => [k, itemBonus(master?.skills?.[k])])),
+    },
+    weapon: weaponShare(weapons),
+  };
+}
+
+/** Ce qu'il faut savoir du compagnon pour écrire les règles (lu sur sa fiche préparée). */
+export function companionFacts(companion) {
+  const dcs = companion?.system?.proficiencies?.classDCs ?? {};
+  const slug = companion?.class?.slug ?? Object.keys(dcs)[0] ?? null;
+  const attr = dcs[slug]?.attribute ?? null;
+  const own = (companion?.armorClass?.modifiers ?? []).find((m) => m?.type === "item" && !m.ignored && m.slug !== MASTER_ARMOR_SLUG);
+  return {
+    classSlug: slug,
+    keyMod: Number(companion?.system?.abilities?.[attr]?.mod ?? 0) || 0,
+    acItemSlug: own?.slug ?? null,
+    ownLanguages: [...(companion?._source?.system?.details?.languages?.value ?? [])],
+  };
+}
+
+/**
+ * Règles posées sur une Bête ou un Avatar lié, à partir de ce que le maître partage. Pure.
+ * @param {object} share  résultat de masterShare
+ * @param {object} facts  résultat de companionFacts
+ * @param {object} ranks  rangs du maître (masterRanks) ; `skills: true` pour ajouter les rangs de compétence (hors dédicace, qui les pose déjà)
+ */
+export function sharedRules(share, facts, ranks = null) {
+  const out = [];
+  const flat = (selector, value, label, slug) => ({ key: "FlatModifier", selector, type: "item", value, label, slug });
+  if (share?.classDC && facts?.classSlug) {
+    out.push({ key: "ActiveEffectLike", mode: "override", path: `system.proficiencies.classDCs.${facts.classSlug}.rank`, value: share.classDC.rank, label: `Master's class DC (${RANK_LABELS[share.classDC.rank]})` });
+    const diff = share.classDC.mod - (facts.keyMod ?? 0);
+    if (diff) out.push({ key: "FlatModifier", selector: "class", type: "untyped", value: diff, slug: "ff2e-master-key-attribute", label: "Master's key attribute (instead of the companion's)" });
+  }
+  for (const lang of share?.languages ?? []) {
+    if (!(facts?.ownLanguages ?? []).includes(lang)) out.push({ key: "ActiveEffectLike", mode: "add", path: "system.build.languages.granted", value: { slug: lang, source: "Master" } });
+  }
+  if (ranks?.skills) {
+    for (const k of SKILLS) if (ranks.skills[k] > 0) out.push({ key: "ActiveEffectLike", mode: "upgrade", path: `system.skills.${k}.rank`, value: ranks.skills[k], label: `Master's ${k} (${RANK_LABELS[ranks.skills[k]]})` });
+  }
+  const it = share?.item ?? {};
+  if (it.ac > 0) {
+    out.push(facts?.acItemSlug
+      ? { key: "AdjustModifier", mode: "add", selector: "ac", slug: facts.acItemSlug, value: it.ac }
+      : flat("ac", it.ac, "Master's invested armor materia", MASTER_ARMOR_SLUG));
+  }
+  if (it.perception > 0) out.push(flat("perception", it.perception, "Master's invested items", "ff2e-master-items"));
+  for (const k of SAVES) if (it.saves?.[k] > 0) out.push(flat(k, it.saves[k], "Master's invested items", "ff2e-master-items"));
+  for (const k of SKILLS) if (it.skills?.[k] > 0) out.push(flat(k, it.skills[k], "Master's invested items", "ff2e-master-items"));
+  const w = share?.weapon;
+  if (w) {
+    if (w.potency > 0) out.push(flat("unarmed-attack-roll", w.potency, `Master's ${w.name}`, "ff2e-master-weapon"));
+    if (w.striking > 0) out.push({ key: "DamageDice", selector: "strike-damage", override: { diceNumber: w.striking + 1 }, label: `Master's ${w.name}`, slug: "ff2e-master-weapon-dice" });
+    for (const rune of w.property) out.push({ key: "AdjustStrike", mode: "add", property: "property-runes", value: rune });
+  }
+  return out;
+}
+
 /** Données de l'objet qui porte les règles ci-dessus. */
 export function mirrorItemData(rules) {
   return {
@@ -139,7 +257,7 @@ export function mirrorItemData(rules) {
     type: "feat",
     img: "systems/pf2e/icons/default-icons/feat.svg",
     system: {
-      description: { value: "<p>The companion has the same proficiency rank as its master in Perception, saving throws, unarmed attacks and unarmored defense (never lower than its own class gives). Updated automatically while it is linked to its master.</p>", gm: "" },
+      description: { value: "<p>The companion has the same proficiency rank as its master in Perception, saving throws, unarmed attacks and unarmored defense (never lower than its own class gives). A Beast or an Avatar also has its master’s class DC (rank and key attribute), languages and skill ranks, and the item bonuses of the materia its master has invested: armor (AC, saving throws), other invested items (Perception, skills), and the foundation and property materia of its master’s invested handwraps of mighty blows, or of one held weapon bearing the invested trait. Updated automatically while it is linked to its master.</p>", gm: "" },
       rules,
       traits: { value: [], rarity: "common", otherTags: [] },
       level: { value: 1 },
@@ -237,10 +355,71 @@ async function syncPetCopies(companion, master) {
   }
 }
 
+/** (1.2.54) Entrées de sorts innés d'une Bête ou d'un Avatar : elles se rangent sur la fiche du maître (ses sorts utilisent sa maîtrise et son attribut). */
+export const MASTER_ENTRY_SLUGS = ["beast-innate-spells-entry", "avatar-innate-spells-entry"];
+const slugOf = (i) => i?.system?.slug ?? i?.slug ?? null;
+
+/**
+ * Ce qu'il faut déplacer de la fiche du compagnon vers celle du maître : une ligne par entrée de sorts innés restée chez le compagnon. Pure.
+ * @returns {{entryId: string, slug: string, source: string|null, masterEntryId: string|null, spellIds: string[]}[]}
+ */
+export function planSpellMove(companionItems, masterItems) {
+  const id = (i) => i.id ?? i._id;
+  const out = [];
+  for (const entry of companionItems ?? []) {
+    if (entry.type !== "spellcastingEntry" || !MASTER_ENTRY_SLUGS.includes(slugOf(entry))) continue;
+    const target = (masterItems ?? []).find((i) => i.type === "spellcastingEntry" && slugOf(i) === slugOf(entry));
+    out.push({
+      entryId: id(entry), slug: slugOf(entry), source: sourceOf(entry), masterEntryId: target ? id(target) : null,
+      spellIds: (companionItems ?? []).filter((i) => i.type === "spell" && i.system?.location?.value === id(entry)).map(id),
+    });
+  }
+  return out;
+}
+
+/** Déplace vers le maître les sorts innés restés sur la fiche d'une Bête ou d'un Avatar (versions d'avant 1.2.54). Rien n'est retiré tant que la copie n'est pas faite. */
+async function moveSpellsToMaster(companion, master) {
+  if (!isBonded(companion)) return;
+  for (const p of planSpellMove([...companion.items], [...master.items])) {
+    let target = p.masterEntryId ? master.items.get(p.masterEntryId) : null;
+    if (!target) {
+      const doc = p.source ? await fromUuid(p.source) : null;
+      // on ne sait pas recréer l'entrée chez le maître, ou le compendium est encore celui d'avant 1.2.54 (pas réinstallé) : tout reste en place
+      if (!doc || !flagsOf(doc).onMaster) continue;
+      const data = doc.toObject();
+      delete data._id;
+      data._stats = { ...(data._stats ?? {}), compendiumSource: p.source };
+      [target] = await master.createEmbeddedDocuments("Item", [data]);
+      if (!target) continue;
+    }
+    const spells = p.spellIds.map((i) => companion.items.get(i)).filter(Boolean).map((sp) => {
+      const data = sp.toObject();
+      delete data._id;
+      foundry.utils.setProperty(data, "system.location.value", target.id);
+      return data;
+    });
+    if (spells.length) {
+      const made = await master.createEmbeddedDocuments("Item", spells);
+      if ((made?.length ?? 0) !== spells.length) continue;
+    }
+    const left = p.spellIds.filter((i) => companion.items.get(i));
+    if (left.length) await companion.deleteEmbeddedDocuments("Item", left, sync());
+    if (companion.items.get(p.entryId)) await companion.deleteEmbeddedDocuments("Item", [p.entryId], sync());
+    ui.notifications?.info(`${companion.name} : ses sorts innés (${spells.length}) sont maintenant sur la fiche de ${master.name}, dans « ${target.name} ».`);
+  }
+}
+
 /** Fait correspondre l'objet « Shared proficiencies (master) » aux rangs actuels du maître (créé, mis à jour ou retiré). */
 async function syncSharedProficiencies(companion, master) {
   // (1.1.95) « ownRanks » : le compagnon garde ses propres rangs (robot du Machinist : règles des compagnons animaux, pas les rangs du maître)
-  const rules = master && !flagsOf(companion).ownRanks ? mirrorRules(masterRanks(master), dedicationMode(master)) : [];
+  let rules = [];
+  if (master && !flagsOf(companion).ownRanks) {
+    const ranks = masterRanks(master);
+    const ded = dedicationMode(master);
+    rules = mirrorRules(ranks, ded);
+    // (1.2.54) Bêtes et Avatars : DD de classe, langues, compétences, matérias investies du maître
+    if (isBonded(companion)) rules.push(...sharedRules(masterShare(master, flagsOf(companion).kind), companionFacts(companion), ded ? null : ranks));
+  }
   const owned = [...(companion.items.filter?.((i) => flagsOf(i)[MIRROR_FLAG]) ?? [])];
   const [first, ...extra] = owned;
   if (extra.length) await companion.deleteEmbeddedDocuments("Item", extra.map((i) => i.id), sync());
@@ -252,8 +431,11 @@ async function syncSharedProficiencies(companion, master) {
     await companion.createEmbeddedDocuments("Item", [mirrorItemData(rules)], sync());
     return;
   }
-  const old = first.system?.rules ?? [];
-  if (JSON.stringify(old) !== JSON.stringify(rules)) await companion.updateEmbeddedDocuments("Item", [{ _id: first.id, "system.rules": rules }], sync());
+  const upd = {};
+  if (JSON.stringify(first.system?.rules ?? []) !== JSON.stringify(rules)) upd["system.rules"] = rules;
+  const text = mirrorItemData(rules).system.description.value;       // (1.2.54) le texte de l'objet suit la version du module
+  if (first.system?.description?.value !== text) upd["system.description.value"] = text;
+  if (Object.keys(upd).length) await companion.updateEmbeddedDocuments("Item", [{ _id: first.id, ...upd }], sync());
 }
 
 /** Fiche venant d'une version d'avant 1.0.7 (sans classe) : on lui donne sa classe ; PF2e ajoute alors les capacités de classe jusqu'à son niveau. */
@@ -295,6 +477,7 @@ export async function syncCompanion(companion) {
   await syncAbilities(companion);
   await syncSharedProficiencies(companion, master);
   await syncPetCopies(companion, master);
+  await moveSpellsToMaster(companion, master);
   refreshActor(companion);
 }
 
@@ -358,7 +541,21 @@ function refreshActor(actor) {
   }
 }
 
+/** (1.2.54) Bête ou Avatar, lié ou non : 2 objets investis au plus, et pas de poing de base quand il a ses propres attaques. */
+export function applyBondedLimits(actor) {
+  if (!isBonded(actor)) return false;
+  const inv = actor.system?.resources?.investiture;
+  if (inv) inv.max = 2;
+  const actions = actor.system?.actions;
+  if (Array.isArray(actions) && actions.length > 1) {
+    const i = actions.findIndex((a) => a?.item?.slug === "basic-unarmed" || a?.slug === "basic-unarmed");
+    if (i >= 0) actions.splice(i, 1);
+  }
+  return true;
+}
+
 function afterPrepare(actor) {
+  applyBondedLimits(actor);
   if (!game?.ready) return;                          // pendant le chargement du monde : tout est repris au « ready »
   const f = flagsOf(actor);
   const master = f.master ? game.actors.get(f.master) : null;
@@ -397,6 +594,19 @@ export function reapplyAll() {
   for (const a of game.actors) if (flagsOf(a).master && sharesHp(a)) refreshActor(a);
 }
 
+/** (1.2.54) À l'ouverture du monde, le MJ actif remet à jour chaque compagnon lié (ce que le maître partage a pu changer avec la version du module). */
+export async function resyncAllAtReady() {
+  if (game.users?.activeGM?.id !== game.user?.id) return;
+  for (const a of game.actors) {
+    if (!flagsOf(a).master || !masterOf(a)) continue;
+    try {
+      await syncCompanion(a);
+    } catch (e) {
+      warn(`Compagnon ${a.name}`, e);
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------------------- PV partagés : écriture
 /** Un changement de PV demandé sur le compagnon part sur la fiche du maître (puis disparaît de la mise à jour du compagnon). */
 function onPreUpdateActor(actor, changes, options) {
@@ -423,7 +633,7 @@ const activeGM = () => !!game.user.isGM && game.users.activeGM?.id === game.user
 function onUpdateActor(actor, changed, options) {
   if (options?.ff2eSync) return;
   const sy = changed?.system;
-  if (sy?.details?.level || sy?.abilities || sy?.perception || sy?.saves || sy?.proficiencies) scheduleResync(actor);
+  if (sy?.details || sy?.abilities || sy?.perception || sy?.saves || sy?.proficiencies || sy?.skills || sy?.build) scheduleResync(actor);
 }
 
 const timers = new Map();
@@ -465,6 +675,8 @@ export function registerCompanionHooks() {
   for (const h of ["createItem", "updateItem", "deleteItem"]) Hooks.on(h, onItemChange);
   Hooks.on("createActor", onCreateActor);
   reapplyAll();
+  resyncAllAtReady();
+  Hooks.on(`${MODULE_ID}.installed`, () => resyncAllAtReady());
   log("compagnons : liaison maître / compagnon active");
 }
 
@@ -487,6 +699,7 @@ export async function openCompanionLinker() {
     <div class="form-group"><label>PV partagés</label><input type="checkbox" name="sharedHp" checked />
       <p class="hint">Le compagnon utilise les PV de son maître (maximum, PV actuels, temporaires) : les dégâts et soins reçus par l'un sont reçus par l'autre. Décochez pour garder des PV séparés.</p></div>
     <p class="notes">Le compagnon prend aussi le niveau de son maître, gagne ses capacités de classe au fil des niveaux et prend les mêmes rangs de maîtrise que lui (Perception, jets de sauvegarde, attaques à mains nues, défense sans armure). Aucune classe particulière n'est exigée pour le maître.</p>
+    <p class="notes">Une Bête ou un Avatar prend en plus de son maître : son DD de classe (rang et attribut clé), ses langues, ses rangs de compétence, et les bonus de ses matérias investies (armure, objets, handwraps ou une arme tenue portant le trait « invested »).</p>
   </form>`;
   const DV2 = foundry.applications?.api?.DialogV2;
   let result = null;

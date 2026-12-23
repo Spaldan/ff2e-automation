@@ -1,18 +1,18 @@
-## 1.2.53 — Dedications audit: the "You gain a … feat" lists only offer what the character can take
+## 1.2.54 — Beasts and Avatars: the link with the master now shares class DC, languages, skills and invested materia
 
-All 38 multiclass dedications were compared with the reference sheets: texts, levels, prerequisites and traits match. The errors were in the choice windows of the Basic… / Advanced… feats.
+For the Beastmaster's Beast and the Reaper's Avatar, once linked to their master (macro "FF2e - Lier un compagnon"):
 
-- **No more Pathfinder feats in the lists.** For Bard, Fighter, Monk, Ranger and Thaumaturge the window mixed Pathfinder's own class feats with the FF2e ones. The lists now read this module's compendium only, and open in about two seconds instead of a minute.
-- **No more feats reserved to the base class or to another sub-class.** A list no longer offers feats that need another choice than yours (another opus path, school of dance, style, contract, order…), nor feats that need something the archetype never gives (thief rackets, viper hunter's paths, the ranger's Exploit Vulnerability, lost and sibling dragoon contracts, the fighter's Bravery). Feats that need an archetype feat (Spellstrike, mantra casting, Sneak Attack…) show up once you have it.
-- **Technical copies removed** from the lists: the "(PET)" and "(Avatar)" companion duplicates, the Primal Fist class-archetype feats (monk lists) and the Elementalist Dedication's own feats.
-- **Elementalist**: Advanced Elemental Control now opens its choice window; Add Element gives its impulse feat; Harmonics offers the triad your stock completes, adds Holy or Shadow and gives the triad's feat. Lists only show impulses of the elements in your stock.
-- **Sword Saint**: Advanced Artistry now opens its choice window; lists only show the weapon arts of your basic style (and of an advanced style once you have its rank).
-- **Red Mage**: Advanced Red Magery no longer offers feats with the wandering trait.
-- **Beastmaster and Reaper**: feats that give tandem actions are no longer offered (for the Reaper they come back with Tandem Synergy); with Advanced Adaptation, adaptation feats are offered up to your level – 4.
-- **Magitek Pilot** (Basic / Advanced Upgrade): puppeteer feats are no longer offered, as the feat says.
-- **Celebrant Dedication**: the cursebound maximum stays at 2 (3 and 4 come from the celebrant's Major Curse and Extreme Curse class features, which the archetype does not give).
+- **Master's class DC.** The companion's abilities that call for a saving throw (the Drake's Breath Weapon, for instance) use the master's proficiency rank and key attribute instead of the companion's own.
+- **Spells on the master's sheet.** Magical Understudy (Beastmaster) and Primordial Magic (Reaper) now add the innate spellcasting entry to the master's sheet: "Beast Innate Spells" (master's class DC, tradition of the Beast) or "Avatar Innate Spells" (master's Wisdom, tradition of the Avatar). Spells are kept there and cast from there. Spells already stored on a linked Beast's sheet are moved to its master's sheet automatically.
+- **No basic unarmed attack** (fist) on Beasts and Avatars any more: only their own Strikes remain.
+- **Languages**: the companion knows all its master's languages, on top of its own.
+- **Skills**: the companion has its master's proficiency ranks (never lower than its own).
+- **Materia invested by the master**: the armor's battledance materia (AC) and savage might materia (saving throws), other invested items (AC, saves, Perception, skills), and for Strikes the foundation materia (heaven's eye, savage aim) and property materia of the master's invested handwraps of mighty blows or, without invested handwraps, of one invested weapon the master is holding.
+- **Sharing a weapon**: weapons cannot normally be invested. The master must add the "Invested" trait on the weapon (weapon sheet › Details › Traits), then invest it and hold it. This is written in the Beast and Avatar class features.
+- **Two invested items at most** for a Beast or an Avatar (it was 10).
+- Linked companions are refreshed when the world opens and after each content installation, then at every change of the master's sheet as before.
 
-**To use it**: reinstall the FF2e content (the GM is offered it at start-up), then accept the update of the characters' sheets. Feats already chosen through these lists are kept.
+**To use it**: reinstall the FF2e content (the GM is offered it at start-up), then accept the update of the characters' sheets. A companion that is already linked updates itself; otherwise link it with the macro.
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:

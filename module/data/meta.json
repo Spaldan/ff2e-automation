@@ -1,5 +1,5 @@
 {
- "version": "1.2.53",
+ "version": "1.2.54",
  "packs": {
   "ff2e-classes": {
    "label": "FF2e - Classes",
@@ -9,7 +9,7 @@
   "ff2e-class-features": {
    "label": "FF2e - Class Features",
    "type": "Item",
-   "count": 2490
+   "count": 2491
   },
   "ff2e-feats": {
    "label": "FF2e - Feats",

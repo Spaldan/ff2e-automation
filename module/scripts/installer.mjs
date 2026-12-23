@@ -262,6 +262,7 @@ export async function install({ test = false } = {}) {
     done.date = new Date().toISOString();
     done.counts = Object.fromEntries(reports.map((r) => [r.name, r.created]));
     await game.settings.set(MODULE_ID, "installed", done);
+    Hooks.callAll(`${MODULE_ID}.installed`, done.version);   // (1.2.54) les compagnons liés se remettent à jour avec le contenu neuf
   }
   await ask({
     title: test ? "FF2e — Résultat de l'essai" : "FF2e — Installation terminée",
