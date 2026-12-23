@@ -26,6 +26,7 @@
 //         might), à la Perception et aux compétences ; frappes : matérias des handwraps of mighty blows investis, sinon d'UNE arme tenue qui porte le
 //         trait « invested » et qui est investie (« you can Invest a magic weapon … only while you're holding the weapon ») ;
 //     et, liés ou non : 2 objets investis au plus (« A Beast can have up to two items invested »), pas d'attaque à mains nues de base (poing).
+//   - (1.2.55) une capacité du compagnon peut poser un objet sur la fiche de son maître (`masterGrants` : Choco Magic → « Choco Magic (master) »).
 //  Rien n'est modifié tant qu'aucun compagnon n'a été lié (macro « FF2e - Lier un compagnon »), sauf ces deux derniers points.
 // =====================================================================================
 import { MODULE_ID, log, warn, error } from "./const.mjs";
@@ -409,6 +410,53 @@ async function moveSpellsToMaster(companion, master) {
   }
 }
 
+/**
+ * (1.2.55) Objets qu'une capacité du compagnon pose sur la fiche de son MAÎTRE (drapeau `masterGrants` : liste d'UUID de compendium). Exemple :
+ * Choco Magic du chocobo donne « Choco Magic (master) » — la maîtrise des sorts du maître et l'entrée de sorts, puisqu'un chocobo ne parle pas. Pure.
+ * @returns {{toAdd: string[], toRemove: string[]}} UUID à poser chez le maître, identifiants des objets du maître à retirer
+ */
+export function planMasterGrants(companionItems, masterItems, companionId) {
+  const id = (i) => i.id ?? i._id;
+  const wanted = new Set((companionItems ?? []).flatMap((i) => flagsOf(i).masterGrants ?? []));
+  const mine = (masterItems ?? []).filter((i) => flagsOf(i).fromCompanion === companionId);
+  const have = new Set(mine.map((i) => flagsOf(i).masterGrantOf));
+  return { toAdd: [...wanted].filter((u) => !have.has(u)), toRemove: mine.filter((i) => !wanted.has(flagsOf(i).masterGrantOf)).map(id) };
+}
+
+async function syncMasterGrants(companion, master, { unlink = false } = {}) {
+  const plan = planMasterGrants(unlink ? [] : [...companion.items], [...master.items], companion.id);
+  if (plan.toRemove.length) await master.deleteEmbeddedDocuments("Item", plan.toRemove.filter((i) => master.items.get(i)));
+  for (const uuid of plan.toAdd) {
+    const doc = await fromUuid(uuid);
+    if (!doc) continue;                                // compendium pas encore réinstallé : au prochain passage
+    const data = doc.toObject();
+    delete data._id;
+    data._stats = { ...(data._stats ?? {}), compendiumSource: uuid };
+    foundry.utils.setProperty(data, `flags.${MODULE_ID}.fromCompanion`, companion.id);
+    foundry.utils.setProperty(data, `flags.${MODULE_ID}.masterGrantOf`, uuid);
+    await master.createEmbeddedDocuments("Item", [data]);
+  }
+}
+
+/**
+ * (1.2.55) Précision écrite à côté des langues d'une Bête (« cannot speak », rien pour celles qui parlent) : celle du compendium remplace les deux
+ * valeurs que le module a livrées jusqu'ici (vide, « understands only »). Un texte écrit à la main par le MJ n'est jamais remplacé. Pure.
+ * @returns {string|null} la nouvelle précision, ou null s'il n'y a rien à changer
+ */
+export function languageDetailsFix(current, source) {
+  if (typeof source !== "string") return null;
+  const cur = String(current ?? "").trim().toLowerCase();
+  if (cur !== "" && cur !== "understands only") return null;
+  return source.trim().toLowerCase() === cur ? null : source;
+}
+
+async function syncLanguageDetails(companion) {
+  if (flagsOf(companion).kind !== "beast") return;
+  const src = await sourceActor(companion);
+  const fix = languageDetailsFix(companion._source?.system?.details?.languages?.details, src?._source?.system?.details?.languages?.details);
+  if (fix !== null) await companion.update({ "system.details.languages.details": fix }, sync());
+}
+
 /** Fait correspondre l'objet « Shared proficiencies (master) » aux rangs actuels du maître (créé, mis à jour ou retiré). */
 async function syncSharedProficiencies(companion, master) {
   // (1.1.95) « ownRanks » : le compagnon garde ses propres rangs (robot du Machinist : règles des compagnons animaux, pas les rangs du maître)
@@ -478,6 +526,8 @@ export async function syncCompanion(companion) {
   await syncSharedProficiencies(companion, master);
   await syncPetCopies(companion, master);
   await moveSpellsToMaster(companion, master);
+  await syncMasterGrants(companion, master);
+  await syncLanguageDetails(companion);
   refreshActor(companion);
 }
 
@@ -501,6 +551,7 @@ export async function unlinkCompanion(companion, { quiet = false } = {}) {
   if (flagsOf(companion).sharedHpLink !== undefined) await companion.unsetFlag(MODULE_ID, "sharedHpLink");
   await removeLegacyEffect(companion);
   await syncSharedProficiencies(companion, null);
+  if (master) await syncMasterGrants(companion, master, { unlink: true });   // (1.2.55) ce que le compagnon posait sur la fiche du maître
   refreshActor(companion);                           // l'accesseur de PV disparaît : le compagnon retrouve ses propres PV
   if (wasShared) {
     const own = companion.system?.attributes?.hp;

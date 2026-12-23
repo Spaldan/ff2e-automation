@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 1.2.55
+
+Bêtes du Beastmaster : sorts, langues et chocobo (corrections FF2e décidées le 23/12).
+
+- **Sorts innés de la Bête** : ils utilisent la Sagesse du maître et sa maîtrise des sorts (plus son DD de classe). **Magical Understudy** rend le maître entraîné en sorts, **Magical Adept** expert, **Magical Master** maître. Le texte des trois dons le dit, et l'entrée « Beast Innate Spells » de la fiche du maître suit.
+- **Choco Magic** : un chocobo ne parle pas, donc pas de Magical Understudy pour lui. Dès que le chocobo lié a Choco Magic (niveau 7), « Choco Magic (master) » arrive sur la fiche du maître : maîtrise des sorts entraîné, puis expert quand son DD de classe de Beastmaster le devient (niveau 9), et l'entrée « Chocobo Innate Spells » (tradition blue, Sagesse) où ranger choco cure et choco meteo. Tout est retiré si le chocobo est délié.
+- **Langues des Bêtes** : le Drake parle le draconique (« understands only » retiré, sur les Drakes déjà dans le monde aussi dès qu'ils sont liés). Chocobo, Hound, Scalekin et Tiger portent la précision « cannot speak » : ils comprennent les langues de leur maître sans les parler.
+- Avatar du Reaper : inchangé (Sagesse du maître).
+
+**Pour en profiter** : réinstallez le contenu FF2e, puis acceptez la mise à jour des fiches.
+
 ## 1.2.54
 
 Bêtes (Beastmaster) et Avatars (Reaper) : le lien avec le maître (macro « FF2e - Lier un compagnon ») partage maintenant bien plus que le niveau et les points de vie.
