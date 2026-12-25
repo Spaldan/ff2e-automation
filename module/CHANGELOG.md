@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.2.57
+
+Armes « combination » de corps à corps : la vraie cause du défaut.
+
+- **Switch Axe et Dual Spear étaient traités comme des armes à distance.** Pathfinder donne une portée de 10 pieds à toute arme qui porte le trait « combination », puis lui retire les traits réservés au corps à corps. Résultat : jet d'attaque à la Dextérité, portée de 10 pieds, plus d'allonge (reach) sur l'Axe Form ni de disarm sur le Dual Spear. Le module garde maintenant ces armes au corps à corps : Force, allonge et disarm reviennent, et le trait « combination » reste affiché. Cela vaut aussi pour les anciens objets « Sword Form » et « Three-Section Spear » restés sur une fiche.
+- Les gunblades, les Punching Pistols et le Cheese Wire, qui ont une vraie portée, ne changent pas.
+- Cheese Wire : les deux Frappes s'appellent « Cheese Wire (ranged) » et « Cheese Wire (melee) ».
+
 ## 1.2.56
 
 Armes « combination » : une seule arme pour les deux formes.

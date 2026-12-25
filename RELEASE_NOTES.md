@@ -1,4 +1,10 @@
-## 1.2.56 — Combination weapons: one weapon for both forms
+## 1.2.57 — Melee combination weapons are melee weapons again
+
+- **Switch Axe and Dual Spear were treated as ranged weapons.** Pathfinder gives a 10-foot range to any weapon bearing the "combination" trait, then strips its melee-only traits. The attack roll used Dexterity, the weapon had a 10-foot range, the Axe Form lost reach and the Dual Spear lost disarm. The module now keeps these weapons in melee: Strength, reach and disarm are back, and the "combination" trait is still shown. This also covers old "Sword Form" and "Three-Section Spear" items left on a sheet.
+- Gunblades, Punching Pistols and the Cheese Wire, which have a real range, are unchanged.
+- Cheese Wire: its two Strikes are named "Cheese Wire (ranged)" and "Cheese Wire (melee)".
+
+## From 1.2.56 — Combination weapons: one weapon for both forms
 
 - **Switch Axe**, **Dual Spear** and **Cheese Wire** were each two separate compendium items (Axe Form / Sword Form, Dual Spear / Three-Section Spear, Cheese Wire (melee) / (ranged)), which meant two items and two sets of materia. They are now three weapons, each with its two Strikes on the sheet, like the gunblades. Both forms share the weapon's materia.
 - The name of the form is written before each row of Strike buttons ("Axe Form", "Sword Form"…) and in the roll message.

@@ -10,6 +10,12 @@
 //   - la catégorie de la seconde forme quand elle diffère (Dual Spear « martial », Three-Section Spear « advanced ») ;
 //   - le nom de chaque forme : sur la Frappe, dans le message du jet, et devant chaque rangée de boutons de la fiche.
 // L'identifiant de la Frappe (slug) reste celui de l'arme : c'est par lui que PF2e retrouve la Frappe depuis un message (boutons de dégâts).
+//
+// (1.2.57) Cause première du « ne fonctionnent pas correctement », vue en jeu : PF2e donne une portée de 10 pieds à toute arme qui porte le trait
+// « combination » (`[combination, thrown].some(...) && (system.range ??= 10)`), puis lui retire les traits réservés au corps à corps (reach, disarm,
+// trip, shove, grapple, brace). Un Switch Axe ou un Dual Spear devenait donc une arme À DISTANCE : jet à la Dextérité, plus d'allonge ni de disarm.
+// Correctif : pour une arme combination SANS portée dans sa fiche (deux formes de corps à corps), le trait est mis de côté pendant la préparation
+// de PF2e, puis remis. Les gunblades et le Cheese Wire, qui ont une vraie portée, ne sont pas touchés.
 
 import { MODULE_ID, log, warn } from "./const.mjs";
 
@@ -31,9 +37,34 @@ function applyAltForm(alt, weapon) {
   return alt;
 }
 
+/** Vrai pour une arme « combination » dont la fiche n'a pas de portée : PF2e ne doit pas en faire une arme à distance. Pure. */
+export function isMeleeCombination(sourceRange, traits) {
+  return !sourceRange && Array.isArray(traits) && traits.includes("combination");
+}
+
 let patched = false;
+let patchedBase = false;
 export function registerWeaponForms() {
   const Weapon = CONFIG.PF2E?.Item?.documentClasses?.weapon;
+  if (!patchedBase && Weapon?.prototype?.prepareBaseData) {
+    const originalBase = Weapon.prototype.prepareBaseData;
+    Weapon.prototype.prepareBaseData = function ff2ePrepareBaseData(...args) {
+      const traits = this.system?.traits?.value;
+      const hide = isMeleeCombination(this._source?.system?.range, traits);
+      if (hide) traits.splice(traits.indexOf("combination"), 1);
+      try {
+        return originalBase.apply(this, args);
+      } finally {
+        const now = this.system?.traits?.value;
+        if (hide && Array.isArray(now) && !now.includes("combination")) {
+          now.push("combination");
+          now.sort();
+        }
+      }
+    };
+    patchedBase = true;
+    log("armes combination de corps à corps : elles restent des armes de corps à corps");
+  }
   if (!patched && Weapon?.prototype?.toMeleeUsage) {
     const original = Weapon.prototype.toMeleeUsage;
     Weapon.prototype.toMeleeUsage = function ff2eToMeleeUsage(...args) {
@@ -91,11 +122,14 @@ export function weaponUpgrade(own, ref) {
   if (own?.type !== "weapon" || ref?.type !== "weapon") return null;
   const up = {};
   const forms = ref.flags?.[MODULE_ID]?.forms;
-  if (forms?.alt && !own.flags?.[MODULE_ID]?.forms) {
+  const mine = own.flags?.[MODULE_ID]?.forms;
+  if (forms?.alt && !mine) {
     up["system.meleeUsage"] = ref.system.meleeUsage;
     up[`flags.${MODULE_ID}.forms`] = forms;
     up["system.description.value"] = ref.system.description.value;
     if (forms.was && own.name === forms.was) up.name = ref.name;
+  } else if (forms?.alt && JSON.stringify(mine) !== JSON.stringify(forms)) {
+    up[`flags.${MODULE_ID}.forms`] = forms;           // noms des formes corrigés dans une version suivante
   }
   const ownReload = own.system?.reload?.value ?? null, refReload = ref.system?.reload?.value ?? null;
   if (ownReload === "-" && refReload === null && (own.system?.range ?? null) === null) up["system.reload.value"] = null;
