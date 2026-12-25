@@ -196,7 +196,8 @@ const sourceOf = (item) => item?._stats?.compendiumSource ?? item?.flags?.core?.
  * Mise à niveau d'une arme déjà possédée, prise dans le compendium avant la 1.2.56. Pure.
  *  - arme devenue « à deux formes » (même fiche d'origine, pas encore de drapeau `forms`) : seconde forme, drapeau, texte, et nouveau nom si le
  *    joueur n'avait pas renommé l'arme (« Axe Form » → « Switch Axe ») ;
- *  - arme de corps à corps dont le rechargement valait « - » (une ligne « Reload / Empty » inutile s'affichait sous la Frappe) : remis à vide.
+ *  - arme de corps à corps dont le rechargement valait « - » (une ligne « Reload / Empty » inutile s'affichait sous la Frappe) : remis à vide ;
+ *  - (1.2.61) pièce d'une arme bifurcated : encombrement remis à 0 (il est compté sur la forme assemblée).
  * @param {object} own  source de l'objet possédé
  * @param {object} ref  source de la fiche du compendium
  * @returns {object|null} les champs à mettre à jour, ou null
@@ -214,6 +215,8 @@ export function weaponUpgrade(own, ref) {
   }
   const ownReload = own.system?.reload?.value ?? null, refReload = ref.system?.reload?.value ?? null;
   if (ownReload === "-" && refReload === null && (own.system?.range ?? null) === null) up["system.reload.value"] = null;
+  // (1.2.61) pièce d'une arme bifurcated (Charge Blade, Bladed Shield, Vega 42s) : son encombrement est compté une seule fois, sur la forme assemblée
+  if (ref.flags?.[MODULE_ID]?.bulkOnOtherForm && Number(ref.system?.bulk?.value ?? 0) === 0 && Number(own.system?.bulk?.value ?? 0) !== 0) up["system.bulk.value"] = 0;
   return Object.keys(up).length ? up : null;
 }
 
@@ -222,7 +225,7 @@ export async function repairWeaponForms() {
   if (!game.user?.isGM || game.users?.activeGM?.id !== game.user.id) return 0;
   const pack = game.packs.get(PACK);
   if (!pack) return 0;
-  const index = await pack.getIndex({ fields: ["type", "system.reload.value", "system.range", `flags.${MODULE_ID}.forms`] });
+  const index = await pack.getIndex({ fields: ["type", "system.reload.value", "system.range", "system.bulk.value", `flags.${MODULE_ID}.forms`, `flags.${MODULE_ID}.bulkOnOtherForm`] });
   const refs = new Map();
   for (const e of index) if (e.type === "weapon") refs.set(e.uuid ?? `Compendium.${PACK}.Item.${e._id}`, e);
   const full = new Map();

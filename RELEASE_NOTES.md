@@ -1,4 +1,8 @@
-## 1.2.60 — Double trait: the larger die is now applied
+## 1.2.61 — Bifurcated weapons: Bulk is counted once
+
+- A complete Charge Blade (Charge Axe + Charge Blade + Bladed Shield) counted 4 Bulk in the inventory and a complete Vega (Vega Rifle + Vega 42s) counted 3, although each is a single object. The assembled form (Charge Axe, Vega Rifle, Focus Rapier), which already carries the price, keeps its Bulk; the separate pieces (Charge Blade, Bladed Shield, Vega 42s) now count no Bulk. Pieces already on character sheets are corrected automatically once the content is reinstalled.
+
+## From 1.2.60 — Double trait: the larger die is now applied
 
 - The Double trait's die was not applied when it was larger than the weapon's (seen in game with a Viper's versatile weapon: the d8 stayed a d8). Fixed: a d8 weapon with Double d10 rolls d10s after a successful Strike; a weapon whose die is already larger (Dual Spear, d12) keeps its die.
 

@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.61
+
+- **Armes bifurcated : l'encombrement n'est compté qu'une fois.** Une Charge Blade complète (Charge Axe + Charge Blade + Bladed Shield) comptait 4 d'encombrement dans l'inventaire, un Vega complet (Vega Rifle + Vega 42s) en comptait 3, alors que c'est un seul objet. La forme assemblée (Charge Axe, Vega Rifle, Focus Rapier), qui porte déjà le prix, garde son encombrement ; les pièces séparées (Charge Blade, Bladed Shield, Vega 42s) ne pèsent plus rien. Les pièces déjà sur les fiches sont corrigées toutes seules après la réinstallation du contenu.
+
 ## 1.2.60
 
 - Trait Double : le dé du trait ne s'appliquait pas quand il était plus gros que celui de l'arme (vu en jeu avec une arme versatile d'un Viper : le d8 restait un d8). Corrigé : une arme d8 avec Double d10 lance bien des d10 après une Frappe réussie ; une arme au dé déjà plus gros (Dual Spear, d12) garde son dé.
