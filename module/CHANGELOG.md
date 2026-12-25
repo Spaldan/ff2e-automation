@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 1.2.56
+
+Armes « combination » : une seule arme pour les deux formes.
+
+- **Switch Axe**, **Dual Spear** et **Cheese Wire** étaient chacun deux objets séparés dans le compendium (Axe Form / Sword Form, Dual Spear / Three-Section Spear, Cheese Wire (melee) / (ranged)) : il fallait deux objets et deux jeux de matérias. Ce sont maintenant trois armes, chacune avec ses deux Frappes sur la fiche, comme les gunblades. Les deux formes partagent les matérias de l'arme.
+- Le nom de la forme est écrit devant chaque rangée de boutons de Frappe (« Axe Form », « Sword Form »…), et dans le message du jet.
+- La seconde forme a sa propre catégorie quand elle diffère : le Three-Section Spear est une arme avancée, le Dual Spear une arme martiale.
+- Les armes déjà sur les fiches sont mises à niveau toutes seules après la réinstallation du contenu : « Axe Form » devient « Switch Axe », « Cheese Wire (ranged) » devient « Cheese Wire », le Dual Spear gagne sa seconde forme. Matérias et réglages de l'objet sont gardés. Les anciens objets de seconde forme (« Sword Form », « Three-Section Spear », « Cheese Wire (melee) ») restent sur les fiches : à supprimer à la main après avoir repris leurs matérias.
+- **Ligne « Reload / Empty »** affichée à tort sous la Frappe de 38 armes de corps à corps du module : retirée (dans le compendium et sur les armes déjà possédées).
+
+**Pour en profiter** : réinstallez le contenu FF2e.
+
 ## 1.2.55
 
 Bêtes du Beastmaster : sorts, langues et chocobo (corrections FF2e décidées le 23/12).

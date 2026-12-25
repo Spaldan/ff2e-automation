@@ -118,3 +118,13 @@ fieldset.ff2e-mystic-box p.hint { margin: 4px 0 0; }
 .ff2e-mech-row { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 8px; margin: 8px 0; }
 .ff2e-mech-row > label { font-weight: 600; white-space: nowrap; }
 .ff2e-mech-row > select { width: 100%; min-width: 0; }
+
+/* (1.2.56) Armes à deux formes : nom de la forme devant chaque rangée de boutons de Frappe */
+.sheet.character .strikes-list li.strike .ff2e-form-label,
+li.strike .ff2e-form-label {
+  flex: 0 0 100%;
+  font-size: var(--font-size-12, 0.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 1px;
+}

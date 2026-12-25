@@ -1,11 +1,12 @@
-## 1.2.55 — Beastmaster's Beasts: spells on the master's Wisdom and spell proficiency, Choco Magic, languages
+## 1.2.56 — Combination weapons: one weapon for both forms
 
-- **Beast innate spells** now use the master's Wisdom and spell proficiency (no longer the class DC). **Magical Understudy** makes the master trained in spell attack modifier and spell DC, **Magical Adept** expert, **Magical Master** master. The three feats say so, and the "Beast Innate Spells" entry on the master's sheet follows.
-- **Choco Magic**: a chocobo cannot speak, so it cannot take Magical Understudy. As soon as the linked chocobo has Choco Magic (level 7), "Choco Magic (master)" is put on the master's sheet: spell proficiency trained, then expert when the beastmaster class DC becomes expert (level 9), and the "Chocobo Innate Spells" entry (blue tradition, Wisdom) for choco cure and choco meteo. It is removed when the chocobo is unlinked.
-- **Beast languages**: the Drake speaks Draconic ("understands only" removed, also on Drakes already in the world once linked). Chocobo, Hound, Scalekin and Tiger carry the note "cannot speak": they understand their master's languages without speaking them.
-- Reaper's Avatar: unchanged (master's Wisdom).
+- **Switch Axe**, **Dual Spear** and **Cheese Wire** were each two separate compendium items (Axe Form / Sword Form, Dual Spear / Three-Section Spear, Cheese Wire (melee) / (ranged)), which meant two items and two sets of materia. They are now three weapons, each with its two Strikes on the sheet, like the gunblades. Both forms share the weapon's materia.
+- The name of the form is written before each row of Strike buttons ("Axe Form", "Sword Form"…) and in the roll message.
+- The second form has its own category when it differs: the Three-Section Spear is an advanced weapon, the Dual Spear a martial one.
+- Weapons already on character sheets are upgraded automatically once the content is reinstalled: "Axe Form" becomes "Switch Axe", "Cheese Wire (ranged)" becomes "Cheese Wire", the Dual Spear gains its second form. Materia and item settings are kept. The old second-form items ("Sword Form", "Three-Section Spear", "Cheese Wire (melee)") stay on the sheets: delete them by hand after moving their materia.
+- A stray **"Reload / Empty"** line shown under the Strike of 38 melee weapons of the module is gone (in the compendium and on weapons already owned).
 
-**To use it**: reinstall the FF2e content (the GM is offered it at start-up), then accept the update of the characters' sheets.
+**To use it**: reinstall the FF2e content (the GM is offered it at start-up).
 
 ### Install / update
 Foundry → Add-on Modules → Install Module → Manifest URL:

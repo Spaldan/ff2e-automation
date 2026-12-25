@@ -11,6 +11,7 @@ import { registerFamiliarGrants } from "./familiars.mjs";
 import { registerSharedFeats } from "./shared-feats.mjs";
 import { registerManifestation } from "./manifestation.mjs";
 import { registerMeleeGroups, repairMeleeGroups, repairCritSpecs } from "./melee-groups.mjs";
+import { registerWeaponForms, repairWeaponForms } from "./weapon-forms.mjs";
 import { registerRoyalArm } from "./royal-arm.mjs";
 import { registerBloodPriceEnricher, registerBloodPrice, payBloodPrice } from "./blood-price.mjs";
 import { registerRefreshSettings, refreshOwned } from "./refresh-owned.mjs";
@@ -87,6 +88,7 @@ Hooks.once("setup", async () => {
   if (st && !st.ff) st.ff = "FF2e";          // (après 1.1.5) étiquette FF2e des boucliers (vu en jeu : retirée sinon)
   try {
     registerMeleeGroups();                    // (1.1.123) « gun-arm » gardé par le menu de l'usage au corps à corps
+    registerWeaponForms();                    // (1.2.56) armes « combination » à deux formes : une seule arme, deux Frappes nommées
     registerRoyalArm();                       // (1.2.1) Kingsglaive : runes du King's Sigil sur les formes du Royal Arm, Perfect Barrier
   } catch (err) {
     error("Groupe gun-arm", err);
@@ -174,7 +176,9 @@ Hooks.once("ready", async () => {
   }
   try {
     registerMeleeGroups();                    // redit au cas où les groupes Homebrew de PF2e arrivent après « setup »
+    registerWeaponForms();                    // redit : sans effet si déjà fait
     await repairMeleeGroups();                // armes dont le groupe est devenu « axe » à l'enregistrement de leur fiche
+    await repairWeaponForms();                // (1.2.56) armes déjà possédées : seconde forme, rechargement « - » des armes de corps à corps
     await repairCritSpecs();                  // (1.2.51) power weapons déjà possédés : effet critique de leur élément
   } catch (err) {
     error("Groupe gun-arm", err);

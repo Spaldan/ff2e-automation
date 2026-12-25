@@ -1,5 +1,5 @@
 {
- "version": "1.2.55",
+ "version": "1.2.56",
  "packs": {
   "ff2e-classes": {
    "label": "FF2e - Classes",
@@ -29,7 +29,7 @@
   "ff2e-equipment": {
    "label": "FF2e - Equipment & Materia",
    "type": "Item",
-   "count": 897
+   "count": 894
   },
   "ff2e-effects": {
    "label": "FF2e - Effects",
