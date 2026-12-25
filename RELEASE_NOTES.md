@@ -1,4 +1,8 @@
-## 1.2.59 — Combination weapons: change form; the Double trait is tracked automatically
+## 1.2.60 — Double trait: the larger die is now applied
+
+- The Double trait's die was not applied when it was larger than the weapon's (seen in game with a Viper's versatile weapon: the d8 stayed a d8). Fixed: a d8 weapon with Double d10 rolls d10s after a successful Strike; a weapon whose die is already larger (Dual Spear, d12) keeps its die.
+
+## From 1.2.59 — Combination weapons: change form; the Double trait is tracked automatically
 
 - **Change form.** Under the Strike of the Switch Axe and the Dual Spear, a "Change form" button transforms the weapon: the form in use changes (damage, category, group, traits) and the weapon keeps its materia. It is an Interact action (1 action, or a free action once per round with Twinblood), announced in chat.
 - **Combination Strike.** The second row of buttons remains the Strike with the other form, for use right after a successful Strike with the form in use, without transforming the weapon.

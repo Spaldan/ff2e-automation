@@ -69,17 +69,18 @@ export function nextChain(prev, strike) {
  * @param {{die: string, type: string|null}} dbl   trait Double de l'arme
  * @param {"normal"|"master"} tier
  * @param {number} dice  nombre de dés de l'arme (1 + savage aim)
+ * @param {string} [weaponDie]  dé de l'arme tel qu'écrit sur sa fiche (« d8 ») ; absent = le dé du trait est toujours posé
  */
-export function reboundRules(chain, dbl, tier, dice = 1) {
+export function reboundRules(chain, dbl, tier, dice = 1, weaponDie = null) {
   if (!chain?.active) return [];
   const master = tier === "master";
   const die = master ? stepUp(dbl.die) : dbl.die;
   const mine = `item:id:${chain.weaponId}`;
-  const rules = [
-    { key: "RollOption", domain: "all", option: "double-chained", toggleable: true, value: false, label: "Double: this Strike is part of a Chained action" },
-    // « you CAN change the weapon's damage dice » : le dé du trait ne remplace celui de l'arme que s'il est plus gros (mode upgrade)
-    { key: "ItemAlteration", itemType: "weapon", property: "damage-dice-faces", mode: "upgrade", value: Number(die.slice(1)), predicate: [mine] },
-  ];
+  const faces = (d) => Number(String(d ?? "").slice(1)) || 0;
+  const rules = [{ key: "RollOption", domain: "all", option: "double-chained", toggleable: true, value: false, label: "Double: this Strike is part of a Chained action" }];
+  // « you CAN change the weapon's damage dice » : le dé du trait ne remplace celui de l'arme que s'il est plus gros. (1.2.60) Vu en jeu : le mode
+  // « upgrade » de PF2e monte le dé d'un cran et refuse une valeur ; la comparaison se fait donc ici, et la règle est un « override ».
+  if (faces(die) > faces(weaponDie)) rules.push({ key: "ItemAlteration", itemType: "weapon", property: "damage-dice-faces", mode: "override", value: faces(die), predicate: [mine] });
   if (dbl.type) {
     // le type de dégâts du trait est un choix du joueur (résistances, faiblesses) : une case sur l'effet
     rules.push({ key: "RollOption", domain: "all", option: "double-type", toggleable: true, value: false, label: `Double: deal ${dbl.type} damage (the Double trait's type)` });
@@ -154,7 +155,7 @@ async function onStrikeMessage(message) {
   if (old.length) await actor.deleteEmbeddedDocuments("Item", old.map((e) => e.id).filter((id) => actor.items.get(id)));
   if (!chain) return;
   const die = dbl.tier === "master" ? stepUp(dbl.die) : dbl.die;
-  const rules = reboundRules(chain, dbl, dbl.tier, Number(weapon.system?.damage?.dice ?? 1) || 1);
+  const rules = reboundRules(chain, dbl, dbl.tier, Number(weapon.system?.damage?.dice ?? 1) || 1, weapon._source?.system?.damage?.die ?? weapon.system?.damage?.die ?? null);
   const text = chain.active
     ? `<p>Your previous Strike this turn hit with <strong>${weapon.name}</strong>: this Strike can use the Double trait (${die}${dbl.type ? ", " + dbl.type + " with the toggle on this effect" : ""}${chain.extra ? `, plus ${dbl.tier === "master" ? "two extra dice" : "one extra die"} for the higher multiple attack penalty` : ""}). For a Chained action, tick the toggle on this effect.</p>`
     : `<p>You hit with <strong>${weapon.name}</strong>. If your next Strike this turn hits with the same weapon, it can use the Double trait (${die}). A miss, or a Strike with another weapon, ends this.</p>`;

@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.60
+
+- Trait Double : le dé du trait ne s'appliquait pas quand il était plus gros que celui de l'arme (vu en jeu avec une arme versatile d'un Viper : le d8 restait un d8). Corrigé : une arme d8 avec Double d10 lance bien des d10 après une Frappe réussie ; une arme au dé déjà plus gros (Dual Spear, d12) garde son dé.
+
 ## 1.2.59
 
 Armes « combination » : transformation, et trait Double suivi tout seul (demande du 25/12).
