@@ -1,4 +1,13 @@
-## 1.2.58 — Melee combination weapons: the fix now applies from world start
+## 1.2.59 — Combination weapons: change form; the Double trait is tracked automatically
+
+- **Change form.** Under the Strike of the Switch Axe and the Dual Spear, a "Change form" button transforms the weapon: the form in use changes (damage, category, group, traits) and the weapon keeps its materia. It is an Interact action (1 action, or a free action once per round with Twinblood), announced in chat.
+- **Combination Strike.** The second row of buttons remains the Strike with the other form, for use right after a successful Strike with the form in use, without transforming the weapon.
+- **Double trait.** When a Strike hits a target with a Double weapon, the "Double Rebound" effect is put on the sheet. If the next Strike of the same turn hits with the same weapon, it uses the trait's die (when larger than the weapon's) and gains one die of the trait when its multiple attack penalty is higher. Two toggles on the effect: "Chained" (+2 damage per die instead of the extra die) and the trait's damage type. A miss or a Strike with another weapon breaks the chain; the effect ends with the turn.
+- **Proficiency gate.** The trait only works if the character is at least trained in the weapon category above. Master in that category: die one step larger, two extra dice (or +3 per die when Chained).
+- **Viper.** Viper Weapon Expertise: with a martial Double weapon, advanced proficiency counts as martial proficiency for this trait only. Viper Double Weapons: versatile, combination and bifurcated weapons count as Double.
+- Without a target the outcome of the Strike is unknown: nothing is tracked, and the two manual "Effect: Double Weapon Rebound" effects remain available.
+
+## From 1.2.58 — Melee combination weapons: the fix now applies from world start
 
 - The 1.2.57 fix (Switch Axe and Dual Spear kept as melee weapons) was installed too late during start-up: when the world opened, sheets had already been prepared without it and the weapons stayed "ranged" until the sheet was next modified. The fix is now installed at the very beginning of loading, and any sheet prepared before it is prepared again.
 

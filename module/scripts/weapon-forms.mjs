@@ -9,6 +9,8 @@
 // portent le drapeau `forms` = { main, alt, altCategory? } :
 //   - la catégorie de la seconde forme quand elle diffère (Dual Spear « martial », Three-Section Spear « advanced ») ;
 //   - le nom de chaque forme : sur la Frappe, dans le message du jet, et devant chaque rangée de boutons de la fiche.
+// (1.2.59) Bascule de forme : bouton « Change form » sous la Frappe (Interact) — voir swapFormsUpdate. La seconde rangée sert à la règle de
+// combinaison de FF2e (Frappe avec l'autre forme juste après une Frappe réussie, sans changer de forme).
 // L'identifiant de la Frappe (slug) reste celui de l'arme : c'est par lui que PF2e retrouve la Frappe depuis un message (boutons de dégâts).
 //
 // (1.2.57) Cause première du « ne fonctionnent pas correctement », vue en jeu : PF2e donne une portée de 10 pieds à toute arme qui porte le trait
@@ -104,6 +106,50 @@ export function refreshMeleeCombinations() {
   return n;
 }
 
+// ------------------------------------------------------------------------------------------------ (1.2.59) bascule de forme
+const SHARED_TRAITS = ["combination", "ff"];          // portés par l'arme, quelle que soit sa forme
+
+/** Vrai pour une arme à deux formes de corps à corps (Switch Axe, Dual Spear) : c'est elle qui se transforme. Pure. */
+export function canChangeForm(source) {
+  const sys = source?.system ?? {};
+  return !!source?.flags?.[MODULE_ID]?.forms?.alt && !!sys.meleeUsage?.damage?.die && !sys.range;
+}
+
+/**
+ * Transformation de l'arme : la seconde forme devient la forme principale (catégorie, groupe, dé, type de dégâts, traits) et l'ancienne forme
+ * principale devient la seconde. Les runes / matérias, le nom et tout le reste de l'objet ne sont pas touchés. Pure. Deux bascules = retour exact.
+ * @returns {object|null} les champs à mettre à jour
+ */
+export function swapFormsUpdate(source) {
+  if (!canChangeForm(source)) return null;
+  const sys = source.system, mu = sys.meleeUsage, forms = source.flags[MODULE_ID].forms;
+  const shared = (sys.traits?.value ?? []).filter((t) => SHARED_TRAITS.includes(t));
+  const own = (sys.traits?.value ?? []).filter((t) => !SHARED_TRAITS.includes(t));
+  const altCategory = forms.altCategory ?? sys.category;
+  return {
+    "system.category": altCategory,
+    "system.group": mu.group,
+    "system.damage.die": mu.damage.die,
+    "system.damage.damageType": mu.damage.type,
+    "system.traits.value": [...(mu.traits ?? []), ...shared].sort(),
+    "system.meleeUsage": { damage: { type: sys.damage.damageType, die: sys.damage.die }, group: sys.group, traits: own, traitToggles: { modular: null, versatile: null } },
+    [`flags.${MODULE_ID}.forms`]: { ...forms, main: forms.alt, alt: forms.main, altCategory: sys.category, active: forms.active === "alt" ? "main" : "alt" },
+  };
+}
+
+/** Bouton « Change form » : transforme l'arme et l'annonce dans le chat. */
+export async function changeForm(item) {
+  const up = swapFormsUpdate(item?._source);
+  if (!up) return false;
+  const to = item.flags[MODULE_ID].forms.alt;
+  await item.update(up);
+  const actor = item.actor;
+  const twinblood = !!actor?.items?.some((i) => i.type === "feat" && i.name === "Twinblood");
+  const cost = twinblood ? "Interact — free action once per round with Twinblood, otherwise 1 action" : "Interact, 1 action";
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p><strong>${item.name}</strong> changes to its <strong>${to}</strong> (${cost}). Its materia stay on the weapon.</p>` });
+  return true;
+}
+
 /** Écrit le nom de chaque forme devant sa rangée de boutons (« Axe Form », « Sword Form »). */
 export function labelForms(actor, root) {
   if (!actor || !root?.querySelectorAll) return;
@@ -119,6 +165,25 @@ export function labelForms(actor, root) {
       span.className = "ff2e-form-label";
       span.textContent = text;
       row.prepend(span);
+    }
+    // (1.2.59) la seconde rangée est la Frappe de combinaison ; le bouton transforme l'arme
+    if (altRow && canChangeForm(action.item._source)) {
+      altRow.closest(".alt-usage")?.setAttribute("data-tooltip", `Combination: if your last action was a successful Strike with the ${forms.main}, you can Strike with the ${forms.alt} without changing form. Otherwise change form first.`);
+      const aux = li.querySelector(":scope > section > .auxiliary-actions");
+      if (aux && !aux.querySelector(".ff2e-change-form")) {
+        const twinblood = !!actor.items?.some((i) => i.type === "feat" && i.name === "Twinblood");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "use-action ff2e-change-form";
+        button.dataset.tooltip = twinblood ? "Interact. Twinblood: free action, once per round." : "Interact (1 action).";
+        button.innerHTML = `<span>Change form: ${forms.alt}</span><span class="action-glyph">${twinblood ? "F" : "1"}</span>`;
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          changeForm(actor.items.get(action.item.id)).catch((e) => warn("Changement de forme", e));
+        });
+        aux.prepend(button);
+      }
     }
   }
 }
@@ -146,8 +211,6 @@ export function weaponUpgrade(own, ref) {
     up[`flags.${MODULE_ID}.forms`] = forms;
     up["system.description.value"] = ref.system.description.value;
     if (forms.was && own.name === forms.was) up.name = ref.name;
-  } else if (forms?.alt && JSON.stringify(mine) !== JSON.stringify(forms)) {
-    up[`flags.${MODULE_ID}.forms`] = forms;           // noms des formes corrigés dans une version suivante
   }
   const ownReload = own.system?.reload?.value ?? null, refReload = ref.system?.reload?.value ?? null;
   if (ownReload === "-" && refReload === null && (own.system?.range ?? null) === null) up["system.reload.value"] = null;

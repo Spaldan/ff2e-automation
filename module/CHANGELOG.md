@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 1.2.59
+
+Armes « combination » : transformation, et trait Double suivi tout seul (demande du 25/12).
+
+- **Transformation de l'arme.** Sous la Frappe du Switch Axe et du Dual Spear, un bouton « Change form » transforme l'arme : la forme en main change (dégâts, catégorie, groupe, traits) et l'arme garde ses matérias. C'est une action Interact (1 action, ou action libre une fois par round avec Twinblood) ; un message l'annonce dans le chat.
+- **Frappe de combinaison.** La seconde rangée de boutons reste la Frappe avec l'autre forme, à utiliser juste après une Frappe réussie avec la forme en main, sans transformer l'arme.
+- **Trait Double.** Quand une Frappe touche une cible avec une arme Double, l'effet « Double Rebound » est posé sur la fiche. Si la Frappe suivante du même tour touche avec la même arme, elle utilise le dé du trait (s'il est plus gros que celui de l'arme) et gagne un dé du trait quand sa pénalité d'attaques multiples est plus haute. Deux cases sur l'effet : « Chained » (+2 dégâts par dé à la place du dé en plus) et le type de dégâts du trait. Un raté ou une Frappe avec une autre arme coupe la chaîne ; l'effet s'arrête à la fin du tour.
+- **Condition de maîtrise.** Le trait ne s'active que si le personnage est au moins entraîné dans la catégorie d'arme au-dessus. Maître dans cette catégorie : dé un cran plus gros, deux dés en plus (ou +3 par dé en Chained).
+- **Viper.** Viper Weapon Expertise : avec une arme martiale Double, la maîtrise des armes avancées vaut celle des armes martiales pour ce trait seulement. Viper Double Weapons : les armes versatile, combination et bifurcated comptent comme Double (dé de l'autre forme, ou dé de base, un cran plus gros).
+- Sans cible, l'issue de la Frappe n'est pas connue : rien n'est suivi, et les deux effets manuels « Effect: Double Weapon Rebound » restent disponibles.
+
 ## 1.2.58
 
 - Le correctif de la 1.2.57 (Switch Axe et Dual Spear gardés au corps à corps) était posé trop tard au démarrage : à l'ouverture du monde, les fiches étaient déjà préparées sans lui et les armes restaient « à distance » jusqu'à la prochaine modification de la fiche. Il est maintenant posé dès le tout début du chargement, et les fiches qui auraient été préparées avant lui sont préparées de nouveau.

@@ -12,6 +12,7 @@ import { registerSharedFeats } from "./shared-feats.mjs";
 import { registerManifestation } from "./manifestation.mjs";
 import { registerMeleeGroups, repairMeleeGroups, repairCritSpecs } from "./melee-groups.mjs";
 import { registerWeaponForms, repairWeaponForms, refreshMeleeCombinations } from "./weapon-forms.mjs";
+import { registerDoubleWeapons } from "./double-weapons.mjs";
 import { registerRoyalArm } from "./royal-arm.mjs";
 import { registerBloodPriceEnricher, registerBloodPrice, payBloodPrice } from "./blood-price.mjs";
 import { registerRefreshSettings, refreshOwned } from "./refresh-owned.mjs";
@@ -183,6 +184,7 @@ Hooks.once("ready", async () => {
     registerMeleeGroups();                    // redit au cas où les groupes Homebrew de PF2e arrivent après « setup »
     registerWeaponForms();                    // redit : sans effet si déjà fait
     refreshMeleeCombinations();               // (1.2.58) fiches préparées avant le correctif : préparées de nouveau
+    registerDoubleWeapons();                  // (1.2.59) trait Double : rebond suivi d'une Frappe à l'autre
     await repairMeleeGroups();                // armes dont le groupe est devenu « axe » à l'enregistrement de leur fiche
     await repairWeaponForms();                // (1.2.56) armes déjà possédées : seconde forme, rechargement « - » des armes de corps à corps
     await repairCritSpecs();                  // (1.2.51) power weapons déjà possédés : effet critique de leur élément
