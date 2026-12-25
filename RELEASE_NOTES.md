@@ -1,4 +1,8 @@
-## 1.2.61 — Bifurcated weapons: Bulk is counted once
+## 1.2.62 — Two-form weapons: the Strike buttons no longer leave the sheet
+
+- On the Dual Spear, the Switch Axe and the Cheese Wire, the name of each form ("Dual Spear", "Three-Section Spear") was placed inside the row of Strike buttons and took its whole width: the Strike and Damage buttons were pushed out of the sheet, to the right, and could not be clicked. The form name is now a line of its own above its row of buttons. The "Change form / Change Grip / Sheathe / Drop" row wraps on a narrow sheet instead of overflowing.
+
+## From 1.2.61 — Bifurcated weapons: Bulk is counted once
 
 - A complete Charge Blade (Charge Axe + Charge Blade + Bladed Shield) counted 4 Bulk in the inventory and a complete Vega (Vega Rifle + Vega 42s) counted 3, although each is a single object. The assembled form (Charge Axe, Vega Rifle, Focus Rapier), which already carries the price, keeps its Bulk; the separate pieces (Charge Blade, Bladed Shield, Vega 42s) now count no Bulk. Pieces already on character sheets are corrected automatically once the content is reinstalled.
 

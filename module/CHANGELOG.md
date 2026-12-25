@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.62
+
+- **Armes à deux formes : les boutons d'attaque sortaient de la fiche.** Sur la Dual Spear, la Switch Axe et le Cheese Wire, le nom de chaque forme (« Dual Spear », « Three-Section Spear ») était posé dans la rangée des boutons et en prenait toute la largeur : les boutons Strike et Damage étaient poussés hors du cadre, à droite, et ne pouvaient plus être cliqués. Le nom de la forme est maintenant une ligne à part, au-dessus de sa rangée de boutons. La rangée « Change form / Change Grip / Sheathe / Drop » passe à la ligne quand la fiche est étroite, au lieu de dépasser elle aussi.
+
 ## 1.2.61
 
 - **Armes bifurcated : l'encombrement n'est compté qu'une fois.** Une Charge Blade complète (Charge Axe + Charge Blade + Bladed Shield) comptait 4 d'encombrement dans l'inventaire, un Vega complet (Vega Rifle + Vega 42s) en comptait 3, alors que c'est un seul objet. La forme assemblée (Charge Axe, Vega Rifle, Focus Rapier), qui porte déjà le prix, garde son encombrement ; les pièces séparées (Charge Blade, Bladed Shield, Vega 42s) ne pèsent plus rien. Les pièces déjà sur les fiches sont corrigées toutes seules après la réinstallation du contenu.

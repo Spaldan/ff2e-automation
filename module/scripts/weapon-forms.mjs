@@ -150,7 +150,11 @@ export async function changeForm(item) {
   return true;
 }
 
-/** Écrit le nom de chaque forme devant sa rangée de boutons (« Axe Form », « Sword Form »). */
+/**
+ * Écrit le nom de chaque forme au-dessus de sa rangée de boutons (« Axe Form », « Sword Form »).
+ * (1.2.62) Le nom est une ligne à part, placée AVANT la rangée et jamais dedans : la rangée de boutons de PF2e ne passe pas à la ligne, un nom
+ * posé dedans sur toute la largeur poussait les boutons de Frappe hors de la fiche.
+ */
 export function labelForms(actor, root) {
   if (!actor || !root?.querySelectorAll) return;
   for (const li of root.querySelectorAll("li.strike[data-action-index]")) {
@@ -160,16 +164,21 @@ export function labelForms(actor, root) {
     const mainRow = li.querySelector(":scope > section > .button-group");
     const altRow = li.querySelector(":scope > section > .alt-usage .button-group");
     for (const [row, text] of [[mainRow, forms.main], [altRow, forms.alt]]) {
-      if (!row || !text || row.querySelector(":scope > .ff2e-form-label")) continue;
-      const span = document.createElement("span");
-      span.className = "ff2e-form-label";
-      span.textContent = text;
-      row.prepend(span);
+      if (!row || !text) continue;
+      row.querySelector(":scope > .ff2e-form-label")?.remove();
+      if (row.previousElementSibling?.classList?.contains("ff2e-form-label")) continue;
+      const label = document.createElement("div");
+      label.className = "ff2e-form-label";
+      label.textContent = text;
+      row.before(label);
     }
     // (1.2.59) la seconde rangée est la Frappe de combinaison ; le bouton transforme l'arme
     if (altRow && canChangeForm(action.item._source)) {
       altRow.closest(".alt-usage")?.setAttribute("data-tooltip", `Combination: if your last action was a successful Strike with the ${forms.main}, you can Strike with the ${forms.alt} without changing form. Otherwise change form first.`);
-      const aux = li.querySelector(":scope > section > .auxiliary-actions");
+      // la rangée des actions de l'arme (Change Grip, Sheathe…), pas celle des munitions
+      const aux = li.querySelector(":scope > section > .auxiliary-actions:not(.ammo)") ?? li.querySelector(":scope > section > .auxiliary-actions");
+      // (1.2.62) le bouton est long : la rangée passe à la ligne au lieu de dépasser de la fiche
+      aux?.classList?.add("ff2e-wrap");
       if (aux && !aux.querySelector(".ff2e-change-form")) {
         const twinblood = !!actor.items?.some((i) => i.type === "feat" && i.name === "Twinblood");
         const button = document.createElement("button");
