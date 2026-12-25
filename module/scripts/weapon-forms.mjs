@@ -86,6 +86,24 @@ export function registerWeaponForms() {
   }
 }
 
+/**
+ * (1.2.58) Filet de sécurité : les fiches préparées AVANT la pose du correctif (vu en jeu en 1.2.57 : le correctif posé à « setup » arrivait après la
+ * première préparation des personnages) sont préparées de nouveau. Une arme combination sans portée qui en a reçu une de PF2e trahit ce cas.
+ */
+export function refreshMeleeCombinations() {
+  const stale = (i) => i?.type === "weapon" && isMeleeCombination(i._source?.system?.range, i._source?.system?.traits?.value) && !!i.system?.range;
+  let n = 0;
+  for (const item of game.items ?? []) if (stale(item)) { item.reset(); n++; }
+  for (const actor of game.actors ?? []) {
+    if (!actor.items.some(stale)) continue;
+    actor.reset();
+    for (const app of Object.values(actor.apps ?? {})) app?.render?.(false);
+    n++;
+  }
+  if (n) log(`${n} fiche(s) préparée(s) de nouveau : armes combination de corps à corps`);
+  return n;
+}
+
 /** Écrit le nom de chaque forme devant sa rangée de boutons (« Axe Form », « Sword Form »). */
 export function labelForms(actor, root) {
   if (!actor || !root?.querySelectorAll) return;

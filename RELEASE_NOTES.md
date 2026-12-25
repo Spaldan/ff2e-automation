@@ -1,4 +1,8 @@
-## 1.2.57 — Melee combination weapons are melee weapons again
+## 1.2.58 — Melee combination weapons: the fix now applies from world start
+
+- The 1.2.57 fix (Switch Axe and Dual Spear kept as melee weapons) was installed too late during start-up: when the world opened, sheets had already been prepared without it and the weapons stayed "ranged" until the sheet was next modified. The fix is now installed at the very beginning of loading, and any sheet prepared before it is prepared again.
+
+## From 1.2.57 — Melee combination weapons are melee weapons again
 
 - **Switch Axe and Dual Spear were treated as ranged weapons.** Pathfinder gives a 10-foot range to any weapon bearing the "combination" trait, then strips its melee-only traits. The attack roll used Dexterity, the weapon had a 10-foot range, the Axe Form lost reach and the Dual Spear lost disarm. The module now keeps these weapons in melee: Strength, reach and disarm are back, and the "combination" trait is still shown. This also covers old "Sword Form" and "Three-Section Spear" items left on a sheet.
 - Gunblades, Punching Pistols and the Cheese Wire, which have a real range, are unchanged.

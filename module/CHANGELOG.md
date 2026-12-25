@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.58
+
+- Le correctif de la 1.2.57 (Switch Axe et Dual Spear gardés au corps à corps) était posé trop tard au démarrage : à l'ouverture du monde, les fiches étaient déjà préparées sans lui et les armes restaient « à distance » jusqu'à la prochaine modification de la fiche. Il est maintenant posé dès le tout début du chargement, et les fiches qui auraient été préparées avant lui sont préparées de nouveau.
+
 ## 1.2.57
 
 Armes « combination » de corps à corps : la vraie cause du défaut.

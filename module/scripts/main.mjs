@@ -11,7 +11,7 @@ import { registerFamiliarGrants } from "./familiars.mjs";
 import { registerSharedFeats } from "./shared-feats.mjs";
 import { registerManifestation } from "./manifestation.mjs";
 import { registerMeleeGroups, repairMeleeGroups, repairCritSpecs } from "./melee-groups.mjs";
-import { registerWeaponForms, repairWeaponForms } from "./weapon-forms.mjs";
+import { registerWeaponForms, repairWeaponForms, refreshMeleeCombinations } from "./weapon-forms.mjs";
 import { registerRoyalArm } from "./royal-arm.mjs";
 import { registerBloodPriceEnricher, registerBloodPrice, payBloodPrice } from "./blood-price.mjs";
 import { registerRefreshSettings, refreshOwned } from "./refresh-owned.mjs";
@@ -32,6 +32,11 @@ import { registerAuraSaves } from "./aura-saves.mjs";
 const INSTALLER_MACRO = "FF2e - Installer / mettre à jour le contenu";
 
 Hooks.once("init", () => {
+  try {
+    registerWeaponForms();                    // (1.2.58) dès « init » : avant la première préparation des fiches (« setup » arrivait trop tard)
+  } catch (err) {
+    console.error("ff2e-automation | armes à deux formes (init)", err);
+  }
   registerSettings();
   registerRestrictionSettings();
   registerRefreshSettings();
@@ -177,6 +182,7 @@ Hooks.once("ready", async () => {
   try {
     registerMeleeGroups();                    // redit au cas où les groupes Homebrew de PF2e arrivent après « setup »
     registerWeaponForms();                    // redit : sans effet si déjà fait
+    refreshMeleeCombinations();               // (1.2.58) fiches préparées avant le correctif : préparées de nouveau
     await repairMeleeGroups();                // armes dont le groupe est devenu « axe » à l'enregistrement de leur fiche
     await repairWeaponForms();                // (1.2.56) armes déjà possédées : seconde forme, rechargement « - » des armes de corps à corps
     await repairCritSpecs();                  // (1.2.51) power weapons déjà possédés : effet critique de leur élément
