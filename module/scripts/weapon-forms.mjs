@@ -36,7 +36,69 @@ function applyAltForm(alt, weapon) {
   if (patch.category) alt.system.category = patch.category;
   alt.system.slug = patch.slug;                       // même identifiant de Frappe que la forme principale
   alt.name = patch.name;
+  // (1.2.64) Avec une cible, PF2e recalcule la Frappe sur une copie du personnage et la retrouve par le nom de l'arme, son identifiant et
+  // « corps à corps ou non ». Deux formes de corps à corps portaient le même nom d'origine : la seconde rangée lançait alors l'attaque de la
+  // forme en main (vu en jeu : Three-Section Spear à +13 au lieu de +1). Le nom d'origine de la copie est donc celui de la seconde forme.
+  if (alt._source) alt._source.name = patch.name;
   return alt;
+}
+
+/**
+ * (1.2.64) Laquelle des formes d'une arme a fait ce jet ? Pure. PF2e distingue les usages d'une arme par « corps à corps » ou « à distance » ;
+ * quand les deux formes sont au corps à corps, le bouton de dégâts du message d'attaque retrouvait toujours la forme en main. Les options du jet
+ * décrivent l'arme qui a frappé (catégorie, groupe, dé, type de dégâts) : la forme qui leur ressemble le plus est la bonne ; égalité = la première.
+ * @param {string[]} options  options du jet (message.flags.pf2e.context.options)
+ * @param {{category: string, group: string, faces: number, type: string}[]} usages  la forme en main d'abord
+ */
+export function usageFromOptions(options, usages) {
+  const set = new Set(options ?? []);
+  let best = null, bestScore = -1;
+  for (const u of usages ?? []) {
+    const score = (set.has(`item:category:${u.category}`) ? 1 : 0) + (set.has(`item:group:${u.group}`) ? 1 : 0)
+      + (set.has(`item:damage:die:faces:${u.faces}`) ? 1 : 0) + (set.has(`item:damage:type:${u.type}`) ? 1 : 0);
+    if (score > bestScore) { best = u; bestScore = score; }
+  }
+  return best;
+}
+
+const usageView = (strike) => ({
+  strike, category: strike.item?.system?.category, group: strike.item?.system?.group,
+  faces: Number(String(strike.item?.system?.damage?.die ?? "").slice(1)) || 0, type: strike.item?.system?.damage?.damageType,
+});
+
+/** La Frappe d'un message, corrigée pour une arme à deux formes de corps à corps. */
+function formOfMessage(message, found) {
+  if (found?.type !== "strike") return found;
+  const root = message.speakerActor?.system?.actions?.find((a) => a.item?.id === found.item?.id && a.slug === found.slug) ?? found;
+  if (!formsOf(root.item)?.alt) return found;
+  const alts = (root.altUsages ?? []).filter((u) => u?.type === "strike" && u.item?.isMelee === root.item?.isMelee);
+  if (!alts.length) return found;
+  return usageFromOptions(message.flags?.pf2e?.context?.options, [usageView(root), ...alts.map(usageView)])?.strike ?? found;
+}
+
+let patchedMessage = false;
+/** (1.2.64) Le bouton de dégâts d'un message d'attaque retrouve la bonne forme de l'arme. */
+function patchMessageAttack() {
+  if (patchedMessage) return true;
+  let holder = CONFIG.ChatMessage?.documentClass?.prototype ?? null;
+  let desc = null;
+  while (holder && !(desc = Object.getOwnPropertyDescriptor(holder, "_attack"))) holder = Object.getPrototypeOf(holder);
+  if (!holder || typeof desc?.get !== "function") return false;
+  Object.defineProperty(holder, "_attack", {
+    configurable: true,
+    enumerable: desc.enumerable,
+    get() {
+      const found = desc.get.call(this);
+      try {
+        return formOfMessage(this, found);
+      } catch (e) {
+        return found;
+      }
+    },
+  });
+  patchedMessage = true;
+  log("armes à deux formes : le message d'attaque retrouve la forme qui a frappé");
+  return true;
 }
 
 /** Vrai pour une arme « combination » dont la fiche n'a pas de portée : PF2e ne doit pas en faire une arme à distance. Pure. */
@@ -80,6 +142,11 @@ export function registerWeaponForms() {
     };
     patched = true;
     log("armes à deux formes : seconde forme nommée et classée");
+  }
+  try {
+    patchMessageAttack();
+  } catch (e) {
+    warn("Armes à deux formes : message d'attaque", e);
   }
   if (!registerWeaponForms.hooked) {
     Hooks.on("renderCharacterSheetPF2e", (sheet, html) => labelForms(sheet.actor, html?.[0] ?? html));
@@ -141,14 +208,17 @@ export function swapFormsUpdate(source) {
  * (1.2.63) Coût du changement de forme. Pure.
  * Twinblood : « Frequency once per round — Interact to change the form of your Combination or Bifurcated weapon » (action libre).
  * @param {{has: boolean, uses: number, inCombat: boolean}} twinblood  `uses` : utilisations restantes de Twinblood ce round
- * @returns {{free: boolean, spend: boolean, glyph: string, text: string}} `spend` : décompter une utilisation de Twinblood
+ * @returns {{free: boolean, spend: boolean, glyph: string, text: string, said: string}} `spend` : décompter une utilisation de Twinblood ;
+ *   `text` : bulle du bouton (avant le clic) ; `said` : ce que dit le message du chat (après le clic)
  */
 export function formChangeCost(twinblood) {
-  if (!twinblood?.has) return { free: false, spend: false, glyph: "1", text: "Interact, 1 action" };
+  if (!twinblood?.has) return { free: false, spend: false, glyph: "1", text: "Interact, 1 action", said: "Interact, 1 action" };
+  const free = "Interact — free action with Twinblood (once per round)";
   // hors combat, il n'y a pas de round : rien n'est décompté
-  if (!twinblood.inCombat) return { free: true, spend: false, glyph: "F", text: "Interact — free action with Twinblood (once per round)" };
-  if (twinblood.uses > 0) return { free: true, spend: true, glyph: "F", text: "Interact — free action with Twinblood (used for this round)" };
-  return { free: false, spend: false, glyph: "1", text: "Interact, 1 action — Twinblood was already used this round" };
+  if (!twinblood.inCombat) return { free: true, spend: false, glyph: "F", text: free, said: free };
+  if (twinblood.uses > 0) return { free: true, spend: true, glyph: "F", text: free, said: "Interact — free action with Twinblood, now used for this round" };
+  const used = "Interact, 1 action — Twinblood was already used this round";
+  return { free: false, spend: false, glyph: "1", text: used, said: used };
 }
 
 /** État de Twinblood sur la fiche (PF2e remet les fréquences « par round » au début du tour du personnage). */
@@ -170,7 +240,7 @@ export async function changeForm(item) {
   const cost = formChangeCost(twinblood);
   await item.update(up);
   if (cost.spend && twinblood.feat?.system?.frequency) await twinblood.feat.update({ "system.frequency.value": Math.max(0, twinblood.uses - 1) });
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p><strong>${item.name}</strong> changes to its <strong>${to}</strong> (${cost.text}). Its materia stay on the weapon.</p>` });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p><strong>${item.name}</strong> changes to its <strong>${to}</strong> (${cost.said}). Its materia stay on the weapon.</p>` });
   return true;
 }
 

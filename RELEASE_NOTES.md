@@ -1,4 +1,9 @@
-## 1.2.63 — The Viper, played through button by button
+## 1.2.64 — Two-form melee weapons: the second row uses its own numbers
+
+- **Dual Spear, Switch Axe: the second row struck with the numbers of the form in hand.** As soon as a target was selected, the Strike button of the second form rolled the attack of the form in hand (same bonus, same proficiency), and the damage button of the attack message rolled the damage of the form in hand. Each row now rolls its own attack and its own damage (Three-Section Spear: d8 piercing, advanced category; Sword Form: its own values). Without a target the numbers were already right.
+- Twinblood: the tooltip of the "Change form" button no longer says "used" before the click.
+
+## From 1.2.63 — The Viper, played through button by button
 
 A level 8 Viper (Dual Spear, Venomous path) was played in a test world: every button of the sheet was used.
 

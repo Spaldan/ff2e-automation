@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.2.64
+
+- **Armes à deux formes de corps à corps (Dual Spear, Switch Axe) : la seconde rangée frappait avec les chiffres de la forme en main.** Dès qu'une cible était désignée, le bouton Strike de la seconde forme lançait l'attaque de la forme en main (même bonus, même maîtrise), et le bouton de dégâts du message d'attaque lançait les dégâts de la forme en main. Chaque rangée lance maintenant sa propre attaque et ses propres dégâts (Three-Section Spear : d8 perforant, catégorie advanced ; Sword Form : ses propres valeurs). Sans cible, les chiffres étaient déjà les bons.
+- Twinblood : la bulle du bouton « Change form » ne dit plus « used » avant le clic.
+
 ## 1.2.63
 
 Le Viper passé au crible « comme un joueur » (personnage de niveau 8, Dual Spear, voie Venomous) : chaque bouton de la fiche essayé en jeu.
