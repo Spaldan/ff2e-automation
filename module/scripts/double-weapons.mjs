@@ -1,4 +1,5 @@
 // (1.2.59) Trait « Double » : le rebond d'une Frappe réussie est suivi tout seul.
+// (1.2.63) Trait « Twin » : le bonus de la seconde attaque est suivi de la même façon (voir plus bas).
 //
 // Demande de l'utilisateur (25/12/2026, « Fonctionnement exact du trait Double ») et texte de la classe Viper (« Double Weapons ») :
 //   - déclencheur : la Frappe immédiatement précédente du même tour était une réussite avec la même arme (les autres actions ne coupent pas la chaîne) ;
@@ -69,27 +70,58 @@ export function nextChain(prev, strike) {
  * @param {{die: string, type: string|null}} dbl   trait Double de l'arme
  * @param {"normal"|"master"} tier
  * @param {number} dice  nombre de dés de l'arme (1 + savage aim)
- * @param {string} [weaponDie]  dé de l'arme tel qu'écrit sur sa fiche (« d8 ») ; absent = le dé du trait est toujours posé
  */
-export function reboundRules(chain, dbl, tier, dice = 1, weaponDie = null) {
+export function reboundRules(chain, dbl, tier, dice = 1) {
   if (!chain?.active) return [];
   const master = tier === "master";
   const die = master ? stepUp(dbl.die) : dbl.die;
   const mine = `item:id:${chain.weaponId}`;
   const faces = (d) => Number(String(d ?? "").slice(1)) || 0;
   const rules = [{ key: "RollOption", domain: "all", option: "double-chained", toggleable: true, value: false, label: "Double: this Strike is part of a Chained action" }];
-  // « you CAN change the weapon's damage dice » : le dé du trait ne remplace celui de l'arme que s'il est plus gros. (1.2.60) Vu en jeu : le mode
-  // « upgrade » de PF2e monte le dé d'un cran et refuse une valeur ; la comparaison se fait donc ici, et la règle est un « override ».
-  if (faces(die) > faces(weaponDie)) rules.push({ key: "ItemAlteration", itemType: "weapon", property: "damage-dice-faces", mode: "override", value: faces(die), predicate: [mine] });
+  // « you CAN change the weapon's damage dice » : le dé du trait ne remplace celui de l'arme que s'il est plus gros.
+  // (1.2.63) La règle agit au moment du jet de dégâts (DamageAlteration, mode « upgrade » : le plus gros des deux dés) et plus sur la fiche de
+  // l'arme (ItemAlteration). Avant, elle ne touchait pas la Frappe de combinaison (seconde rangée), et quand c'était la seconde forme qui
+  // venait de toucher (d8), elle abaissait le dé de la forme en main (d12 → d10).
+  if (faces(die)) rules.push({ key: "DamageAlteration", selectors: ["strike-damage"], slug: "base", property: "dice-faces", mode: "upgrade", value: faces(die), predicate: [mine] });
   if (dbl.type) {
     // le type de dégâts du trait est un choix du joueur (résistances, faiblesses) : une case sur l'effet
     rules.push({ key: "RollOption", domain: "all", option: "double-type", toggleable: true, value: false, label: `Double: deal ${dbl.type} damage (the Double trait's type)` });
-    rules.push({ key: "ItemAlteration", itemType: "weapon", property: "damage-type", mode: "override", value: dbl.type, predicate: [mine, "double-type"] });
+    rules.push({ key: "DamageAlteration", selectors: ["strike-damage"], slug: "base", property: "damage-type", mode: "override", value: dbl.type, predicate: [mine, "double-type"] });
   }
   if (chain.extra) rules.push({ key: "DamageDice", selector: "strike-damage", slug: "double-rebound", label: "Double (higher MAP)", diceNumber: master ? 2 : 1, dieSize: die, predicate: [mine, { not: "double-chained" }] });
   rules.push({ key: "FlatModifier", selector: "strike-damage", slug: "double-chained", label: "Double (Chained)", value: (master ? 3 : 2) * Math.max(1, dice), predicate: [mine, "double-chained"] });
   return rules;
 }
+
+// ------------------------------------------------------------------------------------------------ trait Twin
+// (1.2.63) « When you attack with a twin weapon, you add a circumstance bonus to the damage roll equal to the weapon's number of damage dice if
+// you have previously attacked with a different weapon of the same type this turn. » PF2e propose ce bonus dans la fenêtre de dégâts, décoché :
+// le joueur devait le cocher à chaque Frappe. Il est maintenant suivi comme le rebond du trait Double.
+// Twinblade Specialist (Viper) : « While wielding a single weapon with the Double trait, each segment of that weapon gains the Twin trait, and
+// you treat each section as a different weapon of the same type » : la même arme compte alors comme « une autre arme du même type ».
+const TWIN_FLAG = "twinStrikes";
+
+/**
+ * Suite du suivi après une attaque avec une arme Twin (touchée ou non). Pure.
+ * @param {{attacks: {id: string, type: string}[]}|null} prev  attaques de ce tour avant celle-ci
+ * @param {{id: string, type: string, sameCounts: boolean}} strike  `sameCounts` : la même arme compte (Twinblade Specialist + arme Double)
+ * @returns {{attacks: {id: string, type: string}[], bonus: boolean}} `bonus` : cette Frappe a le bonus du trait Twin
+ */
+export function nextTwin(prev, strike) {
+  const attacks = [...(prev?.attacks ?? [])];
+  const bonus = attacks.some((a) => a.type === strike.type && (a.id !== strike.id || !!strike.sameCounts));
+  if (!attacks.some((a) => a.id === strike.id)) attacks.push({ id: strike.id, type: strike.type });
+  return { attacks, bonus };
+}
+
+/** Règle du bonus Twin pour la Frappe qui vient d'être tentée (bonus de circonstances = nombre de dés de l'arme). Pure. */
+export function twinRules(weaponId, dice, bonus) {
+  if (!bonus) return [];
+  return [{ key: "FlatModifier", selector: "strike-damage", slug: "twin-strikes", label: "Twin (2nd+ attack)", type: "circumstance", value: Math.max(1, Number(dice) || 1), predicate: [`item:id:${weaponId}`] }];
+}
+
+/** Type d'arme pour le trait Twin : l'arme de base (deux « shortsword » renommées restent du même type), sinon son nom. */
+export const twinType = (weapon) => weapon?.system?.baseItem || weapon?.system?.slug || weapon?.slug || weapon?.name || "";
 
 // ------------------------------------------------------------------------------------------------ lecture de la fiche
 /** Rang de maîtrise qu'aurait le personnage avec cette arme si elle était de la catégorie `category`. */
@@ -138,15 +170,47 @@ export function doubleFor(actor, weapon) {
 // ------------------------------------------------------------------------------------------------ suivi des Frappes
 const effectsOf = (actor) => actor.itemTypes?.effect?.filter((e) => e.flags?.[MODULE_ID]?.[FLAG]) ?? [];
 
+/** Trait Twin : note l'attaque et pose le bonus de la Frappe en cours (l'issue ne compte pas : « previously attacked »). */
+async function trackTwin(actor, weapon) {
+  const old = actor.itemTypes?.effect?.filter((e) => e.flags?.[MODULE_ID]?.[TWIN_FLAG]) ?? [];
+  // la seconde forme d'une arme (copie fabriquée par PF2e) ne reçoit pas les traits donnés par un don : on regarde aussi l'arme elle-même
+  const twin = [weapon, actor.items.get(weapon.id)].some((w) => (w?.system?.traits?.value ?? []).includes("twin"));
+  if (!twin) return;                                                       // une attaque avec une autre arme ne coupe rien
+  const viper = !!actor?.rollOptions?.all?.["class:viper"] || has(actor, "viper-double-weapons");
+  const sameCounts = !!actor?.rollOptions?.all?.["twinblade-toggle-active"] && !!doubleOf(weaponInfo(weapon), { viper });
+  const state = nextTwin(old[0]?.flags?.[MODULE_ID]?.[TWIN_FLAG] ?? null, { id: weapon.id, type: twinType(weapon), sameCounts });
+  const dice = Number(weapon.system?.damage?.dice ?? 1) || 1;
+  const text = state.bonus
+    ? `<p>You already attacked this turn with ${sameCounts ? "the other end of" : "another weapon of the same type as"} <strong>${weapon.name}</strong>: this Strike gains the Twin trait's bonus (+${dice} circumstance bonus to damage, one per weapon damage die).</p>`
+    : `<p>You attacked with <strong>${weapon.name}</strong> (Twin trait). Your next Strike this turn with ${sameCounts ? "it" : "another weapon of the same type"} gains a circumstance bonus to damage equal to the weapon's number of damage dice.</p>`;
+  const data = {
+    name: `Effect: Twin (${weapon.name})`,
+    img: weapon.img,
+    system: { description: { value: text }, rules: twinRules(weapon.id, dice, state.bonus), tokenIcon: { show: state.bonus } },
+    flags: { [MODULE_ID]: { [TWIN_FLAG]: { attacks: state.attacks } } },
+  };
+  const keep = old.find((e) => actor.items.get(e.id));
+  const extra = old.filter((e) => e !== keep && actor.items.get(e.id)).map((e) => e.id);
+  if (extra.length) await actor.deleteEmbeddedDocuments("Item", extra);
+  if (keep) await keep.update({ name: data.name, img: data.img, "system.description.value": text, "system.rules": data.system.rules, "system.tokenIcon.show": state.bonus, [`flags.${MODULE_ID}.${TWIN_FLAG}`]: { attacks: state.attacks } });
+  else await actor.createEmbeddedDocuments("Item", [{ type: "effect", ...data, system: { ...data.system, level: { value: 1 }, duration: { value: 0, unit: "rounds", expiry: "turn-end", sustained: false } } }]);
+}
+
 async function onStrikeMessage(message) {
   if (!message?.isAuthor) return;
   const ctx = message.flags?.pf2e?.context;
-  if (ctx?.type !== "attack-roll" || !ctx.outcome) return;                 // pas une attaque, ou pas de cible : issue inconnue
+  if (ctx?.type !== "attack-roll") return;                                 // pas une attaque
   const actor = message.actor;
   if (!actor?.isOfType?.("character")) return;
   const strike = message._strike;
   const weapon = strike?.item;
   if (!weapon?.isOfType?.("weapon")) return;
+  try {
+    await trackTwin(actor, weapon);
+  } catch (e) {
+    warn("Trait Twin", e);
+  }
+  if (!ctx.outcome) return;                                                // pas de cible : issue inconnue, le rebond du trait Double n'est pas suivi
   const old = effectsOf(actor);
   const prev = old[0]?.flags?.[MODULE_ID]?.[FLAG] ?? null;
   const dbl = doubleFor(actor, weapon);
@@ -155,7 +219,7 @@ async function onStrikeMessage(message) {
   if (old.length) await actor.deleteEmbeddedDocuments("Item", old.map((e) => e.id).filter((id) => actor.items.get(id)));
   if (!chain) return;
   const die = dbl.tier === "master" ? stepUp(dbl.die) : dbl.die;
-  const rules = reboundRules(chain, dbl, dbl.tier, Number(weapon.system?.damage?.dice ?? 1) || 1, weapon._source?.system?.damage?.die ?? weapon.system?.damage?.die ?? null);
+  const rules = reboundRules(chain, dbl, dbl.tier, Number(weapon.system?.damage?.dice ?? 1) || 1);
   const text = chain.active
     ? `<p>Your previous Strike this turn hit with <strong>${weapon.name}</strong>: this Strike can use the Double trait (${die}${dbl.type ? ", " + dbl.type + " with the toggle on this effect" : ""}${chain.extra ? `, plus ${dbl.tier === "master" ? "two extra dice" : "one extra die"} for the higher multiple attack penalty` : ""}). For a Chained action, tick the toggle on this effect.</p>`
     : `<p>You hit with <strong>${weapon.name}</strong>. If your next Strike this turn hits with the same weapon, it can use the Double trait (${die}). A miss, or a Strike with another weapon, ends this.</p>`;
@@ -181,5 +245,5 @@ export function registerDoubleWeapons() {
   Hooks.on("createChatMessage", (message) => {
     onStrikeMessage(message).catch((e) => warn("Trait Double", e));
   });
-  log("trait Double : rebond suivi d'une Frappe à l'autre");
+  log("traits Double et Twin : suivis d'une Frappe à l'autre");
 }

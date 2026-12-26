@@ -744,7 +744,15 @@ body.ff2e-ui .app.sheet.actor nav.sheet-navigation .panel-title {
     color: var(--xiv-gold-hi);
     font-family: var(--xiv-title);
     letter-spacing: 0.04em;
+    /* (1.2.63) un titre d'onglet long (« Pathfinder Society ») se raccourcit au lieu de pousser les boutons d'onglet hors de la fiche */
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+/* (1.2.63) la barre d'onglets reste dans la fiche ; ses boutons gardent leur taille, c'est le titre qui cède */
+body.ff2e-ui .app.sheet.actor nav.sheet-navigation { min-width: 0; max-width: 100%; }
+body.ff2e-ui .app.sheet.actor nav.sheet-navigation .item,
+body.ff2e-ui .app.sheet.actor nav.sheet-navigation .manage-tabs { flex-shrink: 0; }
 
 body.ff2e-ui .app.sheet.actor nav.sheet-navigation .item {
     background-image: radial-gradient(circle at 50% 30%, var(--xiv-s8) 0%, var(--xiv-s4) 75%);

@@ -1,4 +1,19 @@
-## 1.2.62 — Two-form weapons: the Strike buttons no longer leave the sheet
+## 1.2.63 — The Viper, played through button by button
+
+A level 8 Viper (Dual Spear, Venomous path) was played in a test world: every button of the sheet was used.
+
+- **Envenom Fangs dealt no poison damage with a single weapon in hand.** The "second weapon (optional)" question opened empty, and closing it switched the whole effect off. With a single weapon there is no question any more: the effect is applied and the 1d4 (2d4 with Improved Envenom Fangs) is added. With two weapons in hand, both are poisoned.
+- **Envenom Fangs: frequency is "per day"** (it showed "per round" on a new sheet, hence no limit). An invalid rule that logged a warning on every sheet calculation is removed.
+- **Snake Scales: the +2 Parry bonus was never applied.** It now applies by itself when the weapon in hand has the Parry trait on its own sheet (the Three-Section Spear form of the Dual Spear, for instance); +1 otherwise. Unarmed attacks and bombs no longer get the "Parry" button.
+- **Twinblade Specialist: the Twin bonus is added automatically** from the second attack of the turn with the Double weapon (a "Twin" effect appears after the first attack). Before, "Twin 2nd+ Attack" had to be ticked in the damage dialog for every Strike. Also works for two Twin weapons of the same type.
+- **Twinblood is counted.** In an encounter, the first "Change form" of the round is a free action and spends Twinblood's use; the next ones cost 1 action until the next turn. The button shows the matching sign.
+- **Double trait and the combination Strike.** The trait's die now also applies to the second row (Three-Section Spear: d8 → d10). Fixed along the way: after a hit with the second form, the die of the form in hand was lowered (d12 → d10).
+- **Old "second form" items (Sword Form, Three-Section Spear, Cheese Wire (melee)) left on sheets**: at start-up the GM is offered to remove them. Nothing is removed without the GM's approval, and never an item that carries a rune or materia.
+- Reaving Fangs: a rule pointing to a non-existent item is removed (no visible change).
+- Damage dialog: rows that do not concern the character (Superior Hunter's Instinct before level 15, Envenom Fangs variants) are no longer listed.
+- Character sheet: on the tab with the longest title ("Pathfinder Society") the last button of the tab bar stuck out by 8 pixels; the title now shortens.
+
+## From 1.2.62 — Two-form weapons: the Strike buttons no longer leave the sheet
 
 - On the Dual Spear, the Switch Axe and the Cheese Wire, the name of each form ("Dual Spear", "Three-Section Spear") was placed inside the row of Strike buttons and took its whole width: the Strike and Damage buttons were pushed out of the sheet, to the right, and could not be clicked. The form name is now a line of its own above its row of buttons. The "Change form / Change Grip / Sheathe / Drop" row wraps on a narrow sheet instead of overflowing.
 

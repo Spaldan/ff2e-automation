@@ -1,5 +1,20 @@
 # Journal des versions
 
+## 1.2.63
+
+Le Viper passé au crible « comme un joueur » (personnage de niveau 8, Dual Spear, voie Venomous) : chaque bouton de la fiche essayé en jeu.
+
+- **Envenom Fangs ne donnait aucun dégât de poison avec une seule arme en main.** La question « seconde arme (facultatif) » s'ouvrait vide ; la fermer éteignait tout l'effet. Avec une seule arme, plus aucune question : l'effet est posé et les 1d4 (2d4 avec Improved Envenom Fangs) s'ajoutent. Avec deux armes en main, les deux sont empoisonnées.
+- **Envenom Fangs : fréquence « par jour »** (elle s'affichait « par round » sur une fiche neuve, donc sans limite). Une règle invalide, qui écrivait un avertissement à chaque calcul de la fiche, est retirée.
+- **Snake Scales : le +2 de Parry n'était jamais appliqué.** Il l'est maintenant tout seul quand l'arme tenue a le trait Parry sur sa propre fiche (forme Three-Section Spear de la Dual Spear, par exemple) ; +1 sinon. Les attaques à mains nues et les bombes ne reçoivent plus le bouton « Parry ».
+- **Twinblade Specialist : le bonus du trait Twin est ajouté tout seul** à partir de la deuxième attaque du tour avec l'arme Double (un effet « Twin » apparaît après la première attaque). Avant, il fallait cocher « Twin 2nd+ Attack » dans la fenêtre de dégâts à chaque Frappe. Fonctionne aussi pour deux armes Twin du même type.
+- **Twinblood est décompté.** En combat, le premier « Change form » du round est une action libre et consomme l'utilisation de Twinblood ; les suivants coûtent 1 action jusqu'au tour suivant. Le bouton affiche le bon signe.
+- **Trait Double et Frappe de combinaison.** Le dé du trait s'applique maintenant aussi à la seconde rangée (Three-Section Spear : d8 → d10). Corrigé au passage : après une touche avec la seconde forme, le dé de la forme en main était abaissé (d12 → d10).
+- **Anciennes « secondes formes » (Sword Form, Three-Section Spear, Cheese Wire (melee)) restées sur les fiches** : au démarrage, le MJ se voit proposer de les retirer. Rien n'est retiré sans son accord, et jamais un objet qui porte une rune ou une matéria.
+- Reaving Fangs : une règle qui pointait vers une fiche inexistante est retirée (aucun changement visible).
+- Fenêtre de dégâts : les lignes qui ne concernent pas le personnage (Superior Hunter's Instinct avant le niveau 15, variantes d'Envenom Fangs) ne sont plus affichées.
+- Fiche de personnage : sur l'onglet au titre le plus long (« Pathfinder Society »), le dernier bouton de la barre d'onglets dépassait de 8 pixels ; le titre se raccourcit maintenant.
+
 ## 1.2.62
 
 - **Armes à deux formes : les boutons d'attaque sortaient de la fiche.** Sur la Dual Spear, la Switch Axe et le Cheese Wire, le nom de chaque forme (« Dual Spear », « Three-Section Spear ») était posé dans la rangée des boutons et en prenait toute la largeur : les boutons Strike et Damage étaient poussés hors du cadre, à droite, et ne pouvaient plus être cliqués. Le nom de la forme est maintenant une ligne à part, au-dessus de sa rangée de boutons. La rangée « Change form / Change Grip / Sheathe / Drop » passe à la ligne quand la fiche est étroite, au lieu de dépasser elle aussi.

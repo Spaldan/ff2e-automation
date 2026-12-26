@@ -28,6 +28,7 @@ import { registerWeaponPickEnricher, registerWeaponPick, migrateOldPicks } from 
 import { registerMystic, removeLegacyHelpers } from "./mystic.mjs";
 import { registerMechWeaponsEnricher, registerMechWeapons, openMechWeapons } from "./mech-weapons.mjs";
 import { registerManaAmp } from "./mana-amp.mjs";
+import { registerHeldWeapons } from "./held-weapons.mjs";
 import { registerAuraSaves } from "./aura-saves.mjs";
 
 const INSTALLER_MACRO = "FF2e - Installer / mettre à jour le contenu";
@@ -57,6 +58,7 @@ Hooks.once("init", () => {
   try {
     registerMystic();                         // (1.2.23) trait d'arme Mystic : ses règles viennent du trait (plus de fiche « Mystic Weapons »)
     registerManaAmp();                        // (1.2.32) trait d'arme « ManaAmp » : Heaven's Eye aux jets d'attaque de sort et aux DD de sort (arme tenue à deux mains)
+    registerHeldWeapons();                    // (1.2.63) armes tenues en main : options « held-weapons:… » pour les règles (Envenom Fangs, Snake Scales)
   } catch (err) {
     error("Trait Mystic", err);
   }

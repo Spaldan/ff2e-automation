@@ -137,16 +137,40 @@ export function swapFormsUpdate(source) {
   };
 }
 
-/** Bouton « Change form » : transforme l'arme et l'annonce dans le chat. */
+/**
+ * (1.2.63) Coût du changement de forme. Pure.
+ * Twinblood : « Frequency once per round — Interact to change the form of your Combination or Bifurcated weapon » (action libre).
+ * @param {{has: boolean, uses: number, inCombat: boolean}} twinblood  `uses` : utilisations restantes de Twinblood ce round
+ * @returns {{free: boolean, spend: boolean, glyph: string, text: string}} `spend` : décompter une utilisation de Twinblood
+ */
+export function formChangeCost(twinblood) {
+  if (!twinblood?.has) return { free: false, spend: false, glyph: "1", text: "Interact, 1 action" };
+  // hors combat, il n'y a pas de round : rien n'est décompté
+  if (!twinblood.inCombat) return { free: true, spend: false, glyph: "F", text: "Interact — free action with Twinblood (once per round)" };
+  if (twinblood.uses > 0) return { free: true, spend: true, glyph: "F", text: "Interact — free action with Twinblood (used for this round)" };
+  return { free: false, spend: false, glyph: "1", text: "Interact, 1 action — Twinblood was already used this round" };
+}
+
+/** État de Twinblood sur la fiche (PF2e remet les fréquences « par round » au début du tour du personnage). */
+export function twinbloodOf(actor) {
+  const feat = actor?.items?.find((i) => i.type === "feat" && i.name === "Twinblood") ?? null;
+  const frequency = feat?.system?.frequency ?? null;
+  const combat = globalThis.game?.combat ?? null;
+  const inCombat = !!combat?.started && !!combat.combatants?.some((c) => c.actor?.id === actor?.id);
+  return { feat, has: !!feat, uses: frequency ? Number(frequency.value ?? frequency.max ?? 1) || 0 : 1, inCombat };
+}
+
+/** Bouton « Change form » : transforme l'arme, décompte Twinblood et l'annonce dans le chat. */
 export async function changeForm(item) {
   const up = swapFormsUpdate(item?._source);
   if (!up) return false;
   const to = item.flags[MODULE_ID].forms.alt;
-  await item.update(up);
   const actor = item.actor;
-  const twinblood = !!actor?.items?.some((i) => i.type === "feat" && i.name === "Twinblood");
-  const cost = twinblood ? "Interact — free action once per round with Twinblood, otherwise 1 action" : "Interact, 1 action";
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p><strong>${item.name}</strong> changes to its <strong>${to}</strong> (${cost}). Its materia stay on the weapon.</p>` });
+  const twinblood = twinbloodOf(actor);
+  const cost = formChangeCost(twinblood);
+  await item.update(up);
+  if (cost.spend && twinblood.feat?.system?.frequency) await twinblood.feat.update({ "system.frequency.value": Math.max(0, twinblood.uses - 1) });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p><strong>${item.name}</strong> changes to its <strong>${to}</strong> (${cost.text}). Its materia stay on the weapon.</p>` });
   return true;
 }
 
@@ -180,12 +204,12 @@ export function labelForms(actor, root) {
       // (1.2.62) le bouton est long : la rangée passe à la ligne au lieu de dépasser de la fiche
       aux?.classList?.add("ff2e-wrap");
       if (aux && !aux.querySelector(".ff2e-change-form")) {
-        const twinblood = !!actor.items?.some((i) => i.type === "feat" && i.name === "Twinblood");
+        const cost = formChangeCost(twinbloodOf(actor));
         const button = document.createElement("button");
         button.type = "button";
         button.className = "use-action ff2e-change-form";
-        button.dataset.tooltip = twinblood ? "Interact. Twinblood: free action, once per round." : "Interact (1 action).";
-        button.innerHTML = `<span>Change form: ${forms.alt}</span><span class="action-glyph">${twinblood ? "F" : "1"}</span>`;
+        button.dataset.tooltip = `${cost.text}.`;
+        button.innerHTML = `<span>Change form: ${forms.alt}</span><span class="action-glyph">${cost.glyph}</span>`;
         button.addEventListener("click", (event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -229,6 +253,73 @@ export function weaponUpgrade(own, ref) {
   return Object.keys(up).length ? up : null;
 }
 
+/**
+ * (1.2.63) Anciennes « secondes formes » restées sur une fiche. Avant la 1.2.56, la seconde forme d'une arme était un objet à part (« Sword Form »,
+ * « Three-Section Spear », « Cheese Wire (melee) ») ; ces fiches n'existent plus dans le compendium et l'arme à deux formes les remplace. Pure.
+ * Un objet n'est proposé que si : il vient du compendium du module et sa fiche d'origine n'existe plus ; il porte le nom d'une forme d'une arme à
+ * deux formes que le même personnage possède ; il ne porte aucune rune ou matéria (sinon il est signalé dans `keep`, jamais retiré).
+ * @param {{id: string, name: string, fromPack: boolean, exists: boolean, forms: {main: string, alt: string}|null, runes: number}[]} weapons
+ * @returns {{remove: {id: string, name: string, merged: string}[], keep: {id: string, name: string, merged: string}[]}}
+ */
+export function obsoleteFormItems(weapons) {
+  const merged = (weapons ?? []).filter((w) => w?.forms?.alt);
+  const out = { remove: [], keep: [] };
+  for (const w of weapons ?? []) {
+    if (!w || w.forms || !w.fromPack || w.exists) continue;
+    const owner = merged.find((m) => [m.forms.main, m.forms.alt].includes(w.name));
+    if (!owner) continue;
+    (w.runes > 0 ? out.keep : out.remove).push({ id: w.id, name: w.name, merged: owner.name });
+  }
+  return out;
+}
+
+const runeCount = (item) => {
+  const r = item?.system?.runes ?? {};
+  return (Number(r.potency) || 0) + (Number(r.striking) || 0) + (Array.isArray(r.property) ? r.property.filter(Boolean).length : 0);
+};
+
+/** Propose au MJ de retirer les anciennes secondes formes ; rien n'est retiré sans son accord. */
+async function offerObsoleteForms(owners, refs) {
+  const found = [];
+  for (const actor of owners) {
+    const views = actor.items.filter((i) => i.type === "weapon").map((i) => {
+      const source = sourceOf(i);
+      return { id: i.id, name: i.name, fromPack: !!source?.startsWith(`Compendium.${PACK}.`), exists: !!source && refs.has(source), forms: formsOf(i), runes: runeCount(i) };
+    });
+    const res = obsoleteFormItems(views);
+    if (res.remove.length || res.keep.length) found.push({ actor, ...res });
+  }
+  const toRemove = found.filter((f) => f.remove.length);
+  for (const f of found) for (const k of f.keep) log(`${f.actor.name} : « ${k.name} » (ancienne seconde forme de ${k.merged}) porte des runes ou matérias — laissé en place`);
+  if (!toRemove.length) return 0;
+  const esc = foundry.utils.escapeHTML;
+  const rows = toRemove.map((f) => `<li><strong>${esc(f.actor.name)}</strong> : ${f.remove.map((r) => `${esc(r.name)} <em>(fait maintenant partie de ${esc(r.merged)})</em>`).join(", ")}</li>`).join("");
+  const kept = found.flatMap((f) => f.keep.map((k) => `<li><strong>${esc(f.actor.name)}</strong> : ${esc(k.name)}</li>`)).join("");
+  const yes = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "FF2e Automation — Anciennes secondes formes" },
+    position: { width: 520 },
+    content: `<p style="margin-top:0;">Ces objets sont d'anciennes « secondes formes » : depuis la version 1.2.56, l'arme à deux formes les contient déjà (seconde rangée de boutons et bouton « Change form »). Ils ne portent ni rune ni matéria.</p>
+      <ul style="margin:0 0 8px 18px;">${rows}</ul>
+      ${kept ? `<p>Laissés en place parce qu'ils portent des runes ou des matérias (à déplacer à la main avant de les supprimer) :</p><ul style="margin:0 0 8px 18px;">${kept}</ul>` : ""}
+      <p>Les retirer des fiches ?</p>`,
+    yes: { label: "Retirer", default: false },
+    no: { label: "Plus tard", default: true },
+    rejectClose: false,
+    modal: true,
+  });
+  if (!yes) return 0;
+  let n = 0;
+  for (const f of toRemove) {
+    const ids = f.remove.map((r) => r.id).filter((id) => f.actor.items.get(id));
+    if (!ids.length) continue;
+    await f.actor.deleteEmbeddedDocuments("Item", ids);
+    n += ids.length;
+    log(`${f.actor.name} : ${ids.length} ancienne(s) seconde(s) forme(s) retirée(s)`);
+  }
+  if (n) ui.notifications.info(`FF2e : ${n} ancienne(s) seconde(s) forme(s) retirée(s) des fiches.`);
+  return n;
+}
+
 /** Au démarrage (MJ) : met à niveau les armes du module déjà présentes sur les fiches et dans l'onglet Objets. */
 export async function repairWeaponForms() {
   if (!game.user?.isGM || game.users?.activeGM?.id !== game.user.id) return 0;
@@ -267,5 +358,7 @@ export async function repairWeaponForms() {
     warn("Armes à deux formes : mise à niveau incomplète", err);
   }
   if (n) log(`${n} arme(s) déjà sur les fiches mise(s) à niveau (deux formes, rechargement)`);
+  // (1.2.63) anciennes secondes formes : proposé au MJ, jamais retiré sans son accord ; sans attendre la réponse (le démarrage continue)
+  offerObsoleteForms(owners, refs).catch((err) => warn("Armes à deux formes : anciennes secondes formes", err));
   return n;
 }
