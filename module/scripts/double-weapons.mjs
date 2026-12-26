@@ -178,13 +178,15 @@ async function trackTwin(actor, weapon) {
   if (!twin) return;                                                       // une attaque avec une autre arme ne coupe rien
   const viper = !!actor?.rollOptions?.all?.["class:viper"] || has(actor, "viper-double-weapons");
   const sameCounts = !!actor?.rollOptions?.all?.["twinblade-toggle-active"] && !!doubleOf(weaponInfo(weapon), { viper });
-  const state = nextTwin(old[0]?.flags?.[MODULE_ID]?.[TWIN_FLAG] ?? null, { id: weapon.id, type: twinType(weapon), sameCounts });
+  // (1.2.65) le type est celui de l'objet lui-même : la seconde forme (copie) n'a pas les mêmes champs, et son type différait de celui de la forme
+  // en main — vu en jeu : la Frappe de combinaison d'un Twinblade Specialist n'avait pas le bonus
+  const state = nextTwin(old[0]?.flags?.[MODULE_ID]?.[TWIN_FLAG] ?? null, { id: weapon.id, type: twinType(actor.items.get(weapon.id) ?? weapon), sameCounts });
   const dice = Number(weapon.system?.damage?.dice ?? 1) || 1;
   const text = state.bonus
     ? `<p>You already attacked this turn with ${sameCounts ? "the other end of" : "another weapon of the same type as"} <strong>${weapon.name}</strong>: this Strike gains the Twin trait's bonus (+${dice} circumstance bonus to damage, one per weapon damage die).</p>`
     : `<p>You attacked with <strong>${weapon.name}</strong> (Twin trait). Your next Strike this turn with ${sameCounts ? "it" : "another weapon of the same type"} gains a circumstance bonus to damage equal to the weapon's number of damage dice.</p>`;
   const data = {
-    name: `Effect: Twin (${weapon.name})`,
+    name: `Effect: Twin (${(actor.items.get(weapon.id) ?? weapon).name})`,   // le nom de l'objet, pas celui de la forme qui vient de frapper
     img: weapon.img,
     system: { description: { value: text }, rules: twinRules(weapon.id, dice, state.bonus), tokenIcon: { show: state.bonus } },
     flags: { [MODULE_ID]: { [TWIN_FLAG]: { attacks: state.attacks } } },
@@ -225,7 +227,7 @@ async function onStrikeMessage(message) {
     : `<p>You hit with <strong>${weapon.name}</strong>. If your next Strike this turn hits with the same weapon, it can use the Double trait (${die}). A miss, or a Strike with another weapon, ends this.</p>`;
   await actor.createEmbeddedDocuments("Item", [{
     type: "effect",
-    name: `Effect: Double Rebound (${weapon.name})`,
+    name: `Effect: Double Rebound (${(actor.items.get(weapon.id) ?? weapon).name})`,
     img: weapon.img,
     system: {
       description: { value: text },

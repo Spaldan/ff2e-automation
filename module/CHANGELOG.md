@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.2.65
+
+- **Dual Spear transformée (forme Three-Section Spear en main) : la seconde rangée frappait encore avec les chiffres de la forme en main.** La seconde forme s'appelait alors « Dual Spear », comme l'objet, et PF2e les confondait. Elle s'appelle maintenant « Dual Spear (other form) » dans le message d'attaque quand ce cas se présente.
+- **Twinblade Specialist : la Frappe de combinaison (seconde rangée) reçoit aussi le bonus du trait Twin.**
+- Les effets « Twin » et « Double Rebound » gardent le nom de l'arme, quelle que soit la forme qui vient de frapper.
+
 ## 1.2.64
 
 - **Armes à deux formes de corps à corps (Dual Spear, Switch Axe) : la seconde rangée frappait avec les chiffres de la forme en main.** Dès qu'une cible était désignée, le bouton Strike de la seconde forme lançait l'attaque de la forme en main (même bonus, même maîtrise), et le bouton de dégâts du message d'attaque lançait les dégâts de la forme en main. Chaque rangée lance maintenant sa propre attaque et ses propres dégâts (Three-Section Spear : d8 perforant, catégorie advanced ; Sword Form : ses propres valeurs). Sans cible, les chiffres étaient déjà les bons.

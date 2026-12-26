@@ -1,4 +1,10 @@
-## 1.2.64 — Two-form melee weapons: the second row uses its own numbers
+## 1.2.65 — Two-form melee weapons, once transformed
+
+- **A transformed Dual Spear (Three-Section Spear form in hand): the second row still struck with the numbers of the form in hand.** The second form was then named "Dual Spear", like the item itself, and PF2e mixed them up. In that case it is now named "Dual Spear (other form)" in the attack message.
+- **Twinblade Specialist: the combination Strike (second row) also gains the Twin bonus.**
+- The "Twin" and "Double Rebound" effects keep the weapon's name, whichever form just struck.
+
+## From 1.2.64 — Two-form melee weapons: the second row uses its own numbers
 
 - **Dual Spear, Switch Axe: the second row struck with the numbers of the form in hand.** As soon as a target was selected, the Strike button of the second form rolled the attack of the form in hand (same bonus, same proficiency), and the damage button of the attack message rolled the damage of the form in hand. Each row now rolls its own attack and its own damage (Three-Section Spear: d8 piercing, advanced category; Sword Form: its own values). Without a target the numbers were already right.
 - Twinblood: the tooltip of the "Change form" button no longer says "used" before the click.

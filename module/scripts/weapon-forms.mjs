@@ -27,7 +27,11 @@ const sluggify = (s) => globalThis.game?.pf2e?.system?.sluggify?.(s) ?? String(s
 /** Ce que la seconde forme change sur la copie « usage au corps à corps » fabriquée par PF2e. Pure. */
 export function altFormPatch(forms, weapon) {
   if (!forms?.alt) return null;
-  return { name: forms.alt, slug: weapon?.system?.slug ?? sluggify(weapon?.name ?? ""), category: forms.altCategory ?? null };
+  // (1.2.65) La seconde forme ne doit jamais porter le nom de l'arme : PF2e retrouve une Frappe par ce nom, et une Dual Spear transformée (forme
+  // en main : Three-Section Spear ; seconde forme : « Dual Spear », le nom de l'objet) lançait sa seconde rangée avec les chiffres de la première.
+  const taken = [weapon?.name, weapon?._source?.name].filter(Boolean);
+  const name = taken.includes(forms.alt) ? `${forms.alt} (other form)` : forms.alt;
+  return { name, slug: weapon?.system?.slug ?? sluggify(weapon?.name ?? ""), category: forms.altCategory ?? null };
 }
 
 function applyAltForm(alt, weapon) {
