@@ -1060,6 +1060,61 @@ body.ff2e-ui .app.sheet.actor.character .inventory ul.items > li .item-summary {
     color: var(--xiv-text);
 }
 
+/* ---- (1.2.75) Sorts et formules : le même voile clair sous un texte clair ----
+   Remarque du 02/01/2027 (description dépliée de Cure I) : « on ne voit pas grand chose a ce qu'il y a d'ecrit ».
+   PF2e pose la description dépliée d'un sort sur un voile presque blanc (rgba(248, 244, 241, .5)) une ligne sur deux (les lignes paires
+   n'ont pas de fond), et celle d'une formule d'artisanat sur le même voile : contraste de 2,5 pour 1 avec le texte clair du thème.
+   Toutes les lignes reçoivent le fond sombre de l'inventaire (1.2.39). Sélecteurs au moins aussi précis que ceux de PF2e. */
+
+body.ff2e-ui .app.sheet.actor.character section.window-content form.crb-style .sheet-body .sheet-content ol.spell-list > li .item-summary,
+body.ff2e-ui .app.sheet.actor.character section.window-content form.crb-style .sheet-body .sheet-content ol.spell-list > li:nth-child(even) .item-summary,
+body.ff2e-ui .app.sheet.actor.character section.window-content .crb-style .sheet-body .sheet-content > .tab.active.crafting ol.formula-list li.formula-item .item-summary {
+    background: var(--xiv-1);
+    border-top-color: var(--xiv-a2);
+    border-bottom-color: var(--xiv-a2);
+    color: var(--xiv-text);
+}
+
+/* ---- (1.2.75) Les mêmes défauts sur les autres fiches, trouvés en mesurant le contraste de chaque texte affiché ----
+   Fiche de créature : description dépliée d'un sort (même voile une ligne sur deux) ; bandeau d'une entrée de sorts (texte clair sur or,
+   DD et attaque en clair sur fond clair : illisibles) ; nom du sort survolé en bleu foncé.
+   Créature, butin, groupe, véhicule : description dépliée d'un objet de l'inventaire (voile blanc, corrigé en 1.2.39 pour le personnage seul). */
+
+body.ff2e-ui .app.actor.sheet section.window-content .inventory ul.items > li .item-summary,
+body.ff2e-ui .app.actor.npc.sheet form ol.spell-list > li .item-summary,
+body.ff2e-ui .app.actor.npc.sheet form ol.spell-list > li:nth-child(even) .item-summary {
+    background: var(--xiv-1);
+    border-top-color: var(--xiv-a2);
+    border-bottom-color: var(--xiv-a2);
+    color: var(--xiv-text);
+}
+
+body.ff2e-ui .app.actor.npc.sheet form ol.spell-list > li .item-name h4 > a:hover {
+    color: var(--xiv-blue);
+}
+
+body.ff2e-ui .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 100%);
+    border: 1px solid var(--xiv-gold-lo);
+    border-radius: 3px;
+    color: var(--xiv-gold-hi);
+}
+
+body.ff2e-ui .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header :is(label, h4.name input, a, i) {
+    color: var(--xiv-gold-hi);
+}
+
+body.ff2e-ui .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header .inline-field :is(.dc-input, .attack-input),
+body.ff2e-ui .app.actor.npc.sheet form .sheet-body .entries-list .spellcasting-entry .header .attribute select {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--xiv-line);
+    color: var(--xiv-text);
+}
+
+body.ff2e-ui .app.actor.sheet section.window-content .inventory ul.items > li > .data .item-name .size {
+    color: var(--xiv-text-2);
+}
+
 body.ff2e-ui .app.sheet.actor.character .inventory ul.items > li.drag-preview {
     background-color: var(--xiv-3);
     background-image: none;

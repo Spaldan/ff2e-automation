@@ -1,4 +1,12 @@
-## 1.2.74 — Class-reserved spells no longer show up in the tradition lists
+## 1.2.75 — Beast Boost counts the Beast's real damage dice; expanded descriptions readable
+
+- **Beast Boost (and Blood Frenzy): +2 per damage die of the Beast.** The spell says "+2", then "2 per weapon damage die, up to +8 with four dice". The bonus stayed at +2 when the Beast rolled several dice: those dice are not on its attack, they come from the striking materia its master shares (invested handwraps or weapon) or from a stage (Mature, Specialized), and the rule only counted the attack's own die. The bonus now follows the dice actually rolled: +2, +4, +6, +8.
+- When a stage and the master's striking materia each set a number of dice, the highest one is now always rolled (it used to depend on the order of the items).
+- **Expanded descriptions are readable.** On the character sheet, the expanded description of a spell was drawn, every other row, on an almost white veil under the theme's light text: unreadable (the same defect as the inventory one fixed in 1.2.39). Same for a crafting formula. They now get the inventory's dark background.
+- I measured the contrast of every displayed text on all the sheets the theme recolours, tab by tab, descriptions expanded. Also fixed: on the creature sheet, the expanded description of a spell, the band of a spellcasting entry (DC and attack bonus were light on light, invisible) and the hovered spell name; on the creature, loot, party and vehicle sheets, the expanded description of an inventory item.
+- These display fixes only concern the module's "Final Fantasy style" theme; without it nothing changes.
+
+## From 1.2.74 — Class-reserved spells no longer show up in the tradition lists
 
 - **Red Mage spells no longer appear in the conjury (or thaumaturgy) list.** On a Conjurer's sheet, the magnifier of the cantrip row opened the compendium browser with the Red Mage's eight "conjury" vessel cantrips (Archbishop’s Light, Seedseer’s Tangle…) among the ordinary cantrips; the browser's "Conjury" filter listed 29 Red Mage spells. These spells kept the "Traditions" line of their sheet in the field PF2e uses to sort spells by tradition. The field is now empty for the 48 Red Mage spells; the line is written at the top of their description instead ("Traditions conjury", "Traditions thaumaturgy").
 - **Same fix for the focus spells of the other classes** that had a tradition (118 spells: Arcanist, Bahamut, Blue Mage, Chocokin, Conjurer, Dragoon, Fighter, Knight, Monk, Reaper, Rune Fencer, Sage, SeeD, Thaumaturge, Thief, Warmage). As in Pathfinder 2, a focus spell no longer appears in the tradition lists: find it with the "Focus" category filter or in its class folder.

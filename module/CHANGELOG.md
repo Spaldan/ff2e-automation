@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.2.75
+
+- **Beast Boost (et Blood Frenzy) : +2 par dé de dégâts de la Bête.** Le sort dit « +2 », puis « 2 par dé de dégâts d'arme, +8 au plus avec quatre dés ». Le bonus restait à +2 quand la Bête lançait plusieurs dés : ces dés ne sont pas sur son attaque, ils viennent de la matéria de frappe que son maître partage (handwraps ou arme investis) ou d'un stade (Mature, Specialized), et la règle ne comptait que le dé de l'attaque. Le bonus suit maintenant le nombre de dés réellement lancés : +2, +4, +6, +8.
+- Quand un stade et la matéria de frappe du maître donnent chacun un nombre de dés, c'est maintenant toujours le plus grand qui est lancé (avant, cela dépendait de l'ordre des fiches).
+- **Descriptions dépliées lisibles.** Sur la fiche de personnage, la description dépliée d'un sort s'affichait une ligne sur deux sur un voile presque blanc, sous le texte clair du thème du module : illisible (même défaut que celui de l'inventaire corrigé en 1.2.39). Même chose pour une formule d'artisanat. Elles ont maintenant le fond sombre de l'inventaire.
+- J'ai mesuré le contraste de chaque texte affiché sur toutes les fiches que le thème recolore, onglet par onglet, descriptions dépliées. Corrigés aussi : sur la fiche de créature, la description dépliée d'un sort, le bandeau d'une entrée de sorts (le DD et le bonus d'attaque étaient écrits en clair sur fond clair, invisibles) et le nom du sort survolé ; sur les fiches de créature, de butin, de groupe et de véhicule, la description dépliée d'un objet de l'inventaire.
+- Ces corrections d'affichage ne concernent que le thème « style Final Fantasy » du module ; sans lui, rien ne change.
+
 ## 1.2.74
 
 - **Les sorts du Red Mage ne sortent plus dans la liste conjury (ni thaumaturgy).** Sur la fiche d'un Conjurer, la loupe de la ligne des tours de magie ouvrait le navigateur de compendiums avec les huit tours de magie de réceptacle « conjury » du Red Mage (Archbishop’s Light, Seedseer’s Tangle…) au milieu des tours de magie ordinaires ; le filtre « Conjury » du navigateur listait 29 sorts du Red Mage. Ces sorts gardaient la ligne « Traditions » de leur fiche dans le champ que PF2e utilise pour ranger les sorts par tradition. Le champ est vidé pour les 48 sorts du Red Mage ; la ligne de la fiche est maintenant écrite en tête de leur description (« Traditions conjury », « Traditions thaumaturgy »).

@@ -282,6 +282,10 @@ export function companionFacts(companion) {
   };
 }
 
+/** (1.2.75) Nombre de dés de dégâts des attaques à mains nues d'un compagnon, une fois les remplacements appliqués (stades, matéria de frappe du maître). */
+export const UNARMED_DICE_PATH = "flags.ff2e.unarmedDice";
+export const UNARMED_DICE_PRIORITY = 100;
+
 /**
  * Règles posées sur une Bête ou un Avatar lié, à partir de ce que le maître partage. Pure.
  * @param {object} share  résultat de masterShare
@@ -314,7 +318,14 @@ export function sharedRules(share, facts, ranks = null) {
   const w = share?.weapon;
   if (w) {
     if (w.potency > 0) out.push(flat("unarmed-attack-roll", w.potency, `Master's ${w.name}`, "ff2e-master-weapon"));
-    if (w.striking > 0) out.push({ key: "DamageDice", selector: "strike-damage", override: { diceNumber: w.striking + 1 }, label: `Master's ${w.name}`, slug: "ff2e-master-weapon-dice" });
+    if (w.striking > 0) {
+      // (1.2.75) PF2e applique les remplacements du nombre de dés l'un après l'autre (le dernier gagne) : la priorité croît avec le nombre de dés,
+      // pour que le plus grand l'emporte sur celui d'un stade (Mature 2, Specialized 3). Le nombre de dés est aussi noté dans
+      // flags.ff2e.unarmedDice : « @weapon.system.damage.dice » ne voit pas ces remplacements (Beast Boost, Blood Frenzy : +2 par dé).
+      const dice = w.striking + 1;
+      out.push({ key: "DamageDice", selector: "strike-damage", override: { diceNumber: dice }, label: `Master's ${w.name}`, slug: "ff2e-master-weapon-dice", priority: UNARMED_DICE_PRIORITY + dice });
+      out.push({ key: "ActiveEffectLike", mode: "upgrade", path: UNARMED_DICE_PATH, value: dice });
+    }
     for (const rune of w.property) out.push({ key: "AdjustStrike", mode: "add", property: "property-runes", value: rune });
   }
   return out;
