@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.2.71
+
+- **Red Mage Dedication : le compteur de red mana manquait sur la fiche.** La dédicace dit que l'on gagne du red mana comme son shade, mais seul l'objet « Red Mana » de la classe posait le compteur : un personnage qui n'avait que la dédicace ne pouvait ni le voir ni payer le coût de Verstrike, Verbarrier, Verdash, Dualcast ou Spellstrike. Le don Red Mage Dedication pose maintenant le compteur (maximum 3, part de 0, pas rempli au repos), avec les boutons « +1 red mana » et « remise à 0 » dans sa note et dans celle du shade choisi.
+- Pour un personnage qui a déjà la dédicace : « Mettre à jour » dans la fenêtre « Fiches des personnages » ajoute le compteur.
+- Les autres dédicaces ont été passées en revue pour le même défaut : aucune autre n'utilise un compteur sans le poser sur la fiche.
+
 ## 1.2.70
 
 - **Bête d'une Beastmaster Dedication : ni vol ni nage sans le don Initial Beast Ability.** La vitesse de vol de l'Oiseau et la vitesse de nage du Scalekin viennent maintenant avec leur capacité de niveau 1 (Soaring Flight, Amphibious). Tant que le maître n'a pas le don, l'Oiseau d'une dédicace n'a que sa vitesse au sol (10 pieds) et le Scalekin ne nage pas ; les deux vitesses reviennent dès que le don est pris. La 1.2.67 les leur laissait.

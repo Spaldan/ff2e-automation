@@ -1,4 +1,10 @@
-## 1.2.70 — Beastmaster Dedication: no flying or swimming without Initial Beast Ability
+## 1.2.71 — Red Mage Dedication: the red mana counter was missing
+
+- **Red Mage Dedication: the red mana counter was missing from the sheet.** The dedication says you gain red mana as your shade does, but only the class's "Red Mana" item put the counter on the sheet: a character with only the dedication could neither see it nor pay the cost of Verstrike, Verbarrier, Verdash, Dualcast or Spellstrike. The Red Mage Dedication feat now adds the counter (maximum 3, starts at 0, not refilled by a rest), with "+1 red mana" and "back to 0" buttons in its note and in the note of the chosen shade.
+- For a character who already has the dedication: "Mettre à jour" in the "Fiches des personnages" window adds the counter.
+- The other dedications were reviewed for the same defect: no other one uses a counter without putting it on the sheet.
+
+## From 1.2.70 — Beastmaster Dedication: no flying or swimming without Initial Beast Ability
 
 - **A Beastmaster Dedication's Beast neither flies nor swims without the Initial Beast Ability feat.** The Bird's fly Speed and the Scalekin's swim Speed now come with their 1st-level ability (Soaring Flight, Amphibious). Until the master has the feat, a dedication's Bird only has its land Speed (10 feet) and the Scalekin does not swim; both Speeds come back as soon as the feat is taken. Version 1.2.67 left them on.
 - Beasts imported earlier are updated by themselves when they are linked to their master.
