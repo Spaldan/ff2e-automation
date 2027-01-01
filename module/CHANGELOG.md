@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.2.72
+
+Rune Fencer : quatre retours d'un joueur.
+
+- **Menus des runes dans l'ordre.** Sur la fiche, ils sortaient dans le désordre (Second rune, Primary rune, …, Third rune). Ils viennent maintenant en tête et dans l'ordre : Primary rune, Second rune, Third rune, puis « Runic Lunge: rune of this Strike », puis les autres cases.
+- **Nullus (don 10) est sélectionnable.** « Nullus (unaspected) » apparaît dans les quatre menus de runes dès que le personnage a le don. Elle se comporte comme une rune de base : dégâts unaspected (arme enflammée de Runic Weapons, trait runique, éclat runique, dés des runes secondaires, Runic Lunge), résistance aux dégâts unaspected avec Runic Body, un degré de mieux aux sauvegardes contre les sorts et effets unaspected avec Runic Shell (rune primaire). Pas de faiblesse, pas de spécialisation critique. Jusqu'ici le don était « à la main ».
+- **Runic Lunge et l'arme tenue à deux mains.** Le d8 (au lieu du d6) n'était donné qu'aux armes qui demandent deux mains : une épée bâtarde prise à deux mains restait au d6. Il est maintenant donné à toute arme de mêlée tenue à deux mains.
+- **Runic Growth (don 2) est automatisé.** À la prise du don, une fenêtre propose les manifestations runiques que le personnage n'a pas encore ; celle choisie est ajoutée à la fiche avec son automatisation, et Manifestation Experience s'y applique au niveau 5. Un personnage qui avait déjà le don et avait ajouté sa manifestation à la main ne change pas.
+
 ## 1.2.71
 
 - **Red Mage Dedication : le compteur de red mana manquait sur la fiche.** La dédicace dit que l'on gagne du red mana comme son shade, mais seul l'objet « Red Mana » de la classe posait le compteur : un personnage qui n'avait que la dédicace ne pouvait ni le voir ni payer le coût de Verstrike, Verbarrier, Verdash, Dualcast ou Spellstrike. Le don Red Mage Dedication pose maintenant le compteur (maximum 3, part de 0, pas rempli au repos), avec les boutons « +1 red mana » et « remise à 0 » dans sa note et dans celle du shade choisi.

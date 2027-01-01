@@ -1,4 +1,13 @@
-## 1.2.71 — Red Mage Dedication: the red mana counter was missing
+## 1.2.72 — Rune Fencer: rune menus in order, Nullus, two-handed Runic Lunge, Runic Growth
+
+Four points reported by a player.
+
+- **Rune menus in order.** On the sheet they came out of order (Second rune, Primary rune, …, Third rune). They now come first and in order: Primary rune, Second rune, Third rune, then "Runic Lunge: rune of this Strike", then the other toggles.
+- **Nullus (feat 10) can be selected.** "Nullus (unaspected)" appears in the four rune menus as soon as the character has the feat. It behaves like a basic rune: unaspected damage (ignited weapon of Runic Weapons, runic bolt, runic splinter, dice of secondary runes, Runic Lunge), resistance to unaspected damage with Runic Body, one degree better on saves against unaspected spells and effects with Runic Shell (primary rune). No weakness, no critical specialization. Until now the feat was "by hand".
+- **Runic Lunge and a weapon held in two hands.** The d8 (instead of d6) was only given to weapons that require two hands: a bastard sword gripped in two hands stayed at d6. It is now given to any melee weapon held in two hands.
+- **Runic Growth (feat 2) is automated.** When the feat is taken, a window offers the runic manifestations the character does not have yet; the chosen one is added to the sheet with its automation, and Manifestation Experience applies to it at 5th level. A character who already had the feat and added the manifestation by hand does not change.
+
+## From 1.2.71 — Red Mage Dedication: the red mana counter was missing
 
 - **Red Mage Dedication: the red mana counter was missing from the sheet.** The dedication says you gain red mana as your shade does, but only the class's "Red Mana" item put the counter on the sheet: a character with only the dedication could neither see it nor pay the cost of Verstrike, Verbarrier, Verdash, Dualcast or Spellstrike. The Red Mage Dedication feat now adds the counter (maximum 3, starts at 0, not refilled by a rest), with "+1 red mana" and "back to 0" buttons in its note and in the note of the chosen shade.
 - For a character who already has the dedication: "Mettre à jour" in the "Fiches des personnages" window adds the counter.
