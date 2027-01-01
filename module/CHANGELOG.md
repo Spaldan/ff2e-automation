@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.68
+
+- **Compagnon lié : capacités de classe reçues en double.** Quand le maître changeait de niveau puis recevait un don quelques secondes plus tard (une montée de niveau ordinaire), la fiche du compagnon pouvait être remise d'aplomb deux fois en même temps ; PF2e lui ajoutait alors deux fois les capacités de classe des niveaux gagnés. Vu en jeu sur un maître qui a plusieurs compagnons. Les remises d'aplomb d'un même compagnon passent maintenant l'une après l'autre. Une fiche qui a déjà des capacités en double n'est pas nettoyée toute seule : retirez le doublon à la main.
+
 ## 1.2.67
 
 Bête d'une Beastmaster Dedication : sa capacité initiale vient maintenant d'un don, comme pour l'eidolon de la dédicace Summoner de Pathfinder 2e.

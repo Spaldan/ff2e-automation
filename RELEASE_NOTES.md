@@ -1,4 +1,8 @@
-## 1.2.67 — Beastmaster Dedication: the Beast's initial ability now comes from a feat
+## 1.2.68 — Linked companions no longer receive class abilities twice
+
+- **Linked companion: class abilities received twice.** When the master changed level and then received a feat a few seconds later (an ordinary level-up), the companion's sheet could be brought up to date twice at the same time; PF2e then added the class abilities of the gained levels twice. Seen in play on a master with several companions. The updates of one companion now run one after the other. A sheet that already has duplicated abilities is not cleaned by itself: remove the duplicate by hand.
+
+## From 1.2.67 — Beastmaster Dedication: the Beast's initial ability now comes from a feat
 
 Same model as the eidolon of Pathfinder 2e's summoner archetype.
 

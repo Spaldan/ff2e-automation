@@ -649,8 +649,32 @@ async function removeLegacyEffect(companion) {
   if (ids.length) await companion.deleteEmbeddedDocuments("Item", ids, sync());
 }
 
-/** Remet un compagnon d'aplomb : niveau, capacités, ancien effet de PV retiré, PV partagés réappliqués. */
-export async function syncCompanion(companion) {
+/**
+ * (1.2.68) Fait passer l'une après l'autre les tâches qui portent la même clé. Pure (testée sans Foundry).
+ * Vu en jeu : le maître change de niveau puis reçoit un don quelques secondes plus tard ; la seconde remise d'aplomb de son compagnon commençait
+ * avant la fin de la première, chacune lui donnait son nouveau niveau, et PF2e lui ajoutait deux fois les capacités de classe des niveaux gagnés.
+ * @param {Map<string, Promise>} queue  tâches en cours, par clé
+ * @param {string} key
+ * @param {() => Promise<any>} task
+ * @returns {Promise<any>} résultat (ou erreur) de `task`
+ */
+export function runInTurn(queue, key, task) {
+  const prev = queue.get(key) ?? Promise.resolve();
+  const next = prev.catch(() => {}).then(task);
+  queue.set(key, next);
+  next.catch(() => {}).then(() => {
+    if (queue.get(key) === next) queue.delete(key);
+  });
+  return next;
+}
+const syncQueue = new Map();
+
+/** Remet un compagnon d'aplomb : niveau, capacités, ancien effet de PV retiré, PV partagés réappliqués. Une remise d'aplomb à la fois par compagnon. */
+export function syncCompanion(companion) {
+  return runInTurn(syncQueue, companion?.id ?? companion?._id ?? "?", () => syncCompanionNow(companion));
+}
+
+async function syncCompanionNow(companion) {
   const master = masterOf(companion);
   if (!master) return;
   await ensureCompanionClass(companion);            // avant le changement de niveau : PF2e ajoute les capacités de classe au passage de niveau
