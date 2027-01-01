@@ -44,6 +44,19 @@ function remember(actorId, set) {
   }
 }
 
+/**
+ * (1.2.73) Menus qui vont ensemble bien qu'ils viennent de fiches différentes : ils partagent un titre et gardent un ordre fixé.
+ * Retour d'un joueur (01/01/2027) : les trois runes du Rune Fencer viennent de Harbor Rune (Primary rune), Duplus (Second rune) et Triplus
+ * (Third rune) ; triées par nom de capacité, elles sortaient séparées et dans le désordre (Second, Primary, …, Third).
+ * Clé = option de jet du menu (attribut data-option de sa ligne).
+ */
+export const TOGGLE_GROUPS = {
+  "rune-fencer-primary-rune": { group: "Harbored runes", order: 1 },
+  "rune-fencer-second-rune": { group: "Harbored runes", order: 2 },
+  "rune-fencer-third-rune": { group: "Harbored runes", order: 3 },
+};
+const optionOf = (li) => li.dataset?.option ?? li.querySelector?.("[data-option]")?.dataset?.option ?? "";
+
 /** Regroupe les cases d'une liste `ul.option-toggles`. `nameOf(itemId)` donne le nom de la fiche. */
 export function groupList(ul, nameOf, actorId = "") {
   if (!ul || ul.dataset.ff2eGrouped) return 0;
@@ -52,10 +65,15 @@ export function groupList(ul, nameOf, actorId = "") {
   ul.dataset.ff2eGrouped = "1";
   const groups = new Map();
   for (const li of lis) {
-    const id = li.dataset.itemId;
-    if (!groups.has(id)) groups.set(id, { id, name: clean(nameOf(id)) || li.querySelector("span")?.textContent?.trim() || "", lis: [] });
+    const shared = TOGGLE_GROUPS[optionOf(li)];
+    const id = shared ? `group:${shared.group}` : li.dataset.itemId;
+    if (!groups.has(id)) {
+      groups.set(id, { id, name: shared ? shared.group : clean(nameOf(id)) || li.querySelector("span")?.textContent?.trim() || "", lis: [], order: new Map() });
+    }
     groups.get(id).lis.push(li);
+    if (shared) groups.get(id).order.set(li, shared.order);
   }
+  for (const g of groups.values()) if (g.order.size) g.lis.sort((a, b) => (g.order.get(a) ?? 99) - (g.order.get(b) ?? 99));
   const closed = folded(actorId);
   const sorted = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
   let heads = 0;

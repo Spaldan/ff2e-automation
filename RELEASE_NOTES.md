@@ -1,8 +1,15 @@
-## 1.2.72 — Rune Fencer: rune menus in order, Nullus, two-handed Runic Lunge, Runic Growth
+## 1.2.73 — Rune Fencer: rune menus grouped in order on the sheet, Runic Lunge's rune wins
+
+Follow-up to the player's report.
+
+- **Rune menus together and in order, this time on the displayed sheet.** 1.2.72 ordered them in the data, but the module itself sorts the sheet's toggles by ability name (Duplus, Harbor Rune, …, Triplus), which gave "Second rune, Primary rune, …, Third rune" again. The three menus now sit under one "Harbored runes" heading: Primary rune, Second rune, Third rune. With a single rune (levels 1 to 4) there is no heading.
+- **Runic Lunge: the rune of the Strike wins over the primary rune.** The text says the weapon's damage changes to the element of the rune spent. When the weapon already had the primary rune's element (ignited weapon of Runic Weapons, bolt of Runic Ammunition, splinter of Runic Splinter) and the Runic Lunge rune was a different one, the primary rune stayed on the weapon's damage. While "Runic Lunge: rune of this Strike" is ticked, the weapon now takes the element chosen in that menu. Untick it after the action.
+
+## From 1.2.72 — Rune Fencer: Nullus, two-handed Runic Lunge, Runic Growth
 
 Four points reported by a player.
 
-- **Rune menus in order.** On the sheet they came out of order (Second rune, Primary rune, …, Third rune). They now come first and in order: Primary rune, Second rune, Third rune, then "Runic Lunge: rune of this Strike", then the other toggles.
+- **Rune menus in order.** On the sheet they came out of order (Second rune, Primary rune, …, Third rune). This version ordered them in the data only; the displayed sheet is fixed in 1.2.73.
 - **Nullus (feat 10) can be selected.** "Nullus (unaspected)" appears in the four rune menus as soon as the character has the feat. It behaves like a basic rune: unaspected damage (ignited weapon of Runic Weapons, runic bolt, runic splinter, dice of secondary runes, Runic Lunge), resistance to unaspected damage with Runic Body, one degree better on saves against unaspected spells and effects with Runic Shell (primary rune). No weakness, no critical specialization. Until now the feat was "by hand".
 - **Runic Lunge and a weapon held in two hands.** The d8 (instead of d6) was only given to weapons that require two hands: a bastard sword gripped in two hands stayed at d6. It is now given to any melee weapon held in two hands.
 - **Runic Growth (feat 2) is automated.** When the feat is taken, a window offers the runic manifestations the character does not have yet; the chosen one is added to the sheet with its automation, and Manifestation Experience applies to it at 5th level. A character who already had the feat and added the manifestation by hand does not change.

@@ -1,10 +1,17 @@
 # Journal des versions
 
+## 1.2.73
+
+Rune Fencer : suite des retours du joueur.
+
+- **Menus des runes réunis et dans l'ordre, cette fois sur la fiche affichée.** La 1.2.72 les avait mis dans l'ordre dans les données, mais le module range lui-même les cases de la fiche par nom de capacité (Duplus, Harbor Rune, …, Triplus), ce qui redonnait « Second rune, Primary rune, …, Third rune ». Les trois menus sont maintenant réunis sous un titre « Harbored runes » : Primary rune, Second rune, Third rune. Avec une seule rune (niveaux 1 à 4), pas de titre.
+- **Runic Lunge : la rune de la frappe l'emporte sur la rune primaire.** Le texte dit que les dégâts de l'arme prennent l'élément de la rune dépensée. Quand l'arme avait déjà l'élément de la rune primaire (arme enflammée de Runic Weapons, trait de Runic Ammunition, éclat de Runic Splinter) et que la rune de Runic Lunge était différente, c'est la rune primaire qui restait sur les dégâts de l'arme. Tant que la case « Runic Lunge: rune of this Strike » est cochée, l'arme prend maintenant l'élément de la rune choisie dans ce menu. Pensez à décocher la case après l'action.
+
 ## 1.2.72
 
 Rune Fencer : quatre retours d'un joueur.
 
-- **Menus des runes dans l'ordre.** Sur la fiche, ils sortaient dans le désordre (Second rune, Primary rune, …, Third rune). Ils viennent maintenant en tête et dans l'ordre : Primary rune, Second rune, Third rune, puis « Runic Lunge: rune of this Strike », puis les autres cases.
+- **Menus des runes dans l'ordre.** Sur la fiche, ils sortaient dans le désordre (Second rune, Primary rune, …, Third rune). Cette version les a mis dans l'ordre dans les données seulement ; sur la fiche affichée, l'ordre n'est corrigé qu'en 1.2.73.
 - **Nullus (don 10) est sélectionnable.** « Nullus (unaspected) » apparaît dans les quatre menus de runes dès que le personnage a le don. Elle se comporte comme une rune de base : dégâts unaspected (arme enflammée de Runic Weapons, trait runique, éclat runique, dés des runes secondaires, Runic Lunge), résistance aux dégâts unaspected avec Runic Body, un degré de mieux aux sauvegardes contre les sorts et effets unaspected avec Runic Shell (rune primaire). Pas de faiblesse, pas de spécialisation critique. Jusqu'ici le don était « à la main ».
 - **Runic Lunge et l'arme tenue à deux mains.** Le d8 (au lieu du d6) n'était donné qu'aux armes qui demandent deux mains : une épée bâtarde prise à deux mains restait au d6. Il est maintenant donné à toute arme de mêlée tenue à deux mains.
 - **Runic Growth (don 2) est automatisé.** À la prise du don, une fenêtre propose les manifestations runiques que le personnage n'a pas encore ; celle choisie est ajoutée à la fiche avec son automatisation, et Manifestation Experience s'y applique au niveau 5. Un personnage qui avait déjà le don et avait ajouté sa manifestation à la main ne change pas.
