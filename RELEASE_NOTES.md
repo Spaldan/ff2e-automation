@@ -1,4 +1,16 @@
-## 1.2.65 — Two-form melee weapons, once transformed
+## 1.2.66 — Dedication companions no longer get the class's companion abilities
+
+Reaper's Avatar versus the Reaper Dedication's Avatar, beastmaster's Beast versus the Beastmaster Dedication's Beast: the differences were checked one by one.
+
+- **A dedication's companion received what is reserved for the class's companion.** The sheet of an Avatar or a Beast has its own "class", which grants it abilities at every level. For a master who only has the dedication, only the proficiency ranks were corrected; the rest went through: the Avatar's initial ability without the Initial Avatar Ability feat, Avatar's Strength from level 7 instead of the Advanced Adaptation feat, successes turned into critical successes (Twin Juggernauts, Twinned Resolve, Shared Resolve), the level 7 and level 17 abilities, Leader of the Pack's +1 attribute. These abilities are now switched off on the companion's sheet (they stay listed, marked as inactive).
+  - Avatar: the initial ability comes back with Initial Avatar Ability (4), Avatar's Strength with Advanced Adaptation (12).
+  - Beast: it keeps the initial ability of its type; with Expert Commands (12) it regains Weapon Specialization if its master has it.
+- **Reduced attribute before level 5** ("It starts with a +3 in any attribute modifiers listed at +4"): applied automatically while the companion is linked, and restored at level 5. A companion already set to +3 by hand is left alone.
+- **The Avatar's listed skills** given to the master (class and dedication): Arcana and Intimidation for the Voidsent and for the Wyvern, as on the sheets (the module gave Occultism and Nature).
+- **Sin Eater, Brand of Death**: the third hit (level 19) was never added outside Enshrouded.
+- The rank labels of a dedication Avatar said "Beastmaster Dedication".
+
+## From 1.2.65 — Two-form melee weapons, once transformed
 
 - **A transformed Dual Spear (Three-Section Spear form in hand): the second row still struck with the numbers of the form in hand.** The second form was then named "Dual Spear", like the item itself, and PF2e mixed them up. In that case it is now named "Dual Spear (other form)" in the attack message.
 - **Twinblade Specialist: the combination Strike (second row) also gains the Twin bonus.**

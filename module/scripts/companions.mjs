@@ -123,17 +123,83 @@ export function dedicationMode(master) {
   const beast = f.beastDedication && cls !== "beastmaster";
   const avatar = f.avatarDedication && cls !== "reaper";          // (1.1.12) Avatar de la dédicace Reaper : mêmes règles
   if (!beast && !avatar) return null;
-  return { expertCommands: !!(beast && f.beastExpertCommands) };
+  return { expertCommands: !!(beast && f.beastExpertCommands), kind: beast ? "beast" : "avatar", label: beast ? "Beastmaster Dedication" : "Reaper Dedication" };
+}
+
+// ---------------------------------------------------------------------------------------- (1.2.66) Avatar de la dédicace Reaper
+// La fiche de l'Avatar a sa propre « classe », qui lui donne au fil des niveaux tout ce que reçoit l'Avatar d'un vrai reaper : capacité initiale au
+// niveau 1, Tandem Weapon Expertise au 5, Avatar's Strength, Tandem Weapon Specialization et Twin Juggernauts au 7, etc. Reaper Dedication ne donne
+// rien de tout cela : « Your Avatar is trained in unarmed attacks and unarmored defense, and shares your proficiency rank for Perception, saving
+// throws, and skill checks. » Seuls deux dons de l'archétype rendent une capacité : Initial Avatar Ability (4) — « Your Avatar gains the initial
+// ability for an Avatar of its type » — et Advanced Adaptation (12) — « Your Avatar gains the Avatar's Strength ability for its form ».
+// Les capacités de classe de l'Avatar que la dédicace ne donne pas sont donc éteintes (mécanisme de PF2e : « suppressedFeatures »).
+export const AVATAR_INITIAL = ["shadow strike", "hallowed strikes", "breath weapon"];
+export const AVATAR_STRENGTH = ["call of the void", "aethersup", "draconic frenzy"];
+const plainName = (name) => String(name ?? "").replace(/[’‘`]/g, "'").trim().toLowerCase();
+
+/** Dons de l'archétype Reaper que le maître possède et qui rendent une capacité à l'Avatar. `items` : objets { type, name }. Pure. */
+export function dedicationAvatarFeats(items) {
+  const has = (name) => (items ?? []).some((i) => i?.type === "feat" && plainName(i.name) === name);
+  return { initial: has("initial avatar ability"), strength: has("advanced adaptation") };
+}
+
+/**
+ * Ce que la dédicace laisse au compagnon, parmi les capacités de sa propre classe. Pure.
+ * - Avatar (Reaper Dedication) : capacité initiale avec Initial Avatar Ability, Avatar's Strength avec Advanced Adaptation.
+ * - Bête (Beastmaster Dedication) : « It otherwise gains the statistics listed for a Beast of that type » et aucun don ne parle de sa capacité
+ *   initiale : elle lui est laissée (question 96 posée) ; Expert Commands (12) : « If you have weapon specialization, your Beast also gains
+ *   weapon specialization ».
+ * @param {"beast"|"avatar"} kind
+ * @param {{type: string, name: string}[]} masterItems
+ * @param {{expertCommands?: boolean}} [ded]
+ */
+export function dedicationKeeps(kind, masterItems, ded = null) {
+  const has = (type, name) => (masterItems ?? []).some((i) => i?.type === type && plainName(i.name) === name);
+  if (kind === "avatar") return { ...dedicationAvatarFeats(masterItems), weaponSpec: false };
+  if (kind === "beast") return { initial: true, strength: false, weaponSpec: !!ded?.expertCommands && has("feat", "weapon specialization") };
+  return { initial: false, strength: false, weaponSpec: false };
+}
+
+/**
+ * Capacités de classe du compagnon à éteindre pour un maître de dédicace. Pure.
+ * @param {{uuid: string, name: string, level: number}[]} classEntries  capacités que donne la classe du compagnon (tous niveaux)
+ * @param {{initial?: boolean, strength?: boolean, weaponSpec?: boolean}} keeps  ce que la dédicace et ses dons lui laissent
+ * @returns {string[]} uuid des capacités éteintes, triés
+ */
+export function dedicationSuppressed(classEntries, keeps) {
+  const kept = (e) => {
+    const name = plainName(e.name);
+    if (keeps?.initial && (Number(e.level) === 1 || AVATAR_INITIAL.includes(name))) return true;
+    if (keeps?.strength && AVATAR_STRENGTH.includes(name) && Number(e.level ?? 7) === 7) return true;
+    if (keeps?.weaponSpec && name === "weapon specialization (beast)") return true;
+    return false;
+  };
+  return [...new Set((classEntries ?? []).filter((e) => e?.uuid && !kept(e)).map((e) => e.uuid))].sort();
+}
+
+/**
+ * « It starts with a +3 in any attribute modifiers listed at +4 for its Avatar array. At 5th level, your Avatar's attribute modifier that was reduced
+ * to +3 increases to +4. » Règles qui plafonnent à +3, avant le niveau 5, les attributs écrits à +4 ou plus sur la fiche de l'Avatar. Pure.
+ * Un plafond (« downgrade ») et non un retrait : un Avatar déjà mis à +3 à la main n'est pas touché.
+ * @param {Record<string, number>} sourceMods  modificateurs écrits sur la fiche de l'Avatar
+ * @param {number} masterLevel
+ */
+export function dedicationAttributeRules(sourceMods, masterLevel, name = "Reaper Dedication") {
+  if (!(Number(masterLevel) < 5)) return [];
+  return Object.entries(sourceMods ?? {})
+    .filter(([, mod]) => Number(mod) >= 4)
+    .map(([a]) => ({ key: "ActiveEffectLike", mode: "downgrade", path: `system.abilities.${a}.mod`, value: 3, label: `${name}: +3 until 5th level` }));
 }
 
 /** Règles « le compagnon monte au rang du maître » : jamais de baisse (mode upgrade), donc jamais sous les rangs de sa propre classe. */
 export function mirrorRules(ranks, ded = null) {
   if (ded) {
     const ov = (path, value, label) => ({ key: "ActiveEffectLike", mode: "override", path, value, priority: 95, label });
-    const out = ["perception", "fortitude", "reflex", "will"].map((k) => ov(RANK_PATHS[k], ranks[k], `Master's ${k} (${RANK_LABELS[ranks[k]]}, Beastmaster Dedication)`));
-    out.push(ov(RANK_PATHS.unarmed, ded.expertCommands ? 2 : 1, "Beastmaster Dedication: unarmed attacks"));
-    out.push(ov(RANK_PATHS.unarmored, ded.expertCommands && ranks.unarmored >= 2 ? 2 : 1, "Beastmaster Dedication: unarmored defense"));
-    for (const k of SKILLS) out.push(ov(`system.skills.${k}.rank`, ranks.skills?.[k] ?? 0, `Master's ${k} (Beastmaster Dedication)`));
+    const name = ded.label ?? "Beastmaster Dedication";      // (1.2.66) l'Avatar d'une dédicace Reaper portait le nom de l'autre dédicace
+    const out = ["perception", "fortitude", "reflex", "will"].map((k) => ov(RANK_PATHS[k], ranks[k], `Master's ${k} (${RANK_LABELS[ranks[k]]}, ${name})`));
+    out.push(ov(RANK_PATHS.unarmed, ded.expertCommands ? 2 : 1, `${name}: unarmed attacks`));
+    out.push(ov(RANK_PATHS.unarmored, ded.expertCommands && ranks.unarmored >= 2 ? 2 : 1, `${name}: unarmored defense`));
+    for (const k of SKILLS) out.push(ov(`system.skills.${k}.rank`, ranks.skills?.[k] ?? 0, `Master's ${k} (${name})`));
     return out;
   }
   return Object.entries(RANK_PATHS)
@@ -251,23 +317,34 @@ export function sharedRules(share, facts, ranks = null) {
   return out;
 }
 
-/** Données de l'objet qui porte les règles ci-dessus. */
-export function mirrorItemData(rules) {
+/** Texte ajouté à l'objet pour le compagnon d'un maître de dédicace. */
+export const DEDICATION_AVATAR_TEXT = "<p><strong>Reaper Dedication.</strong> This Avatar belongs to a character with the Reaper Dedication, not to a reaper: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It gains none of the abilities an Avatar receives from the reaper’s class features as it levels (Tandem Weapon Expertise, Tandem Weapon Specialization, Twin Juggernauts…): they are switched off on this sheet. Its initial ability works once its master has the feat Initial Avatar Ability, and its Avatar’s Strength ability once its master has Advanced Adaptation. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
+export const DEDICATION_BEAST_TEXT = "<p><strong>Beastmaster Dedication.</strong> This Beast belongs to a character with the Beastmaster Dedication, not to a beastmaster: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It keeps the initial ability of its type but gains none of the abilities a Beast receives from the beastmaster’s class features as it levels (Tandem Expertise, its 7th- and 17th-level abilities, Twin Juggernauts, Leader of the Pack…): they are switched off on this sheet. With the feat Expert Commands it becomes an expert in unarmed attacks (and in unarmored defense if its master is) and gains weapon specialization if its master has it. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
+
+/**
+ * Données de l'objet qui porte les règles ci-dessus.
+ * @param {object[]} rules
+ * @param {{suppressed?: string[], kind?: string}|null} [dedication]  (1.2.66) Avatar ou Bête d'un maître de dédicace : capacités de classe à éteindre. PF2e
+ *   n'écoute « suppressedFeatures » que sur une capacité de classe de niveau 1 : l'objet change alors de catégorie.
+ */
+export function mirrorItemData(rules, dedication = null) {
+  const base = "<p>The companion has the same proficiency rank as its master in Perception, saving throws, unarmed attacks and unarmored defense (never lower than its own class gives). A Beast or an Avatar also has its master’s class DC (rank and key attribute), languages and skill ranks, and the item bonuses of the materia its master has invested: armor (AC, saving throws), other invested items (Perception, skills), and the foundation and property materia of its master’s invested handwraps of mighty blows, or of one held weapon bearing the invested trait. Updated automatically while it is linked to its master.</p>";
   return {
     name: "Shared proficiencies (master)",
     type: "feat",
     img: "systems/pf2e/icons/default-icons/feat.svg",
     system: {
-      description: { value: "<p>The companion has the same proficiency rank as its master in Perception, saving throws, unarmed attacks and unarmored defense (never lower than its own class gives). A Beast or an Avatar also has its master’s class DC (rank and key attribute), languages and skill ranks, and the item bonuses of the materia its master has invested: armor (AC, saving throws), other invested items (Perception, skills), and the foundation and property materia of its master’s invested handwraps of mighty blows, or of one held weapon bearing the invested trait. Updated automatically while it is linked to its master.</p>", gm: "" },
+      description: { value: dedication ? base + (dedication.kind === "beast" ? DEDICATION_BEAST_TEXT : DEDICATION_AVATAR_TEXT) : base, gm: "" },
       rules,
       traits: { value: [], rarity: "common", otherTags: [] },
       level: { value: 1 },
-      category: "bonus",
+      category: dedication ? "classfeature" : "bonus",
       onlyLevel1: false,
       maxTakable: 1,
       actionType: { value: "passive" },
       actions: { value: null },
       prerequisites: { value: [] },
+      subfeatures: { suppressedFeatures: [...(dedication?.suppressed ?? [])] },
     },
     flags: { [MODULE_ID]: { [MIRROR_FLAG]: true } },
   };
@@ -461,12 +538,22 @@ async function syncLanguageDetails(companion) {
 async function syncSharedProficiencies(companion, master) {
   // (1.1.95) « ownRanks » : le compagnon garde ses propres rangs (robot du Machinist : règles des compagnons animaux, pas les rangs du maître)
   let rules = [];
+  let avatarDedication = null;
   if (master && !flagsOf(companion).ownRanks) {
     const ranks = masterRanks(master);
     const ded = dedicationMode(master);
     rules = mirrorRules(ranks, ded);
     // (1.2.54) Bêtes et Avatars : DD de classe, langues, compétences, matérias investies du maître
     if (isBonded(companion)) rules.push(...sharedRules(masterShare(master, flagsOf(companion).kind), companionFacts(companion), ded ? null : ranks));
+    // (1.2.66) Avatar d'une Reaper Dedication, Bête d'une Beastmaster Dedication : attribut à +4 plafonné à +3 avant le niveau 5, et capacités
+    // de la classe du compagnon éteintes (la dédicace ne les donne pas)
+    if (ded?.kind && ded.kind === flagsOf(companion).kind) {
+      const mods = Object.fromEntries(Object.entries(companion._source?.system?.abilities ?? {}).map(([a, v]) => [a, Number(v?.mod ?? 0) || 0]));
+      rules.push(...dedicationAttributeRules(mods, levelOf(master), ded.label));
+      const entries = Object.values(companion.class?.system?.items ?? {}).map((e) => ({ uuid: e?.uuid, name: e?.name, level: e?.level }));
+      const items = (master.items?.contents ?? [...(master.items ?? [])]).map((i) => ({ type: i.type, name: i.name }));
+      avatarDedication = { kind: ded.kind, suppressed: dedicationSuppressed(entries, dedicationKeeps(ded.kind, items, ded)) };
+    }
   }
   const owned = [...(companion.items.filter?.((i) => flagsOf(i)[MIRROR_FLAG]) ?? [])];
   const [first, ...extra] = owned;
@@ -475,14 +562,19 @@ async function syncSharedProficiencies(companion, master) {
     if (first) await companion.deleteEmbeddedDocuments("Item", [first.id], sync());
     return;
   }
+  const want = mirrorItemData(rules, avatarDedication);
   if (!first) {
-    await companion.createEmbeddedDocuments("Item", [mirrorItemData(rules)], sync());
+    await companion.createEmbeddedDocuments("Item", [want], sync());
     return;
   }
   const upd = {};
   if (JSON.stringify(first.system?.rules ?? []) !== JSON.stringify(rules)) upd["system.rules"] = rules;
-  const text = mirrorItemData(rules).system.description.value;       // (1.2.54) le texte de l'objet suit la version du module
+  const text = want.system.description.value;       // (1.2.54) le texte de l'objet suit la version du module
   if (first.system?.description?.value !== text) upd["system.description.value"] = text;
+  // (1.2.66) catégorie et capacités éteintes (lues sur la fiche telle qu'elle est écrite, pas telle que PF2e la prépare)
+  const src = first._source?.system ?? first.system ?? {};
+  if (src.category !== want.system.category) upd["system.category"] = want.system.category;
+  if (JSON.stringify([...(src.subfeatures?.suppressedFeatures ?? [])].sort()) !== JSON.stringify(want.system.subfeatures.suppressedFeatures)) upd["system.subfeatures.suppressedFeatures"] = want.system.subfeatures.suppressedFeatures;
   if (Object.keys(upd).length) await companion.updateEmbeddedDocuments("Item", [{ _id: first.id, ...upd }], sync());
 }
 

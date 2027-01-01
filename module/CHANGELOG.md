@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 1.2.66
+
+Avatar du reaper et Avatar de Reaper Dedication, Bête du beastmaster et Bête de Beastmaster Dedication : les différences vérifiées une à une.
+
+- **Le compagnon d'une dédicace recevait ce qui est réservé à celui de la classe.** La fiche d'un Avatar ou d'une Bête a sa propre « classe », qui lui donne des capacités à chaque niveau. Pour un maître qui n'a que la dédicace, seuls les rangs étaient corrigés ; le reste passait : capacité initiale de l'Avatar sans le don Initial Avatar Ability, Avatar's Strength dès le niveau 7 au lieu du don Advanced Adaptation, succès changés en succès critiques (Twin Juggernauts, Twinned Resolve, Shared Resolve), capacités des niveaux 7 et 17, +1 d'attribut de Leader of the Pack. Ces capacités sont maintenant éteintes sur la fiche du compagnon (elles restent listées, marquées comme inactives).
+  - Avatar : la capacité initiale revient avec Initial Avatar Ability (4), Avatar's Strength avec Advanced Adaptation (12).
+  - Bête : elle garde la capacité initiale de son type ; avec Expert Commands (12), elle retrouve Weapon Specialization si son maître l'a.
+- **Attribut réduit avant le niveau 5** (« It starts with a +3 in any attribute modifiers listed at +4 ») : fait tout seul tant que le compagnon est lié, et rendu au niveau 5. Un compagnon déjà mis à +3 à la main n'est pas touché.
+- **Compétences listées de l'Avatar** données au maître (classe et dédicace) : Arcana et Intimidation pour le Voidsent et pour le Wyvern, comme sur les fiches (le module donnait Occultism et Nature).
+- **Sin Eater, Brand of Death** : la troisième touche (niveau 19) n'était jamais ajoutée hors Enshrouded.
+- Les libellés des rangs d'un Avatar de dédicace disaient « Beastmaster Dedication ».
+
 ## 1.2.65
 
 - **Dual Spear transformée (forme Three-Section Spear en main) : la seconde rangée frappait encore avec les chiffres de la forme en main.** La seconde forme s'appelait alors « Dual Spear », comme l'objet, et PF2e les confondait. Elle s'appelle maintenant « Dual Spear (other form) » dans le message d'attaque quand ce cas se présente.
