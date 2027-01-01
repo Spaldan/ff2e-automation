@@ -1,5 +1,5 @@
 {
- "version": "1.2.66",
+ "version": "1.2.67",
  "packs": {
   "ff2e-classes": {
    "label": "FF2e - Classes",
@@ -14,7 +14,7 @@
   "ff2e-feats": {
    "label": "FF2e - Feats",
    "type": "Item",
-   "count": 5170
+   "count": 5171
   },
   "ff2e-actions": {
    "label": "FF2e - Actions & Limit Breaks",

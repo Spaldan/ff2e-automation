@@ -123,7 +123,9 @@ export function dedicationMode(master) {
   const beast = f.beastDedication && cls !== "beastmaster";
   const avatar = f.avatarDedication && cls !== "reaper";          // (1.1.12) Avatar de la dédicace Reaper : mêmes règles
   if (!beast && !avatar) return null;
-  return { expertCommands: !!(beast && f.beastExpertCommands), kind: beast ? "beast" : "avatar", label: beast ? "Beastmaster Dedication" : "Reaper Dedication" };
+  // (1.2.67) initialAbility : le maître a le don Initial Beast Ability (réponse 96 : comme Initial Eidolon Ability de la dédicace Summoner de PF2e)
+  return { expertCommands: !!(beast && f.beastExpertCommands), initialAbility: !!(beast && f.beastInitialAbility), kind: beast ? "beast" : "avatar",
+    label: beast ? "Beastmaster Dedication" : "Reaper Dedication" };
 }
 
 // ---------------------------------------------------------------------------------------- (1.2.66) Avatar de la dédicace Reaper
@@ -146,17 +148,18 @@ export function dedicationAvatarFeats(items) {
 /**
  * Ce que la dédicace laisse au compagnon, parmi les capacités de sa propre classe. Pure.
  * - Avatar (Reaper Dedication) : capacité initiale avec Initial Avatar Ability, Avatar's Strength avec Advanced Adaptation.
- * - Bête (Beastmaster Dedication) : « It otherwise gains the statistics listed for a Beast of that type » et aucun don ne parle de sa capacité
- *   initiale : elle lui est laissée (question 96 posée) ; Expert Commands (12) : « If you have weapon specialization, your Beast also gains
- *   weapon specialization ».
+ * - Bête (Beastmaster Dedication) : « It otherwise gains the statistics listed for a Beast of that type ». Réponse 96 (01/01/2027) : « Fais comme
+ *   pour la dedication summoner de pf2 » — l'eidolon d'une Summoner Dedication n'a sa capacité initiale qu'avec le don Initial Eidolon Ability (4).
+ *   La Bête n'a donc la sienne (toutes ses capacités de niveau 1) qu'avec le don Initial Beast Ability (4), créé en 1.2.67 (`ded.initialAbility`).
+ *   Expert Commands (12) : « If you have weapon specialization, your Beast also gains weapon specialization ».
  * @param {"beast"|"avatar"} kind
  * @param {{type: string, name: string}[]} masterItems
- * @param {{expertCommands?: boolean}} [ded]
+ * @param {{expertCommands?: boolean, initialAbility?: boolean}} [ded]
  */
 export function dedicationKeeps(kind, masterItems, ded = null) {
   const has = (type, name) => (masterItems ?? []).some((i) => i?.type === type && plainName(i.name) === name);
   if (kind === "avatar") return { ...dedicationAvatarFeats(masterItems), weaponSpec: false };
-  if (kind === "beast") return { initial: true, strength: false, weaponSpec: !!ded?.expertCommands && has("feat", "weapon specialization") };
+  if (kind === "beast") return { initial: !!ded?.initialAbility, strength: false, weaponSpec: !!ded?.expertCommands && has("feat", "weapon specialization") };
   return { initial: false, strength: false, weaponSpec: false };
 }
 
@@ -319,7 +322,7 @@ export function sharedRules(share, facts, ranks = null) {
 
 /** Texte ajouté à l'objet pour le compagnon d'un maître de dédicace. */
 export const DEDICATION_AVATAR_TEXT = "<p><strong>Reaper Dedication.</strong> This Avatar belongs to a character with the Reaper Dedication, not to a reaper: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It gains none of the abilities an Avatar receives from the reaper’s class features as it levels (Tandem Weapon Expertise, Tandem Weapon Specialization, Twin Juggernauts…): they are switched off on this sheet. Its initial ability works once its master has the feat Initial Avatar Ability, and its Avatar’s Strength ability once its master has Advanced Adaptation. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
-export const DEDICATION_BEAST_TEXT = "<p><strong>Beastmaster Dedication.</strong> This Beast belongs to a character with the Beastmaster Dedication, not to a beastmaster: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It keeps the initial ability of its type but gains none of the abilities a Beast receives from the beastmaster’s class features as it levels (Tandem Expertise, its 7th- and 17th-level abilities, Twin Juggernauts, Leader of the Pack…): they are switched off on this sheet. With the feat Expert Commands it becomes an expert in unarmed attacks (and in unarmored defense if its master is) and gains weapon specialization if its master has it. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
+export const DEDICATION_BEAST_TEXT = "<p><strong>Beastmaster Dedication.</strong> This Beast belongs to a character with the Beastmaster Dedication, not to a beastmaster: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It gains none of the abilities a Beast receives from the beastmaster’s class features as it levels (Tandem Expertise, its 7th- and 17th-level abilities, Twin Juggernauts, Leader of the Pack…): they are switched off on this sheet. Its initial ability works once its master has the feat Initial Beast Ability. With the feat Expert Commands it becomes an expert in unarmed attacks (and in unarmored defense if its master is) and gains weapon specialization if its master has it. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
 
 /**
  * Données de l'objet qui porte les règles ci-dessus.
@@ -431,6 +434,45 @@ async function syncPetCopies(companion, master) {
     foundry.utils.setProperty(data, `flags.${MODULE_ID}.petCopyOf`, uuid);
     await companion.createEmbeddedDocuments("Item", [data], sync());   // une à la fois : une copie peut ouvrir une fenêtre de choix
   }
+}
+
+// ---------------------------------------------------------------------------------------- (1.2.67) copies « (PET) » d'une capacité initiale
+// Trusty Steed (Chocobo) et Amphibious (Scalekin) donnent un don de beastmaster dont la copie « (PET) » est posée d'origine sur la fiche de la Bête.
+// Cette copie ne vient pas d'un compendium : « suppressedFeatures » ne peut pas la viser. Mais PF2e éteint avec une capacité les fiches qu'elle
+// « accorde » (flags.pf2e.itemGrants, fonction suppressFeats de PF2e 8.7.1) : la copie est donc rattachée à la capacité qui la donne, et s'éteint ou
+// se rallume avec elle (Bête d'une Beastmaster Dedication, sans puis avec Initial Beast Ability).
+export const PET_GRANTERS = { steed: "trusty steed", amphibious: "amphibious" };
+export const PET_GRANT_KEY = "ff2ePetCopy";
+/**
+ * Rattachements manquants entre une copie « (PET) » d'origine et la capacité de niveau 1 qui la donne. Pure.
+ * @param {object[]} items  fiches du compagnon (documents ou données)
+ * @returns {object[]} changements à appliquer (vide quand tout est déjà rattaché)
+ */
+export function planPetGrants(items) {
+  const list = [...(items ?? [])];
+  const idOf = (i) => i?.id ?? i?._id;
+  const out = [];
+  for (const pet of list) {
+    const f = flagsOf(pet);
+    const granter = f.beastAbility && pet.type === "feat" ? PET_GRANTERS[f.copyOf] : null;
+    if (!granter) continue;
+    const parent = list.find((i) => i !== pet && i.type === "feat" && i.system?.category === "classfeature" && plainName(i.name) === granter);
+    if (!parent) continue;
+    const pid = idOf(parent);
+    const cid = idOf(pet);
+    if (!pid || !cid) continue;
+    if (pet.flags?.pf2e?.grantedBy?.id !== pid) out.push({ _id: cid, "flags.pf2e.grantedBy": { id: pid, onDelete: "cascade" } });
+    if (!Object.values(parent.flags?.pf2e?.itemGrants ?? {}).some((g) => g?.id === cid)) {
+      out.push({ _id: pid, [`flags.pf2e.itemGrants.${PET_GRANT_KEY}`]: { id: cid, onDelete: "detach" } });
+    }
+  }
+  return out;
+}
+
+async function syncPetGrants(companion) {
+  if (!isBonded(companion)) return;
+  const updates = planPetGrants([...(companion.items.contents ?? companion.items)]);
+  if (updates.length) await companion.updateEmbeddedDocuments("Item", updates, sync());
 }
 
 /** (1.2.54) Entrées de sorts innés d'une Bête ou d'un Avatar : elles se rangent sur la fiche du maître (ses sorts utilisent sa maîtrise et son attribut). */
@@ -615,6 +657,7 @@ export async function syncCompanion(companion) {
   if (levelOf(companion) !== levelOf(master)) await companion.update({ "system.details.level.value": levelOf(master) }, sync());
   await removeLegacyEffect(companion);
   await syncAbilities(companion);
+  await syncPetGrants(companion);                   // (1.2.67) avant l'objet miroir : il éteint la capacité initiale et, avec elle, sa copie « (PET) »
   await syncSharedProficiencies(companion, master);
   await syncPetCopies(companion, master);
   await moveSpellsToMaster(companion, master);

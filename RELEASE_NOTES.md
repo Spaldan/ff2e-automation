@@ -1,4 +1,14 @@
-## 1.2.66 — Dedication companions no longer get the class's companion abilities
+## 1.2.67 — Beastmaster Dedication: the Beast's initial ability now comes from a feat
+
+Same model as the eidolon of Pathfinder 2e's summoner archetype.
+
+- **New archetype feat: Initial Beast Ability** (level 4, prerequisite Beastmaster Dedication): "Your Beast gains the initial ability listed for a Beast of its type." It sits with the other Beastmaster Dedication feats. The Reaper Dedication already had its equivalent (Initial Avatar Ability); the Beastmaster Dedication had none.
+- **Without this feat, a dedication's Beast no longer has its 1st-level ability** (Trusty Steed, Amphibious and Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike or Sled Fang, depending on its type): it stays listed on its sheet, switched off, and switches back on by itself as soon as the master takes the feat. Version 1.2.66 left it on.
+- **Chocobo and Scalekin**: the "(PET)" feat given by their 1st-level ability (Steed, Amphibious) switches off and on with it. Beasts imported earlier are updated by themselves when they are linked to their master.
+- The speeds and senses written in the Beast's statistics (the Bird's flight, the Scalekin's swimming) do not change.
+- A real beastmaster's Beast does not change.
+
+## From 1.2.66 — Dedication companions no longer get the class's companion abilities
 
 Reaper's Avatar versus the Reaper Dedication's Avatar, beastmaster's Beast versus the Beastmaster Dedication's Beast: the differences were checked one by one.
 

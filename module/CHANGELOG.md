@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 1.2.67
+
+Bête d'une Beastmaster Dedication : sa capacité initiale vient maintenant d'un don, comme pour l'eidolon de la dédicace Summoner de Pathfinder 2e.
+
+- **Nouveau don d'archétype : Initial Beast Ability** (niveau 4, prérequis Beastmaster Dedication) : « Your Beast gains the initial ability listed for a Beast of its type. » Il est rangé avec les autres dons de Beastmaster Dedication. La dédicace Reaper avait déjà son équivalent (Initial Avatar Ability) ; la dédicace Beastmaster n'en avait pas.
+- **Sans ce don, la Bête d'une dédicace n'a plus sa capacité de niveau 1** (Trusty Steed, Amphibious et Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike, Sled Fang selon son type) : elle reste listée sur sa fiche, éteinte, et se rallume toute seule dès que le maître prend le don. La 1.2.66 la lui laissait d'office.
+- **Chocobo et Scalekin** : le don « (PET) » que donne leur capacité de niveau 1 (Steed, Amphibious) s'éteint et se rallume avec elle. Les Bêtes déjà importées sont mises à jour toutes seules quand elles sont liées à leur maître.
+- Les vitesses et les sens inscrits dans les statistiques de la Bête (vol de l'Oiseau, nage du Scalekin) ne changent pas.
+- La Bête d'un vrai beastmaster ne change pas.
+
 ## 1.2.66
 
 Avatar du reaper et Avatar de Reaper Dedication, Bête du beastmaster et Bête de Beastmaster Dedication : les différences vérifiées une à une.
