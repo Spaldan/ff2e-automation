@@ -1,4 +1,8 @@
-## 1.2.68 — Linked companions no longer receive class abilities twice
+## 1.2.69 — Wording fixes
+
+- **Corrected texts.** An ability switched off on the sheet of a dedication's companion (Avatar, Beast) is no longer shown in the sheet's list: PF2e hides it, and it comes back as soon as the master has the feat that gives it. The notes of versions 1.2.66 and 1.2.67 said it stayed listed; they are corrected, as are the notes of Reaper Dedication, Beastmaster Dedication, Initial Avatar Ability, Advanced Adaptation, Initial Beast Ability and the text of the "Shared proficiencies (master)" item. No rule change.
+
+## From 1.2.68 — Linked companions no longer receive class abilities twice
 
 - **Linked companion: class abilities received twice.** When the master changed level and then received a feat a few seconds later (an ordinary level-up), the companion's sheet could be brought up to date twice at the same time; PF2e then added the class abilities of the gained levels twice. Seen in play on a master with several companions. The updates of one companion now run one after the other. A sheet that already has duplicated abilities is not cleaned by itself: remove the duplicate by hand.
 
@@ -7,7 +11,7 @@
 Same model as the eidolon of Pathfinder 2e's summoner archetype.
 
 - **New archetype feat: Initial Beast Ability** (level 4, prerequisite Beastmaster Dedication): "Your Beast gains the initial ability listed for a Beast of its type." It sits with the other Beastmaster Dedication feats. The Reaper Dedication already had its equivalent (Initial Avatar Ability); the Beastmaster Dedication had none.
-- **Without this feat, a dedication's Beast no longer has its 1st-level ability** (Trusty Steed, Amphibious and Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike or Sled Fang, depending on its type): it stays listed on its sheet, switched off, and switches back on by itself as soon as the master takes the feat. Version 1.2.66 left it on.
+- **Without this feat, a dedication's Beast no longer has its 1st-level ability** (Trusty Steed, Amphibious and Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike or Sled Fang, depending on its type): it is switched off (PF2e then no longer lists it on its sheet) and comes back by itself as soon as the master takes the feat. Version 1.2.66 left it on.
 - **Chocobo and Scalekin**: the "(PET)" feat given by their 1st-level ability (Steed, Amphibious) switches off and on with it. Beasts imported earlier are updated by themselves when they are linked to their master.
 - The speeds and senses written in the Beast's statistics (the Bird's flight, the Scalekin's swimming) do not change.
 - A real beastmaster's Beast does not change.
@@ -16,7 +20,7 @@ Same model as the eidolon of Pathfinder 2e's summoner archetype.
 
 Reaper's Avatar versus the Reaper Dedication's Avatar, beastmaster's Beast versus the Beastmaster Dedication's Beast: the differences were checked one by one.
 
-- **A dedication's companion received what is reserved for the class's companion.** The sheet of an Avatar or a Beast has its own "class", which grants it abilities at every level. For a master who only has the dedication, only the proficiency ranks were corrected; the rest went through: the Avatar's initial ability without the Initial Avatar Ability feat, Avatar's Strength from level 7 instead of the Advanced Adaptation feat, successes turned into critical successes (Twin Juggernauts, Twinned Resolve, Shared Resolve), the level 7 and level 17 abilities, Leader of the Pack's +1 attribute. These abilities are now switched off on the companion's sheet (they stay listed, marked as inactive).
+- **A dedication's companion received what is reserved for the class's companion.** The sheet of an Avatar or a Beast has its own "class", which grants it abilities at every level. For a master who only has the dedication, only the proficiency ranks were corrected; the rest went through: the Avatar's initial ability without the Initial Avatar Ability feat, Avatar's Strength from level 7 instead of the Advanced Adaptation feat, successes turned into critical successes (Twin Juggernauts, Twinned Resolve, Shared Resolve), the level 7 and level 17 abilities, Leader of the Pack's +1 attribute. These abilities are now switched off on the companion's sheet (PF2e then no longer lists them there; they come back as soon as the condition is met).
   - Avatar: the initial ability comes back with Initial Avatar Ability (4), Avatar's Strength with Advanced Adaptation (12).
   - Beast: it keeps the initial ability of its type; with Expert Commands (12) it regains Weapon Specialization if its master has it.
 - **Reduced attribute before level 5** ("It starts with a +3 in any attribute modifiers listed at +4"): applied automatically while the companion is linked, and restored at level 5. A companion already set to +3 by hand is left alone.

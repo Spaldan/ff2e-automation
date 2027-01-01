@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.2.69
+
+- **Textes corrigés.** Une capacité éteinte sur la fiche d'un compagnon de dédicace (Avatar, Bête) n'est plus affichée dans la liste de sa fiche : PF2e la masque, et elle revient dès que le maître a le don qui la donne. Les notes des versions 1.2.66 et 1.2.67 disaient qu'elle restait listée ; elles sont corrigées, ainsi que les notes de Reaper Dedication, Beastmaster Dedication, Initial Avatar Ability, Advanced Adaptation, Initial Beast Ability et le texte de l'objet « Shared proficiencies (master) ». Aucun changement de règle.
+
 ## 1.2.68
 
 - **Compagnon lié : capacités de classe reçues en double.** Quand le maître changeait de niveau puis recevait un don quelques secondes plus tard (une montée de niveau ordinaire), la fiche du compagnon pouvait être remise d'aplomb deux fois en même temps ; PF2e lui ajoutait alors deux fois les capacités de classe des niveaux gagnés. Vu en jeu sur un maître qui a plusieurs compagnons. Les remises d'aplomb d'un même compagnon passent maintenant l'une après l'autre. Une fiche qui a déjà des capacités en double n'est pas nettoyée toute seule : retirez le doublon à la main.
@@ -9,7 +13,7 @@
 Bête d'une Beastmaster Dedication : sa capacité initiale vient maintenant d'un don, comme pour l'eidolon de la dédicace Summoner de Pathfinder 2e.
 
 - **Nouveau don d'archétype : Initial Beast Ability** (niveau 4, prérequis Beastmaster Dedication) : « Your Beast gains the initial ability listed for a Beast of its type. » Il est rangé avec les autres dons de Beastmaster Dedication. La dédicace Reaper avait déjà son équivalent (Initial Avatar Ability) ; la dédicace Beastmaster n'en avait pas.
-- **Sans ce don, la Bête d'une dédicace n'a plus sa capacité de niveau 1** (Trusty Steed, Amphibious et Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike, Sled Fang selon son type) : elle reste listée sur sa fiche, éteinte, et se rallume toute seule dès que le maître prend le don. La 1.2.66 la lui laissait d'office.
+- **Sans ce don, la Bête d'une dédicace n'a plus sa capacité de niveau 1** (Trusty Steed, Amphibious et Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike, Sled Fang selon son type) : elle est éteinte (PF2e ne l'affiche alors plus dans la liste de sa fiche) et revient toute seule dès que le maître prend le don. La 1.2.66 la lui laissait d'office.
 - **Chocobo et Scalekin** : le don « (PET) » que donne leur capacité de niveau 1 (Steed, Amphibious) s'éteint et se rallume avec elle. Les Bêtes déjà importées sont mises à jour toutes seules quand elles sont liées à leur maître.
 - Les vitesses et les sens inscrits dans les statistiques de la Bête (vol de l'Oiseau, nage du Scalekin) ne changent pas.
 - La Bête d'un vrai beastmaster ne change pas.
@@ -18,7 +22,7 @@ Bête d'une Beastmaster Dedication : sa capacité initiale vient maintenant d'un
 
 Avatar du reaper et Avatar de Reaper Dedication, Bête du beastmaster et Bête de Beastmaster Dedication : les différences vérifiées une à une.
 
-- **Le compagnon d'une dédicace recevait ce qui est réservé à celui de la classe.** La fiche d'un Avatar ou d'une Bête a sa propre « classe », qui lui donne des capacités à chaque niveau. Pour un maître qui n'a que la dédicace, seuls les rangs étaient corrigés ; le reste passait : capacité initiale de l'Avatar sans le don Initial Avatar Ability, Avatar's Strength dès le niveau 7 au lieu du don Advanced Adaptation, succès changés en succès critiques (Twin Juggernauts, Twinned Resolve, Shared Resolve), capacités des niveaux 7 et 17, +1 d'attribut de Leader of the Pack. Ces capacités sont maintenant éteintes sur la fiche du compagnon (elles restent listées, marquées comme inactives).
+- **Le compagnon d'une dédicace recevait ce qui est réservé à celui de la classe.** La fiche d'un Avatar ou d'une Bête a sa propre « classe », qui lui donne des capacités à chaque niveau. Pour un maître qui n'a que la dédicace, seuls les rangs étaient corrigés ; le reste passait : capacité initiale de l'Avatar sans le don Initial Avatar Ability, Avatar's Strength dès le niveau 7 au lieu du don Advanced Adaptation, succès changés en succès critiques (Twin Juggernauts, Twinned Resolve, Shared Resolve), capacités des niveaux 7 et 17, +1 d'attribut de Leader of the Pack. Ces capacités sont maintenant éteintes sur la fiche du compagnon (PF2e ne les affiche alors plus dans la liste de la fiche ; elles reviennent dès que la condition est remplie).
   - Avatar : la capacité initiale revient avec Initial Avatar Ability (4), Avatar's Strength avec Advanced Adaptation (12).
   - Bête : elle garde la capacité initiale de son type ; avec Expert Commands (12), elle retrouve Weapon Specialization si son maître l'a.
 - **Attribut réduit avant le niveau 5** (« It starts with a +3 in any attribute modifiers listed at +4 ») : fait tout seul tant que le compagnon est lié, et rendu au niveau 5. Un compagnon déjà mis à +3 à la main n'est pas touché.
