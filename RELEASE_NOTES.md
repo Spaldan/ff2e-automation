@@ -1,4 +1,12 @@
-## 1.2.73 — Rune Fencer: rune menus grouped in order on the sheet, Runic Lunge's rune wins
+## 1.2.74 — Class-reserved spells no longer show up in the tradition lists
+
+- **Red Mage spells no longer appear in the conjury (or thaumaturgy) list.** On a Conjurer's sheet, the magnifier of the cantrip row opened the compendium browser with the Red Mage's eight "conjury" vessel cantrips (Archbishop’s Light, Seedseer’s Tangle…) among the ordinary cantrips; the browser's "Conjury" filter listed 29 Red Mage spells. These spells kept the "Traditions" line of their sheet in the field PF2e uses to sort spells by tradition. The field is now empty for the 48 Red Mage spells; the line is written at the top of their description instead ("Traditions conjury", "Traditions thaumaturgy").
+- **Same fix for the focus spells of the other classes** that had a tradition (118 spells: Arcanist, Bahamut, Blue Mage, Chocokin, Conjurer, Dragoon, Fighter, Knight, Monk, Reaper, Rune Fencer, Sage, SeeD, Thaumaturge, Thief, Warmage). As in Pathfinder 2, a focus spell no longer appears in the tradition lists: find it with the "Focus" category filter or in its class folder.
+- Nothing changes in play: the tradition of a cast comes from the spellcasting entry (the primary spark for a Red Mage), not from the spell. Spells stay in the same entries.
+- Characters who already own these spells: "Update" in the "Character sheets" window brings the new description.
+- Not changed: the Thaumaturge's "Empowered - …" and "Astral - …" cantrips, the Attacker's Ruinous Strike and the Engineer's AMP spells keep their tradition and still show in the thaumaturgy / arcanima lists.
+
+## From 1.2.73 — Rune Fencer: rune menus grouped in order on the sheet, Runic Lunge's rune wins
 
 Follow-up to the player's report.
 

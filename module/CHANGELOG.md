@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 1.2.74
+
+- **Les sorts du Red Mage ne sortent plus dans la liste conjury (ni thaumaturgy).** Sur la fiche d'un Conjurer, la loupe de la ligne des tours de magie ouvrait le navigateur de compendiums avec les huit tours de magie de réceptacle « conjury » du Red Mage (Archbishop’s Light, Seedseer’s Tangle…) au milieu des tours de magie ordinaires ; le filtre « Conjury » du navigateur listait 29 sorts du Red Mage. Ces sorts gardaient la ligne « Traditions » de leur fiche dans le champ que PF2e utilise pour ranger les sorts par tradition. Le champ est vidé pour les 48 sorts du Red Mage ; la ligne de la fiche est maintenant écrite en tête de leur description (« Traditions conjury », « Traditions thaumaturgy »).
+- **Même correction pour les sorts focalisés des autres classes** qui avaient une tradition (118 sorts : Arcanist, Bahamut, Blue Mage, Chocokin, Conjurer, Dragoon, Fighter, Knight, Monk, Reaper, Rune Fencer, Sage, SeeD, Thaumaturge, Thief, Warmage). Comme dans Pathfinder 2, un sort focalisé n'apparaît plus dans les listes par tradition : on le trouve avec le filtre de catégorie « Focus », ou dans le dossier de sa classe.
+- Rien ne change en jeu : la tradition d'un lancer vient de l'entrée de sorts (l'étincelle primaire pour le Red Mage), pas du sort. Les sorts restent rangés dans les mêmes entrées.
+- Pour les personnages qui ont déjà ces sorts : « Mettre à jour » dans la fenêtre « Fiches des personnages » reprend la nouvelle description.
+- Pas changés : les tours de magie « Empowered - … » et « Astral - … » du Thaumaturge, Ruinous Strike de l'Attacker et les sorts AMP de l'Engineer gardent leur tradition et restent visibles dans les listes thaumaturgy / arcanima.
+
 ## 1.2.73
 
 Rune Fencer : suite des retours du joueur.
