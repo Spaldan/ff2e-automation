@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.2.70
+
+- **Bête d'une Beastmaster Dedication : ni vol ni nage sans le don Initial Beast Ability.** La vitesse de vol de l'Oiseau et la vitesse de nage du Scalekin viennent maintenant avec leur capacité de niveau 1 (Soaring Flight, Amphibious). Tant que le maître n'a pas le don, l'Oiseau d'une dédicace n'a que sa vitesse au sol (10 pieds) et le Scalekin ne nage pas ; les deux vitesses reviennent dès que le don est pris. La 1.2.67 les leur laissait.
+- Les Bêtes déjà importées sont mises à jour toutes seules quand elles sont liées à leur maître.
+- La Bête d'un vrai beastmaster et une Bête qui n'est liée à personne gardent leur vol et leur nage.
+
 ## 1.2.69
 
 - **Textes corrigés.** Une capacité éteinte sur la fiche d'un compagnon de dédicace (Avatar, Bête) n'est plus affichée dans la liste de sa fiche : PF2e la masque, et elle revient dès que le maître a le don qui la donne. Les notes des versions 1.2.66 et 1.2.67 disaient qu'elle restait listée ; elles sont corrigées, ainsi que les notes de Reaper Dedication, Beastmaster Dedication, Initial Avatar Ability, Advanced Adaptation, Initial Beast Ability et le texte de l'objet « Shared proficiencies (master) ». Aucun changement de règle.
@@ -15,7 +21,7 @@ Bête d'une Beastmaster Dedication : sa capacité initiale vient maintenant d'un
 - **Nouveau don d'archétype : Initial Beast Ability** (niveau 4, prérequis Beastmaster Dedication) : « Your Beast gains the initial ability listed for a Beast of its type. » Il est rangé avec les autres dons de Beastmaster Dedication. La dédicace Reaper avait déjà son équivalent (Initial Avatar Ability) ; la dédicace Beastmaster n'en avait pas.
 - **Sans ce don, la Bête d'une dédicace n'a plus sa capacité de niveau 1** (Trusty Steed, Amphibious et Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike, Sled Fang selon son type) : elle est éteinte (PF2e ne l'affiche alors plus dans la liste de sa fiche) et revient toute seule dès que le maître prend le don. La 1.2.66 la lui laissait d'office.
 - **Chocobo et Scalekin** : le don « (PET) » que donne leur capacité de niveau 1 (Steed, Amphibious) s'éteint et se rallume avec elle. Les Bêtes déjà importées sont mises à jour toutes seules quand elles sont liées à leur maître.
-- Les vitesses et les sens inscrits dans les statistiques de la Bête (vol de l'Oiseau, nage du Scalekin) ne changent pas.
+- Les sens inscrits dans les statistiques de la Bête ne changent pas. (Le vol de l'Oiseau et la nage du Scalekin, laissés dans cette version, viennent avec le don depuis la 1.2.70.)
 - La Bête d'un vrai beastmaster ne change pas.
 
 ## 1.2.66

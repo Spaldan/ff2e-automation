@@ -1,4 +1,10 @@
-## 1.2.69 — Wording fixes
+## 1.2.70 — Beastmaster Dedication: no flying or swimming without Initial Beast Ability
+
+- **A Beastmaster Dedication's Beast neither flies nor swims without the Initial Beast Ability feat.** The Bird's fly Speed and the Scalekin's swim Speed now come with their 1st-level ability (Soaring Flight, Amphibious). Until the master has the feat, a dedication's Bird only has its land Speed (10 feet) and the Scalekin does not swim; both Speeds come back as soon as the feat is taken. Version 1.2.67 left them on.
+- Beasts imported earlier are updated by themselves when they are linked to their master.
+- A real beastmaster's Beast, and a Beast linked to nobody, keep their flying and swimming.
+
+## From 1.2.69 — Wording fixes
 
 - **Corrected texts.** An ability switched off on the sheet of a dedication's companion (Avatar, Beast) is no longer shown in the sheet's list: PF2e hides it, and it comes back as soon as the master has the feat that gives it. The notes of versions 1.2.66 and 1.2.67 said it stayed listed; they are corrected, as are the notes of Reaper Dedication, Beastmaster Dedication, Initial Avatar Ability, Advanced Adaptation, Initial Beast Ability and the text of the "Shared proficiencies (master)" item. No rule change.
 
@@ -13,7 +19,7 @@ Same model as the eidolon of Pathfinder 2e's summoner archetype.
 - **New archetype feat: Initial Beast Ability** (level 4, prerequisite Beastmaster Dedication): "Your Beast gains the initial ability listed for a Beast of its type." It sits with the other Beastmaster Dedication feats. The Reaper Dedication already had its equivalent (Initial Avatar Ability); the Beastmaster Dedication had none.
 - **Without this feat, a dedication's Beast no longer has its 1st-level ability** (Trusty Steed, Amphibious and Pincer Rend, Tendril Strike, Pouncing Charge, Soaring Flight, Breath Weapon, Shadow Strike or Sled Fang, depending on its type): it is switched off (PF2e then no longer lists it on its sheet) and comes back by itself as soon as the master takes the feat. Version 1.2.66 left it on.
 - **Chocobo and Scalekin**: the "(PET)" feat given by their 1st-level ability (Steed, Amphibious) switches off and on with it. Beasts imported earlier are updated by themselves when they are linked to their master.
-- The speeds and senses written in the Beast's statistics (the Bird's flight, the Scalekin's swimming) do not change.
+- The senses written in the Beast's statistics do not change. (The Bird's flight and the Scalekin's swimming, left on in this version, come with the feat since 1.2.70.)
 - A real beastmaster's Beast does not change.
 
 ## From 1.2.66 — Dedication companions no longer get the class's companion abilities

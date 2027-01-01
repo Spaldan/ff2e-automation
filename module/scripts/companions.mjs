@@ -322,7 +322,7 @@ export function sharedRules(share, facts, ranks = null) {
 
 /** Texte ajouté à l'objet pour le compagnon d'un maître de dédicace. */
 export const DEDICATION_AVATAR_TEXT = "<p><strong>Reaper Dedication.</strong> This Avatar belongs to a character with the Reaper Dedication, not to a reaper: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It gains none of the abilities an Avatar receives from the reaper’s class features as it levels (Tandem Weapon Expertise, Tandem Weapon Specialization, Twin Juggernauts…): they are switched off, and PF2e no longer lists them on this sheet. Its initial ability works once its master has the feat Initial Avatar Ability, and its Avatar’s Strength ability once its master has Advanced Adaptation. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
-export const DEDICATION_BEAST_TEXT = "<p><strong>Beastmaster Dedication.</strong> This Beast belongs to a character with the Beastmaster Dedication, not to a beastmaster: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It gains none of the abilities a Beast receives from the beastmaster’s class features as it levels (Tandem Expertise, its 7th- and 17th-level abilities, Twin Juggernauts, Leader of the Pack…): they are switched off, and PF2e no longer lists them on this sheet. Its initial ability works once its master has the feat Initial Beast Ability. With the feat Expert Commands it becomes an expert in unarmed attacks (and in unarmored defense if its master is) and gains weapon specialization if its master has it. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
+export const DEDICATION_BEAST_TEXT = "<p><strong>Beastmaster Dedication.</strong> This Beast belongs to a character with the Beastmaster Dedication, not to a beastmaster: it is trained in unarmed attacks and unarmored defense and uses its master’s ranks in Perception, saving throws and skills. It gains none of the abilities a Beast receives from the beastmaster’s class features as it levels (Tandem Expertise, its 7th- and 17th-level abilities, Twin Juggernauts, Leader of the Pack…): they are switched off, and PF2e no longer lists them on this sheet. Its initial ability works once its master has the feat Initial Beast Ability; until then, a Bird has no fly Speed and a Scalekin no swim Speed. With the feat Expert Commands it becomes an expert in unarmed attacks (and in unarmored defense if its master is) and gains weapon specialization if its master has it. Before 5th level, the attribute listed at +4 for its array counts as +3.</p>";
 
 /**
  * Données de l'objet qui porte les règles ci-dessus.
@@ -472,6 +472,46 @@ export function planPetGrants(items) {
 async function syncPetGrants(companion) {
   if (!isBonded(companion)) return;
   const updates = planPetGrants([...(companion.items.contents ?? companion.items)]);
+  if (updates.length) await companion.updateEmbeddedDocuments("Item", updates, sync());
+}
+
+// ---------------------------------------------------------------------------------------- (1.2.70) vol et nage donnés par la capacité de niveau 1
+// Réponse 97 (01/01/2027) : « Modèle B tant que le don de dedication n'est pas pris ils n'ont pas de vol ni de nage ». La vitesse de vol de l'Oiseau
+// et la vitesse de nage du Scalekin sont écrites dans l'objet « … companion statistics » de leur fiche. Elles dépendent maintenant de la capacité de
+// niveau 1 qui les décrit (Soaring Flight, Amphibious) : PF2e pose l'option « feature:<nom> » tant que la capacité est active et ne la pose plus
+// quand elle est éteinte (Bête d'une Beastmaster Dedication sans Initial Beast Ability). Vu en jeu : vol 25 → aucun, puis 25 avec le don.
+export const SPEED_GATES = {
+  fly: { feature: "soaring flight", option: "feature:soaring-flight" },
+  swim: { feature: "amphibious", option: "feature:amphibious" },
+};
+/**
+ * Règles de vitesse de l'objet de statistiques d'une Bête à faire dépendre de sa capacité de niveau 1. Pure.
+ * Ne touche qu'une règle BaseSpeed sans condition, et seulement si la fiche porte la capacité qui décrit ce déplacement.
+ * @param {object[]} items  fiches de la Bête (documents ou données)
+ * @returns {object[]} changements à appliquer (vide quand tout est déjà fait ou que la Bête n'est pas concernée)
+ */
+export function planSpeedGates(items) {
+  const list = [...(items ?? [])];
+  const hasFeature = (name) => list.some((i) => i.type === "feat" && i.system?.category === "classfeature" && plainName(i.name) === name);
+  const out = [];
+  for (const stats of list) {
+    if (!flagsOf(stats).companionStats) continue;
+    const rules = stats._source?.system?.rules ?? stats.system?.rules ?? [];
+    let changed = false;
+    const next = rules.map((r) => {
+      const gate = r?.key === "BaseSpeed" ? SPEED_GATES[r.selector] : null;
+      if (!gate || r.predicate?.length || !hasFeature(gate.feature)) return r;
+      changed = true;
+      return { ...r, predicate: [gate.option] };
+    });
+    if (changed) out.push({ _id: stats.id ?? stats._id, "system.rules": next });
+  }
+  return out;
+}
+
+async function syncSpeedGates(companion) {
+  if (flagsOf(companion).kind !== "beast") return;
+  const updates = planSpeedGates([...(companion.items.contents ?? companion.items)]);
   if (updates.length) await companion.updateEmbeddedDocuments("Item", updates, sync());
 }
 
@@ -682,6 +722,7 @@ async function syncCompanionNow(companion) {
   await removeLegacyEffect(companion);
   await syncAbilities(companion);
   await syncPetGrants(companion);                   // (1.2.67) avant l'objet miroir : il éteint la capacité initiale et, avec elle, sa copie « (PET) »
+  await syncSpeedGates(companion);                  // (1.2.70) vol de l'Oiseau, nage du Scalekin : avec leur capacité de niveau 1
   await syncSharedProficiencies(companion, master);
   await syncPetCopies(companion, master);
   await moveSpellsToMaster(companion, master);
