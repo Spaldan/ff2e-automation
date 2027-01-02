@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.2.76
+
+- **Healing Hands s'applique enfin.** Cure se lance toujours par une de ses versions (1 action, 2 actions, 3 actions) ; le module ne reconnaissait plus le sort une fois la version choisie, et les d10 n'étaient jamais lancés. Toutes les versions de Cure lancent maintenant des d10, à tous les rangs. Même correction pour les autres capacités qui visent un sort à versions (Unmend, Knight's Minne, Mage's Carol).
+- **Regen : une version soin et une version dégâts.** La carte du sort n'offrait que le jet de dégâts holy ; le soin n'était qu'un lien dans le texte. Comme pour Cure, la carte propose maintenant deux versions : « Regen (living creature) » lance le soin, à appliquer à un allié avec le bouton de soin du jet, sans sauvegarde ; « Regen (undead) » lance les dégâts holy et demande la Volonté. Les rangs 6 (2d8) et 9 (3d8) sont appliqués.
+- Même forme pour **Holy Touch** et **Shadow Tap** : version « willing creature » (soin de 6 par rang) et version « unwilling creature » (dégâts et Vigueur).
+- **Les sorts cités dans un texte sont des liens cliquables.** Dans Channeled Esuna, « basuna », « clear », « esuna » et « restore » ouvrent la fiche du sort ; de même pour 198 mentions dans 143 dons, capacités et actions (« cast cure », « the unmend spell », les sorts des gemmes du Dragoon…).
+- **Sin-Eater** : l'action Nascent Wings dit maintenant ce que Sinner’s Wings lui ajoute (vol de 25 pieds au lieu de 15), et Unyielding Light ce que Refuse the Darkness lui ajoute (une fois par heure).
+- Pour les personnages qui ont déjà ces sorts et ces dons : « Mettre à jour » dans la fenêtre « Fiches des personnages ».
+
 ## 1.2.75
 
 - **Beast Boost (et Blood Frenzy) : +2 par dé de dégâts de la Bête.** Le sort dit « +2 », puis « 2 par dé de dégâts d'arme, +8 au plus avec quatre dés ». Le bonus restait à +2 quand la Bête lançait plusieurs dés : ces dés ne sont pas sur son attaque, ils viennent de la matéria de frappe que son maître partage (handwraps ou arme investis) ou d'un stade (Mature, Specialized), et la règle ne comptait que le dé de l'attaque. Le bonus suit maintenant le nombre de dés réellement lancés : +2, +4, +6, +8.

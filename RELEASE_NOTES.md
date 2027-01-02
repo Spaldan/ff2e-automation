@@ -1,4 +1,13 @@
-## 1.2.75 — Beast Boost counts the Beast's real damage dice; expanded descriptions readable
+## 1.2.76 — Healing Hands applies, Regen heals, spells named in texts are links
+
+- **Healing Hands finally applies.** Cure is always cast through one of its versions (1, 2 or 3 actions); the module no longer recognised the spell once a version was chosen, so the d10s were never rolled. Every version of Cure now rolls d10s, at every rank. Same fix for the other abilities that target a spell with versions (Unmend, Knight's Minne, Mage's Carol).
+- **Regen: a healing version and a damage version.** The spell card only offered the holy damage roll; the healing was only a link in the text. As with Cure, the card now offers two versions: "Regen (living creature)" rolls the healing, applied to an ally with the roll's healing button, no save; "Regen (undead)" rolls the holy damage and asks the Will save. Ranks 6 (2d8) and 9 (3d8) are applied.
+- Same shape for **Holy Touch** and **Shadow Tap**: a "willing creature" version (healing, 6 per rank) and an "unwilling creature" version (damage and Fortitude).
+- **Spells named in a text are clickable links.** In Channeled Esuna, "basuna", "clear", "esuna" and "restore" open the spell; likewise for 198 mentions in 143 feats, features and actions.
+- **Sin-Eater**: the Nascent Wings action now says what Sinner’s Wings adds to it (fly 25 feet instead of 15), and Unyielding Light what Refuse the Darkness adds (once per hour).
+- Characters who already own these spells and feats: "Update" in the "Character sheets" window.
+
+## From 1.2.75 — Beast Boost counts the Beast's real damage dice; expanded descriptions readable
 
 - **Beast Boost (and Blood Frenzy): +2 per damage die of the Beast.** The spell says "+2", then "2 per weapon damage die, up to +8 with four dice". The bonus stayed at +2 when the Beast rolled several dice: those dice are not on its attack, they come from the striking materia its master shares (invested handwraps or weapon) or from a stage (Mature, Specialized), and the rule only counted the attack's own die. The bonus now follows the dice actually rolled: +2, +4, +6, +8.
 - When a stage and the master's striking materia each set a number of dice, the highest one is now always rolled (it used to depend on the order of the items).
